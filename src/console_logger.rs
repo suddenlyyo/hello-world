@@ -1,5 +1,4 @@
-use std::io::{stderr, stdout};
-use log::{Record, Level, Metadata, LevelFilter, SetLoggerError};
+use log::{Record, Level, Metadata, LevelFilter};
 use env_logger::{Builder, Target};
 
 static CONSOLE_LOGGER: ConsoleLogger = ConsoleLogger;
@@ -19,7 +18,7 @@ impl log::Log for ConsoleLogger {
 
     fn flush(&self) {}
 }
-
+#[allow(unused)]
 fn replace_err() {
     //记录信息时，用标准输出 stdout 替换标准错误 stderr
     //使用 Builder::target 创建自定义的日志记录器配置，将日志输出的目标设置为 Target::Stdout
@@ -40,6 +39,7 @@ fn replace_err_test() {
 ///实现一个打印到stdout的自定义记录器 ConsoleLogger.<br>
 ///为了使用日志宏,ConsoleLogger实现了log::Log trait,通过log::set_logger安置.<br>
 ///日志等级从高到低：error!!>info>debug!>trance!
+#[allow(unused)]
 pub fn custom_log(level:LevelFilter){
     log::set_logger(&CONSOLE_LOGGER).unwrap();
     log::set_max_level(level);
