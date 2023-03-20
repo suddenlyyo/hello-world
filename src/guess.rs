@@ -1,0 +1,22 @@
+use rand::Rng;
+use std::io;
+
+#[allow(dead_code)]
+#[allow(unused_variables)]
+pub fn demo_input() {
+    println!("Guess the number!");
+
+    let secret_number = rand::thread_rng().gen_range(1..=100);
+
+    println!("The secret number is: {secret_number}");
+
+    println!("Please input your guess.");
+
+    let mut guess = String::new();
+
+    io::stdin()
+        .read_line(&mut guess)
+        .expect("Failed to read line");
+
+    println!("You guessed: {guess}");
+}
