@@ -34,6 +34,7 @@ struct Person {
     name: String,
     age: u8,
 }
+
 // 类似地对 `Person` 实现 `Display`
 impl fmt::Display for Person {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
@@ -41,6 +42,7 @@ impl fmt::Display for Person {
         write!(f, "name: {}, age: {}", self.name, self.age)
     }
 }
+
 // 该属性用于隐藏对未使用代码的警告。
 #[allow(dead_code)]
 #[test]
@@ -53,8 +55,8 @@ pub fn display_person() {
     println!("普通打印 Debug方式->{:?}", peter);
     // 美化打印
     println!("美化打印 Debug方式->{:#?}", peter);
-   //display 方式打印
-    println!("display方式打印->{}",peter);
+    //display 方式打印
+    println!("display方式打印->{}", peter);
 
     let point: Point = Point { x: 10.3, y: 0.4 };
 

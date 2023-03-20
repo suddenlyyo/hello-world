@@ -6,8 +6,15 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-rand = "0.8.5"
+rand = "*"
 #json 处理工具
-serde_json = "1.0.94"
+serde = "*"
+serde_derive = "*"
+serde_json = "*"
 #http请求工具
-reqwest = { version = "0.11", features = ["json"] }
+reqwest = { version = "*", features = ["json"] }
+#异步调试
+actix-rt = "*"
+#日志记录
+log = "*"
+env_logger="*"

@@ -8,20 +8,16 @@ mod hash_map_demo;
 mod panic_demo;
 mod closures_demo;
 mod iterator_demo;
+mod console_logger;
 mod get_token;
 
 
 fn main() {
-    //guess::demo_input();
-    //num_demo::pow_demo();
-    //tuple_demo::tup_demo();
-    //array_demo::array_test();
-    //vec_demo::vec_test();
-    // hash_map_demo::hash_map();
-    // panic_demo::propagating_panic().unwrap();
-    // get_token::request_get_token();
-    //struct_demo::display_person();
-    //closures_demo::closures_test();
-    iterator_demo::iterator_test();
+
+    //panic_demo::panic_demo_match();
+    //panic_demo::panic_demo_unwrap();
+    // panic_demo::panic_demo_expect();
+    //panic_demo::read_username_from_file().unwrap();
+    panic_demo::propagating_panic().unwrap();
 }
 
