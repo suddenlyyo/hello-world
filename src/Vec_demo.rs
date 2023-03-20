@@ -2,6 +2,7 @@
  * vector demo
  */
 #[allow(dead_code,unused_variables)]
+#[test]
 pub fn vec_test() {
     //可变的方式定义 vector
     let mut v = Vec::new();

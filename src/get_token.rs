@@ -4,6 +4,7 @@ use serde_json::{Map, Value};
 
 // 该属性用于隐藏对未使用代码的警告。
 #[allow(dead_code)]
+#[test]
 pub async fn request_get_token() -> Result<(), Box<dyn std::error::Error>> {
     let json_string = "{
 	\"gatewayUrl\": \"https://api.test.zcareze.com\",

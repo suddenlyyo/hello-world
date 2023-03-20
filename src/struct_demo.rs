@@ -43,6 +43,7 @@ impl fmt::Display for Person {
 }
 // 该属性用于隐藏对未使用代码的警告。
 #[allow(dead_code)]
+#[test]
 pub fn display_person() {
     let name = String::from("Peter");
     let age = 27;
