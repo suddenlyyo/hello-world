@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+/*use std::collections::HashMap;
 use ini::Ini;
 use get_token::AccessToken;
 
@@ -10,10 +10,10 @@ mod tests {
 
     #[test]
     fn test_trans_handle() {
-        let transcode = "000".to_string();
-        let param = "cs".to_string();
-        let result = trade_handle(&transcode, &param);
-        println!("交易码:{},入参:{},调用结果:{}", transcode, param, result);
+        let trade_code = "000".to_string();
+        let trade_param = "cs".to_string();
+        let result = trade_handle(&trade_code, &trade_param);
+        println!("交易码:{},入参:{},调用结果:{}", trade_code, trade_param, result);
     }
 
     #[test]
@@ -25,8 +25,9 @@ mod tests {
 	"ployCode": "01"
      }"#;
         let get_token = get_token::get_token(json_string);
+        println!("获取token结果->{:?}", get_token);
         let token: AccessToken = match get_token {
-            Ok(get_token) => get_token,
+            Ok(AccessToken) => crate::get_token::AccessToken,
             Err(error) => {
                 panic!("An error occurred in getting token->{:?}", error)
             }
@@ -75,4 +76,4 @@ fn f02(transcode: &String, param: &String) -> String {
     hello.push_str("完成调用");
     hello
 }
-*/
+*/*/

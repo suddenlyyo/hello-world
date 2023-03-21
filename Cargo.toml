@@ -1,8 +1,16 @@
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-
-
 #管理多个相关的协同开发的包,类似Java的maven多模块管理
 [workspace]
 members = [
     "crates/cashier_assistant",
     "crates/binary_demo"]
+#Cargo有两个主要的配置：运行cargo build时采用的dev配置和运行cargo build --release的release配置.
+#dev配置被定义为开发时的好的默认配置,release 配置则有着良好的发布构建的默认配置
+#当项目的 Cargo.toml文件中没有任何[profile.*]部分的时候,Cargo会对每一个配置都采用默认设置.
+#通过在[profile.*]对应的部分中增加任何定制的配置，我们可以覆盖任意默认设置的子集.
+#设置控制Rust会对代码进行何种程度的优化.这个配置的值从0到3.越高的优化级别需要更多的时间编译.
+#dev的opt-level默认为0.release配置的opt-level默认为3.
+[profile.dev]
+opt-level = 0
+[profile.release]
+opt-level = 3

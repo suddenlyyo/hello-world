@@ -9,6 +9,7 @@ mod panic_demo;
 mod closures_demo;
 mod iterator_demo;
 mod console_logger;
+mod smart_pointers;
 mod get_token;
 
 
