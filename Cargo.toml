@@ -1,20 +1,8 @@
-[package]
-name = "helloworld"
-version = "0.1.0"
-edition = "2021"
-
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
-[dependencies]
-rand = "*"
-#json 处理工具
-serde = "*"
-serde_derive = "*"
-serde_json = "*"
-#http请求工具
-reqwest = { version = "*", features = ["json"] }
-#异步调试
-actix-rt = "*"
-#日志记录
-log = "*"
-env_logger="*"
+
+#管理多个相关的协同开发的包,类似Java的maven多模块管理
+[workspace]
+members = [
+    "crates/cashier_assistant",
+    "crates/binary_demo"]

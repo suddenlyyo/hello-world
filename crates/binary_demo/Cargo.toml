@@ -1,0 +1,21 @@
+[package]
+name = "binary_demo"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+cashier_assistant = { path = "../cashier_assistant" }
+rand = "*"
+#json 处理工具
+serde = "*"
+serde_derive = "*"
+serde_json = "*"
+#http请求工具
+reqwest = "*"
+#异步调试
+actix-rt = "*"
+#日志记录
+log = "*"
+env_logger = "*"
