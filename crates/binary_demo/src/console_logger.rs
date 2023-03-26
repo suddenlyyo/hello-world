@@ -39,6 +39,7 @@ fn replace_err_test() {
 ///实现一个打印到stdout的自定义记录器 ConsoleLogger.<br>
 ///为了使用日志宏,ConsoleLogger实现了log::Log trait,通过log::set_logger安置.<br>
 ///日志等级从高到低：error!!>info>debug!>trance!
+/// ***
 #[allow(unused)]
 pub fn custom_log(level:LevelFilter){
     log::set_logger(&CONSOLE_LOGGER).unwrap();

@@ -1,3 +1,4 @@
+use std::ops;
 use std::ops::Deref;
 use crate::smart_pointers::List::{Cons, Nil};
 
@@ -72,6 +73,7 @@ fn dereference_test() {
     assert_eq!(5, x);
     assert_eq!(5, t);
 }
+
 #[test]
 fn box_dereference_test() {
     //像引用一样使用 Box<T>
@@ -81,7 +83,10 @@ fn box_dereference_test() {
     assert_eq!(5, x);
     assert_eq!(5, *y);
 }
+
 ///# 自定义智能指针
+/// PS:我们将要构建的 MyBox<T> 类型与真正的 Box<T> 有一个很大的区别：我们的版本不会在堆上储存数据。
+/// 这个例子重点关注 Deref，所以其数据实际存放在何处，相比其类似指针的行为来说不算重要
 struct MyBox<T>(T);
 
 impl<T> MyBox<T> {
@@ -89,6 +94,7 @@ impl<T> MyBox<T> {
         MyBox(x)
     }
 }
+
 /// # 实现解引用
 impl<T> Deref for MyBox<T> {
     type Target = T;
@@ -97,6 +103,7 @@ impl<T> Deref for MyBox<T> {
         &self.0
     }
 }
+
 #[test]
 fn my_box_dereference_test() {
     let x = 5;
@@ -104,4 +111,14 @@ fn my_box_dereference_test() {
 
     assert_eq!(5, x);
     assert_eq!(5, *y);
+}
+/// # 函数和方法的隐式解引用强制转换
+/// ```
+///解引用强制转换（deref coercions）是 Rust 在函数或方法传参上的一种便利。解引用强制转换只能工作在实现了 Deref trait 的类型上。解引用强制转换将一种类型（A）隐式转换为另外一种类型（B）的引用，因为 A 类型实现了 Deref trait，并且其关联类型是 B 类型。
+/// ```
+///***
+
+#[test]
+fn deref_str() {
+
 }

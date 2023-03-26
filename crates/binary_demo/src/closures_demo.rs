@@ -1,6 +1,6 @@
 ///Rust 的 闭包（closures）是可以保存进变量或作为参数传递给其他函数的匿名函数。
 /// 可以在一个地方创建闭包，然后在不同的上下文中执行闭包运算。不同于函数，闭包允许捕获调用者作用域中的值
-
+/// ***
 use std::thread;
 use std::time::Duration;
 
@@ -38,9 +38,7 @@ fn generate_workout(intensity: u32, random_number: u32) {
         if random_number == 3 {
             println!("Take a break today! Remember to stay hydrated!");
         } else {
-            println!(
-                "Today, run for {} minutes!",
-                expensive_closure(intensity)
+            println!("Today, run for {} minutes!", expensive_closure(intensity)
             );
         }
     }
