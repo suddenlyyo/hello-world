@@ -1,8 +1,8 @@
+use serde_derive::Deserialize;
+use serde_json::{from_str, to_string, Value};
 use std::collections::HashMap;
 use std::io;
 use std::time::Duration;
-use serde_json::{from_str, to_string, Value};
-use serde_derive::Deserialize;
 
 // `derive` 属性会自动创建所需的实现，使这个 `struct` 能使用 `fmt::Debug` 打印。
 #[derive(Deserialize, Debug)]
@@ -17,7 +17,7 @@ pub fn add(left: usize, right: usize) -> usize {
     left + right
 }
 
-#[cfg ! (test)]
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -29,7 +29,6 @@ mod tests {
 }
 // 该属性用于隐藏对未使用代码的警告。
 #[allow(dead_code)]
-#[actix_rt::test]
 pub async fn request_get_token() -> Result<(), Box<dyn std::error::Error>> {
     let json_string = r#"{
 	"gatewayUrl": "https://api.test.zcareze.com",
@@ -40,15 +39,22 @@ pub async fn request_get_token() -> Result<(), Box<dyn std::error::Error>> {
     //字符串转json
     let request: Value = serde_json::from_str(json_string)?;
     //空判断
-    if request["gatewayUrl"].to_string().is_empty() { panic!("网关地址不能为空") }
-    if request["appId"].to_string().is_empty() { panic!("应用ID不能为空") }
-    if request["secret"].to_string().is_empty() { panic!("应用密钥不能为空") }
-    if request["ployCode"].to_string().is_empty() { panic!("策略编码不能为空") }
+    if request["gatewayUrl"].to_string().is_empty() {
+        panic!("网关地址不能为空")
+    }
+    if request["appId"].to_string().is_empty() {
+        panic!("应用ID不能为空")
+    }
+    if request["secret"].to_string().is_empty() {
+        panic!("应用密钥不能为空")
+    }
+    if request["ployCode"].to_string().is_empty() {
+        panic!("策略编码不能为空")
+    }
     //解析json入参拼接请求地址并打印显示
     let mut api_url = request["gatewayUrl"].as_str().unwrap().to_string();
     //判断传入的地址是否包含斜杠或转义的斜杠
-    if api_url.ends_with("/") || api_url.ends_with("\\")
-    {
+    if api_url.ends_with("/") || api_url.ends_with("\\") {
         api_url.push_str("ogi/auth/token/getAssistantToken");
     } else {
         api_url.push_str("/ogi/auth/token/getAssistantToken");
@@ -75,4 +81,3 @@ pub async fn request_get_token() -> Result<(), Box<dyn std::error::Error>> {
     println!("获取token结果->{}", body);
     Ok(())
 }
-
