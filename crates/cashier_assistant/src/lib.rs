@@ -19,10 +19,10 @@ mod tests {
     #[test]
     fn test_get_token() {
         let json_string = r#"{
-	"gatewayUrl": "https://api.test.zcareze.com",
-	"appId": "zcsDURkEkj2UIm9A39",
-	"secret": "7701aedf2674ad33df15e45fb5899874",
-	"ployCode": "01"
+    "gatewayUrl": "https://api.test.zcareze.com",
+    "appId": "zcsDURkEkj2UIm9A39",
+    "secret": "7701aedf2674ad33df15e45fb5899874",
+    "ployCode": "01"
      }"#;
         let get_token = get_token::get_token(json_string);
         println!("获取token结果->{:?}", get_token);

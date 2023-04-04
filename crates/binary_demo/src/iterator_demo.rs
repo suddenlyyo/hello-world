@@ -26,4 +26,3 @@ fn iterator_sum() {
 
     assert_eq!(total, 6);
 }
-

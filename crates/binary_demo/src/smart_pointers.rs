@@ -1,6 +1,6 @@
-use std::ops;
+
+
 use std::ops::Deref;
-use crate::smart_pointers::List::{Cons, Nil};
 
 ///# 指针 (pointer)是一个包含内存地址的变量的通用概念.
 ///# 智能指针(smart pointers)是一类数据结构,它们的表现类似指针，但是也拥有额外的元数据和功能.
@@ -50,10 +50,7 @@ enum List {
 fn box_test_recursive() {
     //Box 允许创建递归类型
     //使用 cons list 来储存列表 1, 2, 3
-    let list = Cons(1,
-                    Box::new(Cons(2,
-                                  Box::new(Cons(3,
-                                                Box::new(Nil))))));
+    let list = Cons(1, Box::new(Cons(2, Box::new(Cons(3, Box::new(Nil))))));
     println!("{:?}", list);
 }
 
@@ -119,6 +116,4 @@ fn my_box_dereference_test() {
 ///***
 
 #[test]
-fn deref_str() {
-
-}
+fn deref_str() {}

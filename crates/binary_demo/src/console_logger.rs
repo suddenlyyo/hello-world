@@ -1,5 +1,5 @@
-use log::{Record, Level, Metadata, LevelFilter};
 use env_logger::{Builder, Target};
+use log::{Level, LevelFilter, Metadata, Record};
 
 static CONSOLE_LOGGER: ConsoleLogger = ConsoleLogger;
 
@@ -22,17 +22,13 @@ impl log::Log for ConsoleLogger {
 fn replace_err() {
     //记录信息时，用标准输出 stdout 替换标准错误 stderr
     //使用 Builder::target 创建自定义的日志记录器配置，将日志输出的目标设置为 Target::Stdout
-    Builder::new()
-        .target(Target::Stdout)
-        .init();
+    Builder::new().target(Target::Stdout).init();
 }
 #[test]
 fn replace_err_test() {
     //记录信息时，用标准输出 stdout 替换标准错误 stderr
     //使用 Builder::target 创建自定义的日志记录器配置，将日志输出的目标设置为 Target::Stdout
-    Builder::new()
-        .target(Target::Stdout)
-        .init();
+    Builder::new().target(Target::Stdout).init();
 
     log::error!("This error has been printed to Stdout");
 }
@@ -41,14 +37,14 @@ fn replace_err_test() {
 ///日志等级从高到低：error!!>info>debug!>trance!
 /// ***
 #[allow(unused)]
-pub fn custom_log(level:LevelFilter){
+pub fn custom_log(level: LevelFilter) {
     log::set_logger(&CONSOLE_LOGGER).unwrap();
     log::set_max_level(level);
 }
 #[test]
 fn println_log() {
-//实现一个打印到 stdout 的自定义记录器 ConsoleLogger。
-// 为了使用日志宏，ConsoleLogger 实现了 log::Log trait，通过 log::set_logger 安置
+    //实现一个打印到 stdout 的自定义记录器 ConsoleLogger。
+    // 为了使用日志宏，ConsoleLogger 实现了 log::Log trait，通过 log::set_logger 安置
     log::set_logger(&CONSOLE_LOGGER).unwrap();
     log::set_max_level(LevelFilter::Info);
 

@@ -36,7 +36,6 @@ fn t() {
     let remainder = 43 % 5;
 }
 
-
 /**
  * 数字类型demo
  */
