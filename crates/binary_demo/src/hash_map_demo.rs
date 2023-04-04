@@ -1,5 +1,3 @@
-
-
 #[allow(dead_code, unused_variables)]
 #[test]
 pub fn hash_map() {
