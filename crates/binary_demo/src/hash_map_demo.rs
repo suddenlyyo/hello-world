@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 #[allow(dead_code, unused_variables)]
 #[test]
 pub fn hash_map() {
