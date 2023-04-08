@@ -1,5 +1,5 @@
-use std::ops::Deref;
 use crate::smart_pointers::List::{Cons, Nil};
+use std::ops::Deref;
 
 ///# 指针 (pointer)是一个包含内存地址的变量的通用概念.
 ///# 智能指针(smart pointers)是一类数据结构,它们的表现类似指针，但是也拥有额外的元数据和功能.

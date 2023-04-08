@@ -5,14 +5,12 @@ mod guess;
 mod hash_map_demo;
 mod iterator_demo;
 mod num_demo;
+mod option_demo;
 mod panic_demo;
 mod smart_pointers;
 mod struct_demo;
 mod tuple_demo;
 mod vec_demo;
-mod multi_threading;
-mod future_demo;
-
 fn main() {
     //panic_demo::panic_demo_match();
     //panic_demo::panic_demo_unwrap();
