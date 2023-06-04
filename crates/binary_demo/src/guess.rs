@@ -2,6 +2,7 @@ use rand::Rng;
 use std::io;
 
 #[allow(dead_code, unused_variables)]
+#[test]
 pub fn demo_input() {
     println!("Guess the number!");
 
