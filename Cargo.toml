@@ -2,7 +2,6 @@
 #管理多个相关的协同开发的包,类似Java的maven多模块管理
 [workspace]
 members = [
-    "crates/cashier_assistant",
     "crates/binary_demo",
     "crates/library_demo"]
 #Cargo有两个主要的配置：运行cargo build时采用的dev配置和运行cargo build --release的release配置.

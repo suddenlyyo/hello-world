@@ -4,7 +4,11 @@ version = "0.1.0"
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-
+#在使用 Cargo 应用第三方库时，features 可以用来选择或者启用库中的不同功能或者特性。具体来说，features 可以用来：
+#  1.启用或者禁用库中的某些功能，以便适应不同的需求；
+#  2.选择库中的某些特性，以便解决一些特定的问题；
+#  3.优化库的性能或者减小库的体积，以便更加适合特定的应用场景。
+#通过在 Cargo.toml 文件中设置 features，开发者可以根据自己的需要定制化使用第三方库，以便更好地满足自己的需求。
 [dependencies]
 
 [lib]

@@ -11,10 +11,16 @@ mod smart_pointers;
 mod struct_demo;
 mod tuple_demo;
 mod vec_demo;
+mod future_demo;
+mod sync_call_async;
+mod lazy_static_demo;
+
+#[macro_use]
+extern crate lazy_static;
 fn main() {
     //panic_demo::panic_demo_match();
     //panic_demo::panic_demo_unwrap();
     // panic_demo::panic_demo_expect();
-    //panic_demo::read_username_from_file().unwrap();
-    panic_demo::propagating_panic().unwrap();
+      panic_demo::read_username_from_file().unwrap();
+    //panic_demo::propagating_panic().unwrap();
 }

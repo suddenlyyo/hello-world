@@ -3,7 +3,7 @@ use std::thread;
 use std::time::Duration;
 
 #[test]
-fn mutli_threading_demo() {
+fn multi_threading_demo() {
     let handle = thread::spawn(|| {
         for i in 1..10 {
             println!("hi number {} from the spawned thread!", i);

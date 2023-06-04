@@ -6,7 +6,6 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-cashier_assistant = { path = "../cashier_assistant" }
 rand = "*"
 #json 处理工具
 serde = "*"
@@ -19,3 +18,5 @@ actix-rt = "*"
 #日志记录
 log = "*"
 env_logger = "*"
+#
+lazy_static = "1.4.0"
