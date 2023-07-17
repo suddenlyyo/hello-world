@@ -18,4 +18,9 @@ pub fn vec_test() {
         Some(v3) => println!("获取到vec中的值{}", v3),
         None => println!("获取值失败"),
     }
+    //遍历vector
+    println!("遍历vector");
+    for i in &v {
+        println!("{}", i);
+    }
 }
