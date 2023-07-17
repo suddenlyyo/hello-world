@@ -92,7 +92,7 @@ fn plus_one(x: Option<i32>) -> Option<i32> {
 #[test]
 fn match_demo() {
     let five = Some(5);
-    let six = plus_one(five);
+    let six = plus_one(five).expect("未获取到值!");
     println!("拿到值了！{:?}",six);
 }
 //endregion
