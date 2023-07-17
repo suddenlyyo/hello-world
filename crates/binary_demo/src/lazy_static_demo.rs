@@ -1,12 +1,11 @@
-use std::sync::Mutex;
 use lazy_static::lazy_static;
+use std::sync::Mutex;
 
 lazy_static! {
-    static ref MY_STRUCT: Mutex<MyStruct> = Mutex::new(
-        MyStruct{
+    static ref MY_STRUCT: Mutex<MyStruct> = Mutex::new(MyStruct {
         my_property: String::new(),
         my_int_property: 1,
-        my_vec:Vec::new(),
+        my_vec: Vec::new(),
     });
 }
 

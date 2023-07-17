@@ -110,13 +110,13 @@ enum Food {
     Carrot,
     Potato,
 }
-
+/// 去皮
 #[derive(Debug)]
 struct Peeled(Food);
-
+///切碎
 #[derive(Debug)]
 struct Chopped(Food);
-
+///烹饪
 #[derive(Debug)]
 struct Cooked(Food);
 
@@ -138,6 +138,10 @@ fn chop(peeled: Option<Peeled>) -> Option<Chopped> {
 
 // 烹饪食物。这里，我们使用 `map()` 来替代 `match` 以处理各种情况。
 fn cook(chopped: Option<Chopped>) -> Option<Cooked> {
+    // match chopped {
+    //     Some(chopped(food)) => Some(Cooked(food)),
+    //     None => None,
+    // }
     chopped.map(|Chopped(food)| Cooked(food))
 }
 

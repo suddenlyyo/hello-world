@@ -2,6 +2,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
+
 /// # Rust异步
 /// ```
 /// Rust中的异步编程是通过async/await语法实现的。该语法使得开发者可以使用类似于同步代码的方式来编写非阻塞的异步代码。Rust的异步编程依赖于Future trait和Tokio等异步运行时库，它们提供了基本的异步操作和事件循环机制。Rust的异步编程还提供了一种称为"async streams"的特殊类型，用于处理流式数据。
@@ -80,6 +81,7 @@ async fn print_delayed_string(delay: Duration) {
     };
     println!("{}", delayed_string.await);
 }
+
 #[test]
 fn future_test() {
     tokio::runtime::Runtime::new().unwrap().block_on(async {
@@ -96,7 +98,7 @@ struct MyFuture;
 
 impl Future for MyFuture {
     type Output = i32;
-
+    #[allow(dead_code, unused_variables)]
     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
         Poll::Ready(1)
     }

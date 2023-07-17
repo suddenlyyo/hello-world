@@ -27,4 +27,6 @@ pub fn array_test() {
         "The value of the element at index {} is: {}",
         index, element
     );
+    //对于每个元素都相同的情况，还可以通过指定初始值、后跟分号和方括号中的数组长度来初始化数组
+    let a = [3; 5];
 }

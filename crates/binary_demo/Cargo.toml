@@ -20,3 +20,5 @@ log = "*"
 env_logger = "*"
 #
 lazy_static = "1.4.0"
+#异步运行时
+tokio = { version = "*", features = ["full"] }

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-#[allow(dead_code, unused_variables,unused_imports)]
+#[allow(dead_code, unused_variables, unused_imports)]
 #[test]
 pub fn hash_map() {
     let mut map = HashMap::new();
