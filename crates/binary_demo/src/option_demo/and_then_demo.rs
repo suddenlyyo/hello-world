@@ -68,31 +68,3 @@ fn test() {
     eat(sushi, Day::Wednesday);
 }
 
-//region option 对match 、if let 测试
-#[derive(Debug)]
-struct Info {
-    name: Option<String>,
-    addr: Option<String>,
-    phone: Option<usize>,
-}
-#[test]
-fn demo1() {
-    let five = Some(5);
-    if let Some(5) = five {
-        println!("拿到值了！");
-    }
-}
-fn plus_one(x: Option<i32>) -> Option<i32> {
-    match x {
-        None => None,
-        Some(i) => Some(i + 1),
-    }
-}
-
-#[test]
-fn match_demo() {
-    let five = Some(5);
-    let six = plus_one(five).expect("未获取到值!");
-    println!("拿到值了！{:?}",six);
-}
-//endregion

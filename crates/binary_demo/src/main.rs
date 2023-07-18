@@ -14,6 +14,7 @@ mod struct_demo;
 mod sync_call_async;
 mod tuple_demo;
 mod vec_demo;
+mod string_demo;
 
 fn main() {
     //panic_demo::panic_demo_match();

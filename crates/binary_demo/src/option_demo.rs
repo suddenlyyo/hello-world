@@ -6,6 +6,34 @@
 ///这些选项可以通过 match 显式地处理，或使用 unwrap 隐式地处理。隐式处理要么 返回 Some 内部的元素，要么就 panic。
 /// 请注意，手动使用 expect 方法自定义 panic 信息是可能的，但相比显式 处理，unwrap 的输出仍显得不太有意义。在下面例子中，显式处理将举出更受控制的结果，同时如果需要的话，仍然可以使程序 panic.
 ///```
+//region option 对match 、if let 测试
+#[derive(Debug)]
+struct Info {
+    name: Option<String>,
+    addr: Option<String>,
+    phone: Option<usize>,
+}
+#[test]
+fn demo1() {
+    let five = Some(5);
+    if let Some(5) = five {
+        println!("拿到值了！");
+    }
+}
+fn plus_one(x: Option<i32>) -> Option<i32> {
+    match x {
+        None => None,
+        Some(i) => Some(i + 1),
+    }
+}
+
+#[test]
+fn match_demo() {
+    let five = Some(5);
+    let six = plus_one(five).expect("未获取到值!");
+    println!("拿到值了！{:?}",six);
+}
+//endregion
 
 // 平民（commoner）们见多识广，收到什么礼物都能应对。
 // 所有礼物都显式地使用 `match` 来处理。
