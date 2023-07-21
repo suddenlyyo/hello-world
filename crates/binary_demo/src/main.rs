@@ -15,7 +15,7 @@ mod sync_call_async;
 mod tuple_demo;
 mod vec_demo;
 mod string_demo;
-
+mod trait_demo;
 fn main() {
     //panic_demo::panic_demo_match();
     //panic_demo::panic_demo_unwrap();
