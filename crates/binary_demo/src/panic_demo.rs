@@ -2,6 +2,8 @@ use std::fs::File;
 use std::io;
 use std::io::Read;
 
+//运行“RUST_BACKTRACE=1 cargo run”可以看到错误回溯的详细信息
+
 #[allow(dead_code, unused_variables)]
 /// 恐慌处理match匹配错误
 pub fn panic_demo_match() {
