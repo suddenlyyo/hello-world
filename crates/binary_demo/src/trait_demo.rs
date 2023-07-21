@@ -65,6 +65,18 @@ impl Tweet {
     }
     // 这个函数签名就显得不那么杂乱，函数名、参数列表和返回值类型都离得很近，看起来跟没有那么多 trait bounds 的函数很像
     //endregion
+
+    //region返回实现了 trait 的类型
+    //也可以在返回值中使用 impl Trait 语法，来返回实现了某个 trait 的类型：
+    fn returns_summarizable() -> impl Summary {
+        Tweet {
+            username: String::from("horse_ebooks"),
+            content: String::from("of course, as you probably already know, people"),
+            reply: false,
+            retweet: false,
+        }
+    }
+    //endregion
 }
 
 //Tweet结构体实现了Summary trait
