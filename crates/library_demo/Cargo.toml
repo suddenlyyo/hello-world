@@ -18,4 +18,5 @@ name = "library_demo"
 #dylib:Rust规范的动态链接库，windows上编译成.dll，linux上编译成.so，也只能被Rust调用；
 #cdylib:满足C语言规范的动态链接库，windows上编译成.dll，linux上编译成.so，可以被其他语言调用
 #staticlib:静态库，windows上编译成.lib，linux上编译成.a，可以被其他语言调用
-crate-type = ["cdylib"]
+# 指定生成的库类型
+crate-type = ["rlib"]
