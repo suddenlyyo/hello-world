@@ -16,6 +16,10 @@ pub fn closures_test() {
 fn generate_workout(intensity: u32, random_number: u32) {
     //闭包的定义以一对竖线（|）开始，在竖线中指定闭包的参数,
     // 如果有多于一个参数，可以使用逗号分隔，比如 |param1, param2|
+    //参数之后是存放闭包体的大括号 —— 如果闭包体只有一行则大括号是可以省略的。大括号之后闭包的结尾，
+    // 需要用于 let 语句的分号。因为闭包体的最后一行没有分号（正如函数体一样），
+    // 所以闭包体（num）最后一行的返回值作为调用闭包时的返回值 。
+    // 注意这个 let 语句意味着 expensive_closure 包含一个匿名函数的 定义，不是调用匿名函数的 返回值
     let expensive_closure = |num| {
         println!("calculating slowly...");
         thread::sleep(Duration::from_secs(2));
