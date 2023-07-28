@@ -38,6 +38,7 @@ fn generate_workout(intensity: u32, random_number: u32) {
 
 //闭包会捕获其环境,可以捕获其环境并访问其被定义的作用域的变量
 #[allow(dead_code)]
+#[test]
 fn test() {
     let x = 4;
 
