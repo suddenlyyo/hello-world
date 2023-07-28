@@ -1,7 +1,7 @@
 ///Rust 的 闭包（closures）是可以保存进变量或作为参数传递给其他函数的匿名函数。
 /// 可以在一个地方创建闭包，然后在不同的上下文中执行闭包运算。不同于函数，闭包允许捕获调用者作用域中的值
 /// ***
-use std::thread;
+use std::{mem, thread};
 use std::time::Duration;
 
 #[allow(dead_code, unused_variables)]
@@ -12,6 +12,7 @@ pub fn closures_test() {
 
     generate_workout(simulated_user_specified_value, simulated_random_number);
 }
+
 #[allow(unused)]
 fn generate_workout(intensity: u32, random_number: u32) {
     //闭包的定义以一对竖线（|）开始，在竖线中指定闭包的参数,
@@ -47,4 +48,58 @@ fn test() {
     let y = 4;
 
     assert!(equal_to_x(y));
+}
+
+// Fn：表示捕获方式为通过引用（&T）的闭包
+// FnMut：表示捕获方式为通过可变引用（&mut T）的闭包
+// FnOnce：表示捕获方式为通过值（T）的闭包
+// 该函数将闭包作为参数并调用它。
+#[allow(dead_code)]
+fn apply<F>(f: F) where
+// 闭包没有输入值和返回值。
+    F: FnOnce() {
+    // ^ 试一试：将 `FnOnce` 换成 `Fn` 或 `FnMut`。
+
+    f();
+}
+
+// 输入闭包，返回一个 `i32` 整型的函数。
+fn apply_to_3<F>(f: F) -> i32 where
+// 闭包处理一个 `i32` 整型并返回一个 `i32` 整型。
+    F: Fn(i32) -> i32 {
+
+    f(3)
+}
+#[test]
+fn demo() {
+
+    let greeting = "hello";
+    // 不可复制的类型。
+    // `to_owned` 从借用的数据创建有所有权的数据。
+    let mut farewell = "goodbye".to_owned();
+
+    // 捕获 2 个变量：通过引用捕获 `greeting`，通过值捕获 `farewell`。
+    let diary = || {
+        // `greeting` 通过引用捕获，故需要闭包是 `Fn`。
+        println!("I said {}.", greeting);
+
+        // 下文改变了 `farewell` ，因而要求闭包通过可变引用来捕获它。
+        // 现在需要 `FnMut`。
+        farewell.push_str("!!!");
+        println!("Then I screamed {}.", farewell);
+        println!("Now I can sleep. zzzzz");
+
+        // 手动调用 drop 又要求闭包通过值获取 `farewell`。
+        // 现在需要 `FnOnce`。
+        mem::drop(farewell);
+    };
+
+    // 以闭包作为参数，调用函数 `apply`。
+    apply(diary);
+
+    // 闭包 `double` 满足 `apply_to_3` 的 trait 约束。
+    let double = |x| 2 * x;
+
+    println!("3 doubled: {}", apply_to_3(double));
+
 }
