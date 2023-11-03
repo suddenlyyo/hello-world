@@ -16,6 +16,8 @@ mod tuple_demo;
 mod vec_demo;
 mod string_demo;
 mod trait_demo;
+mod multi_threading;
+
 fn main() {
     //panic_demo::panic_demo_match();
     //panic_demo::panic_demo_unwrap();
