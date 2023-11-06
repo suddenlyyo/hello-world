@@ -17,7 +17,7 @@ mod vec_demo;
 mod string_demo;
 mod trait_demo;
 mod multi_threading;
-
+mod cell_demo;
 fn main() {
     //panic_demo::panic_demo_match();
     //panic_demo::panic_demo_unwrap();
