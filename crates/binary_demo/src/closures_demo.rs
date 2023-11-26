@@ -1,8 +1,8 @@
+use std::time::Duration;
 ///Rust 的 闭包（closures）是可以保存进变量或作为参数传递给其他函数的匿名函数。
 /// 可以在一个地方创建闭包，然后在不同的上下文中执行闭包运算。不同于函数，闭包允许捕获调用者作用域中的值
 /// ***
 use std::{mem, thread};
-use std::time::Duration;
 
 #[allow(dead_code, unused_variables)]
 #[test]
@@ -55,24 +55,26 @@ fn test() {
 // FnOnce：表示捕获方式为通过值（T）的闭包
 // 该函数将闭包作为参数并调用它。
 #[allow(dead_code)]
-fn apply<F>(f: F) where
-// 闭包没有输入值和返回值。
-    F: FnOnce() {
+fn apply<F>(f: F)
+where
+    // 闭包没有输入值和返回值。
+    F: FnOnce(),
+{
     // ^ 试一试：将 `FnOnce` 换成 `Fn` 或 `FnMut`。
 
     f();
 }
 
 // 输入闭包，返回一个 `i32` 整型的函数。
-fn apply_to_3<F>(f: F) -> i32 where
-// 闭包处理一个 `i32` 整型并返回一个 `i32` 整型。
-    F: Fn(i32) -> i32 {
-
+fn apply_to_3<F>(f: F) -> i32
+where
+    // 闭包处理一个 `i32` 整型并返回一个 `i32` 整型。
+    F: Fn(i32) -> i32,
+{
     f(3)
 }
 #[test]
 fn demo() {
-
     let greeting = "hello";
     // 不可复制的类型。
     // `to_owned` 从借用的数据创建有所有权的数据。
@@ -101,5 +103,4 @@ fn demo() {
     let double = |x| 2 * x;
 
     println!("3 doubled: {}", apply_to_3(double));
-
 }

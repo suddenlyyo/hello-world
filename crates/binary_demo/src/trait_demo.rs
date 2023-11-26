@@ -4,7 +4,6 @@ use std::fmt::{Debug, Display};
 /// trait 告诉 Rust 编译器某个特定类型拥有可能与其他类型共享的功能。可以通过 trait 以一种抽象的方式定义共享的行为。可以使用 trait bounds 指定泛型是任何拥有特定行为的类型。
 /// 注意：trait 类似于其他语言中常被称为 接口（interfaces）的功能，虽然有一些不同。
 
-
 //region 定义trait
 pub trait Summary {
     fn summarize(&self) -> String;
@@ -22,7 +21,7 @@ pub struct Tweet {
     pub reply: bool,
     pub retweet: bool,
 }
-#[allow(unused,unused_variables)]
+#[allow(unused, unused_variables)]
 impl Tweet {
     //region trait 作为参数
     pub fn notify(item: impl Summary) {
@@ -55,11 +54,14 @@ impl Tweet {
     // 然而，使用过多的 trait bound 也有缺点。每个泛型有其自己的 trait bound，
     // 所以有多个泛型参数的函数在名称和参数列表之间会有很长的 trait bound 信息，
     // 这使得函数签名难以阅读。为此，Rust 有另一个在函数签名之后的 where 从句中指定 trait bound 的语法。所以除了这么写：
-    fn some_function<T: Display + Clone, U: Clone + Debug>(t: T, u: U) -> i32 { 1 }
+    fn some_function<T: Display + Clone, U: Clone + Debug>(t: T, u: U) -> i32 {
+        1
+    }
     //还可以像这样使用 where 从句：
     fn some_function_where<T, U>(t: T, u: U) -> i32
-        where T: Display + Clone,
-              U: Clone + Debug
+    where
+        T: Display + Clone,
+        U: Clone + Debug,
     {
         1
     }

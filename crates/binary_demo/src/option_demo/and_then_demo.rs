@@ -67,4 +67,3 @@ fn test() {
     eat(steak, Day::Tuesday);
     eat(sushi, Day::Wednesday);
 }
-
