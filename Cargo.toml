@@ -10,7 +10,8 @@ resolver = "2"
 
 members = [
     "crates/binary_demo",
-    "crates/library_demo"]
+    "crates/library_demo",
+    "crates/future_demo"]
 #Cargo有两个主要的配置：运行cargo build时采用的dev配置和运行cargo build --release的release配置.
 #dev配置被定义为开发时的好的默认配置,release 配置则有着良好的发布构建的默认配置
 #当项目的 Cargo.toml文件中没有任何[profile.*]部分的时候,Cargo会对每一个配置都采用默认设置.

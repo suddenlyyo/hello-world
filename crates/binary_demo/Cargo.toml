@@ -6,19 +6,3 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-rand = "*"
-#json 处理工具
-serde = "*"
-serde_derive = "*"
-serde_json = "*"
-#http请求工具
-reqwest = "*"
-#异步调试
-actix-rt = "*"
-#日志记录
-log = "*"
-env_logger = "*"
-#
-lazy_static = "1.4.0"
-#异步运行时
-tokio = { version = "*", features = ["full"] }

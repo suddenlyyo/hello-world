@@ -105,3 +105,6 @@ impl Future for MyFuture {
 }
 //在上面的代码中，MyFuture实现了Future trait，
 // 并将其Output类型指定为i32。在poll方法中，我们直接返回Poll::Ready(1)，表示异步计算已经完成并产生了一个值为1的结果。
+
+
+mod sync_call_async;
