@@ -15,6 +15,7 @@ mod struct_demo;
 mod trait_demo;
 mod tuple_demo;
 mod vec_demo;
+mod test_demo;
 fn main() {
     //panic_demo::panic_demo_match();
     //panic_demo::panic_demo_unwrap();
