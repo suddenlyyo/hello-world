@@ -53,7 +53,7 @@
 ///
 /// 在 Rust 中，要在同步方法中调用异步方法并不损失性能，需要使用异步运行时来执行异步代码。一种常见的做法是，在启动应用程序时创建一个异步运行时，并将其作为参数传递给所有需要异步操作的方法
 ///```
-///use std::sync::{Arc, Mutex};
+/// use std::sync::{Arc, Mutex};
 /// use std::thread;
 /// use tokio::runtime::{Builder, Runtime};
 ///

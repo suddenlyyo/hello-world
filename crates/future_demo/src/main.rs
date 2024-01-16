@@ -108,3 +108,5 @@ impl Future for MyFuture {
 
 
 mod sync_call_async;
+
+fn main() {}
