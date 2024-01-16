@@ -60,6 +60,9 @@ pub fn display_person() {
     println!("美化打印 Debug方式->{:#?}", peter);
     //display 方式打印
     println!("display方式打印->{}", peter);
+    //dbg宏控制台错误流输出,调用 dbg!宏会打印到标准错误控制台流（stderr），而不是 println!，后者会打印到标准输出控制台流（stdout）
+    print!("dbg方式打印:");
+    dbg!(peter);
 
     let point: Point = Point { x: 10.3, y: 0.4 };
 
