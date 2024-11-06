@@ -10,6 +10,7 @@ mod option_demo;
 mod panic_demo;
 mod smart_pointers;
 mod string_demo;
+mod slice_demo;
 mod struct_demo;
 
 mod trait_demo;
