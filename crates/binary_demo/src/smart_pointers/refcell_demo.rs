@@ -110,9 +110,9 @@ enum List {
     Nil,
 }
 
+use crate::smart_pointers::refcell_demo::List::{Cons, Nil};
 use std::cell::RefCell;
 use std::rc::Rc;
-
 #[test]
 fn rc_and_refcell() {
     let value = Rc::new(RefCell::new(5));

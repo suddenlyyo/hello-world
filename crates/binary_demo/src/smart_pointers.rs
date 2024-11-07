@@ -43,7 +43,7 @@ enum List {
     Cons(i32, Box<List>),
     Nil,
 }
-
+use crate::smart_pointers::List::{Cons, Nil};
 #[test]
 fn box_test_recursive() {
     //Box 允许创建递归类型

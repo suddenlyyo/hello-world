@@ -1,3 +1,7 @@
+use std::io;
+
+use rand::Rng;
+
 #[test]
 pub fn demo_input() {
     println!("Guess the number!");
