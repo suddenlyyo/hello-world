@@ -1,9 +1,7 @@
-use std::io;
-
 /**
  * 数组测试demo
  */
-#[allow(dead_code, unused_variables)]
+
 #[test]
 pub fn array_test() {
     let a = [1, 2, 3, 4, 5];

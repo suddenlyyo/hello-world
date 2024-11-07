@@ -1,10 +1,9 @@
-use std::time::Duration;
 ///Rust 的 闭包（closures）是可以保存进变量或作为参数传递给其他函数的匿名函数。
 /// 可以在一个地方创建闭包，然后在不同的上下文中执行闭包运算。不同于函数，闭包允许捕获调用者作用域中的值
 /// ***
-use std::{mem, thread};
+use std::thread;
+use std::time::Duration;
 
-#[allow(dead_code, unused_variables)]
 #[test]
 pub fn closures_test() {
     let simulated_user_specified_value = 10;
@@ -13,7 +12,6 @@ pub fn closures_test() {
     generate_workout(simulated_user_specified_value, simulated_random_number);
 }
 
-#[allow(unused)]
 fn generate_workout(intensity: u32, random_number: u32) {
     //闭包的定义以一对竖线（|）开始，在竖线中指定闭包的参数,
     // 如果有多于一个参数，可以使用逗号分隔，比如 |param1, param2|
@@ -38,7 +36,7 @@ fn generate_workout(intensity: u32, random_number: u32) {
 }
 
 //闭包会捕获其环境,可以捕获其环境并访问其被定义的作用域的变量
-#[allow(dead_code)]
+
 #[test]
 fn test() {
     let x = 4;
@@ -54,7 +52,7 @@ fn test() {
 // FnMut：表示捕获方式为通过可变引用（&mut T）的闭包
 // FnOnce：表示捕获方式为通过值（T）的闭包
 // 该函数将闭包作为参数并调用它。
-#[allow(dead_code)]
+
 fn apply<F>(f: F)
 where
     // 闭包没有输入值和返回值。

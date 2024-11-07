@@ -9,7 +9,7 @@ use std::fmt;
 /// ```
 /// ***
 // 单元结构体
-#[allow(dead_code)]
+
 struct Unit;
 
 // 元组结构体
@@ -22,7 +22,7 @@ struct Point {
 }
 
 // 结构体可以作为另一个结构体的字段
-#[allow(dead_code)]
+
 struct Rectangle {
     // 可以在空间中给定左上角和右下角在空间中的位置来指定矩形。
     top_left: Point,
@@ -32,7 +32,7 @@ struct Rectangle {
 ///`derive` 属性会自动创建所需的实现，使这个 `struct` 能使用 `fmt::Debug` 打印。
 #[derive(Debug)]
 // 该属性用于隐藏对未使用代码的警告。
-#[allow(dead_code)]
+
 struct Person {
     name: String,
     age: u8,
@@ -47,7 +47,7 @@ impl fmt::Display for Person {
 }
 
 // 该属性用于隐藏对未使用代码的警告。
-#[allow(dead_code)]
+
 #[test]
 pub fn display_person() {
     let name = String::from("Peter");

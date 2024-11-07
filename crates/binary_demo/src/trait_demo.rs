@@ -21,7 +21,6 @@ pub struct Tweet {
     pub reply: bool,
     pub retweet: bool,
 }
-#[allow(unused, unused_variables)]
 impl Tweet {
     //region trait 作为参数
     pub fn notify(item: impl Summary) {
@@ -83,7 +82,10 @@ impl Tweet {
 //Tweet结构体实现了Summary trait
 impl Summary for Tweet {
     fn summarize(&self) -> String {
-        format!("{}: {}", self.username, self.content)
+        format!(
+            "{}-{}-{}-{}",
+            self.username, self.content, self.reply, self.retweet
+        )
     }
 }
 

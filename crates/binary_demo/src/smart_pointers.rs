@@ -1,4 +1,3 @@
-use crate::smart_pointers::List::{Cons, Nil};
 use std::ops::Deref;
 
 ///# 指针 (pointer)是一个包含内存地址的变量的通用概念.
@@ -112,7 +111,6 @@ fn my_box_dereference_test() {
 /// ```
 ///解引用强制转换（deref coercions）是 Rust 在函数或方法传参上的一种便利。解引用强制转换只能工作在实现了 Deref trait 的类型上。解引用强制转换将一种类型（A）隐式转换为另外一种类型（B）的引用，因为 A 类型实现了 Deref trait，并且其关联类型是 B 类型。
 /// ```
-///***
 
 #[test]
 fn deref_str() {}

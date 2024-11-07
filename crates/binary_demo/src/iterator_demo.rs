@@ -1,7 +1,7 @@
 /// 迭代器
 /// 迭代器模式允许你对一个序列的项进行某些处理。迭代器（iterator）负责遍历序列中的每一项和决定序列何时结束的逻辑。当使用迭代器时，我们无需重新实现这些逻辑。
 /// 在 Rust 中，迭代器是 惰性的（lazy），这意味着在调用方法使用迭代器之前它都不会有效果
-#[allow(dead_code)]
+
 #[test]
 pub fn iterator_test() {
     let v = vec![1, 2, 3];
@@ -15,7 +15,7 @@ pub fn iterator_test() {
 ///调用 next 方法的方法被称为 消费适配器（consuming adaptors），因为调用他们会消耗迭代器
 /// 这个方法获取迭代器的所有权并反复调用 next 来遍历迭代器，因而会消费迭代器。
 /// 当其遍历每一个项时，它将每一个项加总到一个总和并在迭代完成时返回总和
-#[allow(unused)]
+
 #[test]
 fn iterator_sum() {
     let v1 = vec![1, 2, 3];

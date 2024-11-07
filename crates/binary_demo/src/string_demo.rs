@@ -1,5 +1,5 @@
 #[test]
-#[allow(unused_variables)]
+
 fn string_demo() {
     //创建一个空String
     let s = String::new();

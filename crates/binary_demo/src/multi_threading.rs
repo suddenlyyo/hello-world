@@ -1,7 +1,3 @@
-use std::sync::mpsc;
-use std::thread;
-use std::time::Duration;
-
 #[test]
 fn multi_threading_demo() {
     let handle = thread::spawn(|| {

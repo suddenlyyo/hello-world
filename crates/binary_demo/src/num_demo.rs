@@ -39,7 +39,7 @@ fn t() {
 /**
  * 数字类型demo
  */
-#[allow(dead_code)]
+
 #[test]
 pub fn pow_demo() {
     let base = 2u32;

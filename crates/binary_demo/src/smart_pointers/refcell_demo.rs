@@ -110,7 +110,6 @@ enum List {
     Nil,
 }
 
-use crate::smart_pointers::refcell_demo::List::{Cons, Nil};
 use std::cell::RefCell;
 use std::rc::Rc;
 
