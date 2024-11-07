@@ -51,8 +51,8 @@ pub fn panic_demo_unwrap() {
 pub fn panic_demo_expect() {
     let f2 = File::open("hello.txt").expect("Failed to open hello.txt");
 }
-///传播错误
 
+///传播错误
 pub fn read_username_from_file() -> Result<String, io::Error> {
     let f = File::open("hello.txt");
 
@@ -64,6 +64,12 @@ pub fn read_username_from_file() -> Result<String, io::Error> {
     let mut s = String::new();
 
     match f.read_to_string(&mut s) {
+        // Ok(_)：
+        // Ok(_) 是一个模式，匹配 Result 类型的 Ok 变体。
+        // _ 是一个通配符，表示我们不关心 Ok 变体的具体值。
+        // Ok(s)：
+        // 如果 read_to_string 成功（即返回 Ok），则执行 Ok(s)。
+        // Ok(s) 返回一个新的 Result 类型，表示操作成功，并携带字符串 s。
         Ok(_) => Ok(s),
         Err(e) => Err(e),
     }
