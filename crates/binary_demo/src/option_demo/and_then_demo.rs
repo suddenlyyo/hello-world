@@ -36,15 +36,16 @@ fn have_recipe(food: Food) -> Option<Food> {
 
 // 要做一份好菜，我们需要原材料和食谱。
 // 我们可以借助一系列 `match` 来表达这个逻辑：
-fn cookable_v1(food: Food) -> Option<Food> {
-    match have_ingredients(food) {
-        None => None,
-        Some(food) => match have_recipe(food) {
-            None => None,
-            Some(food) => Some(food),
-        },
-    }
-}
+//注释原因是v2才是更好的写法 如果不注释 cargo clippy 检查会有警告提示
+// fn cookable_v1(food: Food) -> Option<Food> {
+//     match have_ingredients(food) {
+//         None => None,
+//         Some(food) => match have_recipe(food) {
+//             None => None,
+//             Some(food) => Some(food),
+//         },
+//     }
+// }
 
 // 也可以使用 `and_then()` 把上面的逻辑改写得更紧凑：
 fn cookable_v2(food: Food) -> Option<Food> {

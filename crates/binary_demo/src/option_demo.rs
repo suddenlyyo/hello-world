@@ -160,7 +160,9 @@ fn peel(food: Option<Food>) -> Option<Peeled> {
     // }
 
     //注释部分更好的写法
-    food.map(|food| Peeled(food))
+    // food.map(|food| Peeled(food))
+    //更简化的写法
+    food.map(Peeled)
 }
 
 // 切食物。如果没有食物，就返回 `None`。否则返回切好的食物。
@@ -185,7 +187,7 @@ fn cook(chopped: Option<Chopped>) -> Option<Cooked> {
 
 // 这个函数会完成削皮切块烹饪一条龙。我们把 `map()` 串起来，以简化代码。
 fn process(food: Option<Food>) -> Option<Cooked> {
-    food.map(|f| Peeled(f))
+    food.map(Peeled)
         .map(|Peeled(f)| Chopped(f))
         .map(|Chopped(f)| Cooked(f))
 }
