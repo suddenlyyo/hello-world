@@ -12,6 +12,7 @@ struct Info {
     addr: Option<String>,
     phone: Option<usize>,
 }
+
 #[test]
 fn demo1() {
     let five = Some(5);
@@ -19,11 +20,15 @@ fn demo1() {
         println!("拿到值了！");
     }
 }
+
 fn plus_one(x: Option<i32>) -> Option<i32> {
-    match x {
-        None => None,
-        Some(i) => Some(i + 1),
-    }
+    // match x {
+    //     None => None,
+    //     Some(i) => Some(i + 1),
+    // }
+
+    //注释部分更好的写法
+    x.map(|x| x + 1)
 }
 
 #[test]
@@ -149,18 +154,24 @@ struct Cooked(Food);
 
 // 削皮。如果没有食物，就返回 `None`。否则返回削好皮的食物。
 fn peel(food: Option<Food>) -> Option<Peeled> {
-    match food {
-        Some(food) => Some(Peeled(food)),
-        None => None,
-    }
+    // match food {
+    //     Some(food) => Some(Peeled(food)),
+    //     None => None,
+    // }
+
+    //注释部分更好的写法
+    food.map(|food| Peeled(food))
 }
 
 // 切食物。如果没有食物，就返回 `None`。否则返回切好的食物。
 fn chop(peeled: Option<Peeled>) -> Option<Chopped> {
-    match peeled {
-        Some(Peeled(food)) => Some(Chopped(food)),
-        None => None,
-    }
+    // match peeled {
+    //     Some(Peeled(food)) => Some(Chopped(food)),
+    //     None => None,
+    // }
+
+    //注释部分更好的写法
+    peeled.map(|Peeled(food)| Chopped(food))
 }
 
 // 烹饪食物。这里，我们使用 `map()` 来替代 `match` 以处理各种情况。

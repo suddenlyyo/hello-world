@@ -1,6 +1,6 @@
 enum Status {
-    Rich = 888,
-    Poor = 002,
+    Rich = 1,
+    Poor = 2,
 }
 
 #[test]
