@@ -63,7 +63,9 @@ fn box_test_recursive() {
 fn dereference_test() {
     //创建了一个 i32 值的引用，接着使用解引用运算符解出所引用的值
     let x = 5;
-    let y = &x;
+    // let y = &x;
+    //上面的等价写法
+    let ref y = x;
     //解出所引用的值
     let t = *y;
     assert_eq!(5, x);
