@@ -26,3 +26,4 @@ fn iterator_sum() {
 
     assert_eq!(total, 6);
 }
+//在 Iter<'_, T> 中，'_' 是一个生命周期省略符，表示迭代器的生命周期与传入的引用相同。
