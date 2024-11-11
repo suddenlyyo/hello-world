@@ -7,7 +7,6 @@ use std::fmt;
 ///经典的 C 语言风格结构体（C struct）。
 /// 单元结构体（unit struct），不带字段，在泛型中很有用。
 /// ```
-/// ***
 // 单元结构体
 
 struct Unit;

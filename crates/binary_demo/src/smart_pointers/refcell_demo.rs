@@ -96,14 +96,69 @@ mod tests {
     }
 }
 
+//RefCell简单使用示例
+mod counter {
+    use super::*;
+    struct Counter {
+        count: RefCell<i32>,
+    }
+
+    impl Counter {
+        fn new() -> Self {
+            Counter {
+                count: RefCell::new(0),
+            }
+        }
+
+        fn increment(&self) {
+            *self.count.borrow_mut() += 1;
+        }
+
+        fn get_count(&self) -> i32 {
+            *self.count.borrow()
+        }
+    }
+
+    #[test]
+    fn test_counter() {
+        let counter = Counter::new();
+
+        counter.increment();
+        counter.increment();
+
+        println!("Count: {}", counter.get_count());
+    }
+}
+
+//多引用测试
+#[test]
+fn more_ref_demo() {
+    let x = RefCell::new(5);
+
+    // 获取第一个不可变引用
+    let b1 = x.borrow();
+    // let b2 = x.borrow_mut(); // 这行会引发 panic，因为我们已经有了一个活跃的不可变引用
+
+    // 释放第一个不可变引用
+    drop(b1);
+
+    // 现在可以获取可变引用
+    {
+        let mut b2 = x.borrow_mut();
+        *b2 += 1;
+    } // b2 的生命周期在这里结束，释放可变引用
+
+    let b3 = x.borrow(); // 再次获取不可变引用
+    println!("The value of x is: {}", *b3);
+}
 ///```
 ///RefCell<T> 在运行时记录借用
 ///当创建不可变和可变引用时，我们分别使用 & 和 &mut 语法。对于 RefCell<T> 来说，则是 borrow 和 borrow_mut 方法，这属于 RefCell<T> 安全 API 的一部分。borrow 方法返回 Ref<T> 类型的智能指针，borrow_mut 方法返回 RefMut 类型的智能指针。这两个类型都实现了 Deref，所以可以当作常规引用对待。
 /// RefCell<T> 记录当前有多少个活动的 Ref<T> 和 RefMut<T> 智能指针。每次调用 borrow，RefCell<T> 将活动的不可变借用计数加一。当 Ref<T> 值离开作用域时，不可变借用计数减一。
 /// 就像编译时借用规则一样，RefCell<T> 在任何时候只允许有多个不可变借用或一个可变借用
 ///```
-///***
 ///# 结合 Rc<T> 和 RefCell<T> 来拥有多个可变数据所有者
+/// 当你需要同时拥有多个所有者并且能够修改某个值的时候，可以将 RefCell<T> 包装在 Rc<T> 中。这样，即使数据是通过不可变引用共享的，你仍然可以在运行时安全地修改它
 #[derive(Debug)]
 enum List {
     Cons(Rc<RefCell<i32>>, Rc<List>),
@@ -125,4 +180,27 @@ fn rc_and_refcell() {
     println!("a after = {:?}", a);
     println!("b after = {:?}", b);
     println!("c after = {:?}", c);
+}
+
+mod person {
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    struct Person {
+        name: String,
+        age: RefCell<i32>,
+    }
+    #[test]
+    fn test_refcell() {
+        let person = Rc::new(Person {
+            name: "Alice".to_string(),
+            age: RefCell::new(30),
+        });
+
+        let person_clone = Rc::clone(&person);
+
+        *person_clone.age.borrow_mut() = 31;
+
+        println!("{} is now {} years old", person.name, *person.age.borrow());
+    }
 }
