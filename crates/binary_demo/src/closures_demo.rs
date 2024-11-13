@@ -101,3 +101,45 @@ fn demo() {
 
     println!("3 doubled: {}", apply_to_3(double));
 }
+
+// 闭包作为参数
+fn call_me<F>(f: F)
+where
+    F: FnOnce(),
+{
+    f();
+}
+#[test]
+fn test_closure_as_parameter() {
+    let closure = || println!("called closure!");
+    call_me(closure);
+}
+//闭包作为返回值
+fn create_fn() -> impl Fn() {
+    let text = "Fn".to_owned();
+
+    move || println!("This is a: {}", text)
+}
+
+fn create_fnmut() -> impl FnMut() {
+    let text = "FnMut".to_owned();
+
+    move || println!("This is a: {}", text)
+}
+
+fn create_fnonce() -> impl FnOnce() {
+    let text = "FnOnce".to_owned();
+
+    move || println!("This is a: {}", text)
+}
+
+#[test]
+fn test_closure() {
+    let fn_plain = create_fn();
+    let mut fn_mut = create_fnmut();
+    let fn_once = create_fnonce();
+
+    fn_plain();
+    fn_mut();
+    fn_once();
+}
