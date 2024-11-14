@@ -1,4 +1,4 @@
-use std::{sync::mpsc, thread, time::Duration};
+use std::{sync::mpsc, sync::Arc, sync::Mutex, thread, time::Duration};
 
 #[test]
 fn multi_threading_demo() {
@@ -33,3 +33,69 @@ fn channel_demo() {
     let received = rx.recv().unwrap();
     println!("Got: {}", received);
 }
+
+//使用 Mutex,共享状态并发
+#[test]
+fn mutex_demo() {
+    let m = Mutex::new(5);
+    {
+        let mut num = m.lock().unwrap();
+        *num = 6;
+    }
+    println!("m = {:?}", m);
+}
+//启动十个线程，并在各个线程中对同一个计数器值加一
+#[test]
+fn mutex_demo2() {
+    let counter = Arc::new(Mutex::new(0));
+    let mut handles = vec![];
+
+    for _ in 0..10 {
+        let counter = Arc::clone(&counter);
+        let handle = thread::spawn(move || {
+            let mut num = counter.lock().unwrap();
+            *num += 1;
+        });
+        handles.push(handle);
+    }
+
+    for handle in handles {
+        handle.join().unwrap();
+    }
+
+    println!("Result: {}", *counter.lock().unwrap());
+}
+//并行度低
+#[test]
+fn mutex_demo3() {
+    let counter = Arc::new(Mutex::new(0));
+
+    for _ in 0..10 {
+        let counter = Arc::clone(&counter);
+        let handle = thread::spawn(move || {
+            let mut num = counter.lock().unwrap();
+            *num += 1;
+        });
+        handle.join().unwrap();
+    }
+
+    println!("Result: {}", *counter.lock().unwrap());
+}
+// 比较和分析
+
+//     线程管理：
+//         第一种写法：将所有线程句柄存储在 handles 向量中，最后统一调用 join 方法等待所有线程完成。这种方法适用于需要管理多个线程的情况，特别是当线程数量较多或需要对线程进行进一步处理时。
+//         第二种写法：在每次创建线程后立即调用 join 方法，等待当前线程完成后再创建下一个线程。这种方法适用于简单的场景，代码更加简洁，但可能会导致线程之间的并行度降低，因为每个线程必须等待前一个线程完成后才能启动。
+
+//     并行度：
+//         第一种写法：所有线程几乎同时启动，提高了并行度，适合需要高度并行的场景。
+//         第二种写法：线程依次启动并等待，降低了并行度，但代码更简单。
+
+//     资源管理：
+//         第一种写法：需要额外的空间来存储线程句柄，但资源管理更灵活。
+//         第二种写法：不需要额外的空间来存储线程句柄，资源管理更简单。
+
+// 结论
+
+//     第一种写法 更适合需要高度并行和灵活线程管理的场景。
+//     第二种写法 更适合简单的场景，代码更简洁，但并行度较低。
