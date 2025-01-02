@@ -1,4 +1,4 @@
-#![allow(dead_code, unused_variables, unused_imports)]
+#![allow(dead_code, unused_variables, unused_imports, unused_macros)]
 
 mod array_demo;
 mod cell_demo;
@@ -6,6 +6,7 @@ mod closures_demo;
 mod guess;
 mod hash_map_demo;
 mod iterator_demo;
+mod macro_demo;
 mod multi_threading;
 mod num_demo;
 mod option_demo;

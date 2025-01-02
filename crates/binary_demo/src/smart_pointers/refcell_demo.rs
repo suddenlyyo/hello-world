@@ -26,7 +26,7 @@ pub struct LimitTracker<'a, T: Messenger> {
     max: usize,
 }
 
-impl<'a, T> LimitTracker<'a, T>
+impl<T> LimitTracker<'_, T>
 where
     T: Messenger,
 {

@@ -8,7 +8,6 @@ use std::fmt;
 /// 单元结构体（unit struct），不带字段，在泛型中很有用。
 /// ```
 // 单元结构体
-
 struct Unit;
 
 // 元组结构体
@@ -30,8 +29,6 @@ struct Rectangle {
 
 ///`derive` 属性会自动创建所需的实现，使这个 `struct` 能使用 `fmt::Debug` 打印。
 #[derive(Debug)]
-// 该属性用于隐藏对未使用代码的警告。
-
 struct Person {
     name: String,
     age: u8,
@@ -44,8 +41,6 @@ impl fmt::Display for Person {
         write!(f, "name: {}, age: {}", self.name, self.age)
     }
 }
-
-// 该属性用于隐藏对未使用代码的警告。
 
 #[test]
 pub fn display_person() {
