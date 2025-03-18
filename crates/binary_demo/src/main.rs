@@ -5,6 +5,7 @@ mod cell_demo;
 mod closures_demo;
 mod guess;
 mod hash_map_demo;
+mod hash_set_demo;
 mod iterator_demo;
 mod macro_demo;
 mod multi_threading;

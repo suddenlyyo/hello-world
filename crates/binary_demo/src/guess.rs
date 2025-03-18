@@ -5,7 +5,6 @@ use rand::Rng;
 #[test]
 pub fn demo_input() {
     println!("Guess the number!");
-
     let secret_number = rand::thread_rng().gen_range(1..=100);
 
     println!("The secret number is: {secret_number}");
