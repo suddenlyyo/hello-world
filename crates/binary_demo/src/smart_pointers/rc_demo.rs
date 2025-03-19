@@ -45,3 +45,24 @@ fn rc_count_demo() {
     }
     println!("count after c goes out of scope = {}", Rc::strong_count(&a));
 }
+
+#[test]
+fn rc_count_demo_2() {
+    // 创建一个 Rc 指针，指向一个整数
+    let data = Rc::new(42);
+
+    // 克隆 Rc 指针，增加引用计数
+    let data_clone1 = Rc::clone(&data);
+    let data_clone2 = Rc::clone(&data);
+
+    // 输出引用计数
+    println!("Reference count after cloning: {}", Rc::strong_count(&data));
+
+    // 使用数据
+    println!("Data: {}", data);
+    println!("Data clone 1: {}", data_clone1);
+    println!("Data clone 2: {}", data_clone2);
+
+    // 当 data_clone1 和 data_clone2 离开作用域时，引用计数会减少
+    // 当引用计数为 0 时，数据会被自动清理
+}

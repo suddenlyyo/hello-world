@@ -204,3 +204,28 @@ mod person {
         println!("{} is now {} years old", person.name, *person.age.borrow());
     }
 }
+
+#[test]
+fn test_refcell_2() {
+    // 创建一个 Rc<RefCell<T>>，包裹一个可变的整数
+    let data = Rc::new(RefCell::new(42));
+
+    // 克隆 Rc 指针，共享所有权
+    let data_clone1 = Rc::clone(&data);
+    let data_clone2 = Rc::clone(&data);
+
+    // 修改数据
+    *data.borrow_mut() += 10; // 通过 borrow_mut 获取可变引用
+    println!("Data after first modification: {}", data.borrow());
+
+    // 通过克隆的指针修改数据
+    *data_clone1.borrow_mut() += 5;
+    println!("Data after second modification: {}", data.borrow());
+
+    // 通过另一个克隆的指针修改数据
+    *data_clone2.borrow_mut() += 3;
+    println!("Data after third modification: {}", data.borrow());
+
+    // 输出最终数据
+    println!("Final data: {}", data.borrow());
+}
