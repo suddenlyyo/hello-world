@@ -120,3 +120,123 @@ mod derives {
     #[derive(Debug)]
     struct Bar(i32);
 }
+
+//region 标准库可派生trait使用示例以及作用说明
+
+//Debug
+//作用：为类型实现调试格式化功能，允许使用 {:?} 格式化符号打印类型的调试信息。
+//使用场景：调试时打印结构体或枚举的内容。
+// #[derive(Debug)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// fn main() {
+//     let p = Point { x: 10, y: 20 };
+//     println!("{:?}", p); // 输出：Point { x: 10, y: 20 }
+// }
+
+//Clone
+// 作用：为类型实现 clone 方法，允许创建值的深拷贝。
+// 使用场景：需要复制一个值而不是移动它时。
+//#[derive(Clone, Debug)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// fn main() {
+//     let p1 = Point { x: 10, y: 20 };
+//     let p2 = p1.clone(); // 深拷贝 p1
+//     println!("{:?}", p2); // 输出：Point { x: 10, y: 20 }
+// }
+
+//Copy
+// 作用：为类型实现 Copy trait，表示该类型可以通过简单的位拷贝（浅拷贝）来复制，而不是通过 Clone 的深拷贝。
+// 使用场景：适用于小型、简单的类型（如整数、浮点数、布尔值等）。
+// 注意：Copy 依赖于 Clone，因此通常与 Clone 一起派生。
+// #[derive(Copy, Clone, Debug)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// fn main() {
+//     let p1 = Point { x: 10, y: 20 };
+//     let p2 = p1; // 浅拷贝 p1
+//     println!("{:?}", p2); // 输出：Point { x: 10, y: 20 }
+// }
+
+//PartialEq 和 Eq
+// 作用：
+//     PartialEq：为类型实现部分相等比较（== 和 !=）。
+//     Eq：表示类型满足完全相等关系（自反性、对称性、传递性）。
+// 使用场景：需要比较两个值是否相等时。
+// 注意：Eq 依赖于 PartialEq，因此通常与 PartialEq 一起派生。
+//#[derive(PartialEq, Eq, Debug)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// fn main() {
+//     let p1 = Point { x: 10, y: 20 };
+//     let p2 = Point { x: 10, y: 20 };
+//     println!("{}", p1 == p2); // 输出：true
+// }
+
+//Hash
+// 作用：为类型实现哈希功能，允许将值用作哈希表的键。
+// 使用场景：需要将类型用作 HashMap 或 HashSet 的键时。
+// use std::collections::HashMap;
+// #[derive(Hash, Eq, PartialEq, Debug)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// fn main() {
+//     let mut map = HashMap::new();
+//     let p = Point { x: 10, y: 20 };
+//     map.insert(p, "Point A");
+//     println!("{:?}", map.get(&Point { x: 10, y: 20 })); // 输出：Some("Point A")
+// }
+
+// Default
+// 作用：为类型实现 default 方法，返回该类型的默认值。
+// 使用场景：需要为类型提供默认值时。
+//     #[derive(Default, Debug)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// fn main() {
+//     let p: Point = Default::default();
+//     println!("{:?}", p); // 输出：Point { x: 0, y: 0 }
+// }
+
+//Serialize 和 Deserialize（需要 serde 库）
+// 作用：
+//     Serialize：将类型序列化为字符串或其他格式。
+//     Deserialize：将字符串或其他格式反序列化为类型。
+// 使用场景：需要将类型序列化或反序列化时（例如 JSON、YAML 等）。
+// 注意：需要引入 serde 库并启用 derive 特性。
+// use serde::{Serialize, Deserialize};
+
+// #[derive(Serialize, Deserialize, Debug)]
+// struct Point {
+//     x: i32,
+//     y: i32,
+// }
+
+// fn main() {
+//     let p = Point { x: 10, y: 20 };
+//     let serialized = serde_json::to_string(&p).unwrap();
+//     println!("Serialized: {}", serialized); // 输出：{"x":10,"y":20}
+
+//     let deserialized: Point = serde_json::from_str(&serialized).unwrap();
+//     println!("Deserialized: {:?}", deserialized); // 输出：Point { x: 10, y: 20 }
+// }
+//endregion
