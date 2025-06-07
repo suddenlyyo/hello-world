@@ -100,7 +100,7 @@ fn operator_demo() {
 /// | `overflowing_*`| 返回结果和溢出标志           | `(T, bool)`    | 需要知道是否溢出的场景       |
 
 /// | `saturating_*`| 饱和到类型的最大或最小值      | 直接返回结果值  | 图形处理、信号处理           |
-
+#[test]
 fn overflow_test() {
     let mut value: u8 = 255;
 
@@ -113,6 +113,7 @@ fn overflow_test() {
 }
 
 // wrapping_* - 包裹操作
+#[test]
 fn wrapping_test() {
     let a: u8 = 255;
     let b: u8 = 10;
@@ -121,7 +122,7 @@ fn wrapping_test() {
     let wrap_add = a.wrapping_add(b); // 255 + 10 = 265 => 包裹为 9 (265 - 256 = 9)
 
     // 减法
-    let wrap_sub = a.wrapping_sub(10); // 255 - 10 = 245
+    let _wrap_sub = a.wrapping_sub(10); // 255 - 10 = 245
     let wrap_sub_overflow = 0u8.wrapping_sub(1); // 0 - 1 = 255
 
     // 乘法
@@ -134,12 +135,16 @@ fn wrapping_test() {
 }
 
 //checked_* - 安全检查
+#[test]
 fn checked_test() {
+    let a: u8 = 255;
+    let b: u8 = 10;
+
     // 加法
     let checked_add = a.checked_add(b); // Some(265) -> None
 
     // 减法
-    let checked_sub = a.checked_sub(10); // Some(245)
+    let _checked_sub = a.checked_sub(10); // Some(245)
     let checked_sub_overflow = 0u8.checked_sub(1); // None
 
     // 乘法
@@ -152,12 +157,16 @@ fn checked_test() {
 }
 
 //overflowing_* - 溢出检测
+#[test]
 fn overflowing_test() {
+    let a: u8 = 255;
+    let b: u8 = 10;
+
     // 加法
     let (add_result, add_overflow) = a.overflowing_add(b); // (9, true)
 
     // 减法
-    let (sub_result, sub_overflow) = a.overflowing_sub(10); // (245, false)
+    let (_sub_result, _sub_overflow) = a.overflowing_sub(10); // (245, false)
     let (sub_overflow_result, sub_overflow_flag) = 0u8.overflowing_sub(1); // (255, true)
 
     // 乘法
@@ -173,12 +182,16 @@ fn overflowing_test() {
 }
 
 //saturating_* - 饱和运算
+#[test]
 fn saturating_test() {
+    let a: u8 = 255;
+    let b: u8 = 10;
+
     // 加法
     let saturating_add = a.saturating_add(b); // 255 (达到最大值)
 
     // 减法
-    let saturating_sub = a.saturating_sub(10); // 245
+    let _saturating_sub = a.saturating_sub(10); // 245
     let saturating_sub_overflow = 0u8.saturating_sub(1); // 0 (达到最小值)
 
     // 乘法
