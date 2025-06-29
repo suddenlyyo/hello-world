@@ -7,28 +7,10 @@ use std::io;
 #[test]
 pub fn array_test() {
     let a = [1, 2, 3, 4, 5];
-
-    println!("Please enter an array index.");
-
-    let mut index = String::new();
-
-    io::stdin()
-        .read_line(&mut index)
-        .expect("Failed to read line");
-
-    let index: usize = index
-        .trim()
-        .parse()
-        .expect("Index entered was not a number");
-
-    let element = a[index];
-
-    println!(
-        "The value of the element at index {} is: {}",
-        index, element
-    );
+    assert!(a[0] == 1);
     //对于每个元素都相同的情况，还可以通过指定初始值、后跟分号和方括号中的数组长度来初始化数组
     let a = [3; 5];
+    assert!(a[3] == 3);
 }
 
 #[test]

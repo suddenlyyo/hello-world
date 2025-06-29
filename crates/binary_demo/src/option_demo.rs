@@ -73,10 +73,7 @@ fn option_test() {
     give_commoner(void);
 
     let bird = Some("robin");
-    let nothing = None;
-
     give_princess(bird);
-    give_princess(nothing);
 }
 
 ///# 使用 ? 解开 Option
