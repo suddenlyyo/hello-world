@@ -70,8 +70,14 @@ fn condition_demo3() {
 // Rust 有三种循环：loop、while 和 for
 #[test]
 fn loop_demo() {
+    let mut count = 0;
     loop {
-        println!("循环中")
+        count += 1;
+        println!("循环中");
+        if count == 5 {
+            println!("跳出循环");
+            break;
+        }
     }
 }
 
