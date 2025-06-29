@@ -53,7 +53,6 @@ pub fn panic_demo_expect() {
 }
 
 ///传播错误
-#[allow(clippy::question_mark)] // 临时禁用检测代码中可用 ? 操作符简化错误处理但未使用的场景，并发出警告。
 pub fn read_username_from_file() -> Result<String, io::Error> {
     let f = File::open("hello.txt");
 
