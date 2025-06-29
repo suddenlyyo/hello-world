@@ -37,13 +37,3 @@ async fn stream_test() {
     }
     println!("Stream completed");
 }
-
-//测试StreamExt
-#[tokio::test]
-async fn stream_ext_test() {
-    let mut my_stream = MyStream::new();
-    while let Some(value) = my_stream.next().await {
-        println!("Received: {}", value);
-    }
-    println!("Stream completed");
-}
