@@ -46,16 +46,38 @@ pub fn hello_macro_derive(input: TokenStream) -> TokenStream {
 #[proc_macro_attribute]
 pub fn my_test(_attr: TokenStream, item: TokenStream) -> TokenStream {
     // 解析输入的函数
-    let input_fn = parse_macro_input!(item as ItemFn);
-    // 获取函数的名称
+    let mut input_fn = parse_macro_input!(item as ItemFn);
+
+    // 过滤掉当前宏属性,防止新生成的函数再次被当前宏处理
+    // 这一步是为了避免递归调用，防止宏无限循环
+    input_fn.attrs.retain(|attr| {
+        // 检查属性路径是否不是当前宏
+        !attr.path.is_ident("my_test")
+    });
+
+    // 获取函数的名称,例如：my_function
     let fn_name = &input_fn.sig.ident;
+    let fn_vis = &input_fn.vis;
+    // 获取函数的属性 (e.g., #[test])
+    let fn_attrs = &input_fn.attrs;
+    // 获取函数的签名,例如 fn signature, 这里的签名包括参数、返回类型等
+    let fn_sig = &input_fn.sig;
+    // 获取函数的代码块,例如 fn block
+    let fn_block = &input_fn.block;
+
     // 生成新的代码
     let expanded = quote! {
-        fn #fn_name() {
-            println!("Before calling the function");
-            // 调用原始函数的逻辑
-            #input_fn
-            println!("After calling the function");
+        #(#fn_attrs)*
+        #fn_vis #fn_sig {
+            println!("Before calling {}", stringify!(#fn_name));
+
+            // 执行原始函数体并捕获结果
+            let __result = #fn_block;
+
+            println!("After calling {}", stringify!(#fn_name));
+
+            // 返回原始函数的结果
+            __result
         }
     };
 
