@@ -1,7 +1,8 @@
 // 在 Rust 2015 中：所有外部 crate 必须显式声明 extern crate。
 // 在 Rust 2018+ 中：普通依赖可通过 Cargo.toml 自动引入，
 // 但 proc_macro 在宏实现代码中仍需显式声明（因为它是特殊系统库）。
-extern crate proc_macro;
+//extern crate proc_macro;
+use proc_macro;
 
 use crate::proc_macro::TokenStream;
 use quote::quote;
