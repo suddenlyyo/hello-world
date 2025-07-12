@@ -1,8 +1,8 @@
-///#组合算子：and_then
-///```
-///map() 以链式调用的方式来简化 match 语句。然而，如果以返回类型是 Option<T> 的函数作为 map() 的参数，会导致出现嵌套形式 Option<Option<T>>。这样多层串联 调用就会变得混乱。所以有必要引入 and_then()，在某些语言中它叫做 flatmap。
+/// #组合算子：and_then
+/// ```
+/// map() 以链式调用的方式来简化 match 语句。然而，如果以返回类型是 Option<T> 的函数作为 map() 的参数，会导致出现嵌套形式 Option<Option<T>>。这样多层串联 调用就会变得混乱。所以有必要引入 and_then()，在某些语言中它叫做 flatmap。
 /// and_then() 使用被 Option 包裹的值来调用其输入函数并返回结果。 如果 Option 是 None，那么它返回 None。
-///```
+/// ```
 
 #[derive(Debug)]
 enum Food {
@@ -36,7 +36,7 @@ fn have_recipe(food: Food) -> Option<Food> {
 
 // 要做一份好菜，我们需要原材料和食谱。
 // 我们可以借助一系列 `match` 来表达这个逻辑：
-//注释原因是v2才是更好的写法 如果不注释 cargo clippy 检查会有警告提示
+// 注释原因是v2才是更好的写法 如果不注释 cargo clippy 检查会有警告提示
 // fn cookable_v1(food: Food) -> Option<Food> {
 //     match have_ingredients(food) {
 //         None => None,
