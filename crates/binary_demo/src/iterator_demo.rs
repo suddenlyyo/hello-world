@@ -1,7 +1,34 @@
 /// 迭代器
 /// 迭代器模式允许你对一个序列的项进行某些处理。迭代器（iterator）负责遍历序列中的每一项和决定序列何时结束的逻辑。当使用迭代器时，我们无需重新实现这些逻辑。
 /// 在 Rust 中，迭代器是 惰性的（lazy），这意味着在调用方法使用迭代器之前它都不会有效果
+// 核心概念
+/// Iterator Trait
 
+/// 所有迭代器必须实现的标准接口
+
+/// 关键方法：next(&mut self) -> Option<Self::Item>
+
+/// 其他方法（如 map/filter）基于 next 提供默认实现
+
+/// 迭代器类型
+
+/// iter()：产生不可变引用（&T）
+
+/// iter_mut()：产生可变引用（&mut T）
+
+/// into_iter()：转移所有权（T）
+
+/// 惰性求值
+
+/// 迭代器适配器（如 map）不立即执行，需消费器触发
+
+/// 消费者（Consumer）
+
+/// 消耗迭代器并产生结果（如 collect, sum）
+
+/// 迭代器适配器（Adapter）
+
+/// 转换迭代器为新的迭代器（如 map, filter, take）
 #[test]
 pub fn iterator_test() {
     let v = vec![1, 2, 3];
@@ -27,3 +54,28 @@ fn iterator_sum() {
     assert_eq!(total, 6);
 }
 //在 Iter<'_, T> 中，'_' 是一个生命周期省略符，表示迭代器的生命周期与传入的引用相同。
+
+struct Counter {
+    current: u32,
+    max: u32,
+}
+
+impl Counter {
+    fn new(max: u32) -> Self {
+        Counter { current: 0, max }
+    }
+}
+
+impl Iterator for Counter {
+    type Item = u32; // 指定迭代元素类型
+
+    fn next(&mut self) -> Option<Self::Item> {
+        if self.current < self.max {
+            let val = self.current;
+            self.current += 1;
+            Some(val)
+        } else {
+            None // 结束迭代
+        }
+    }
+}
