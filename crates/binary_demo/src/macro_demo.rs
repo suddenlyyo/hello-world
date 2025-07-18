@@ -24,103 +24,250 @@
 ///
 /// 宏在参数列表中可以使用 + 来表示一个参数可能出现一次或多次，使用 * 来表示该参数可能出现零次或多次.
 /// #[macro_export] 标注说明，只要将定义了宏的 crate 引入作用域，宏就应当是可用的。如果没有该标注，这个宏就不能被引入作用域
+
 //宏 指示符使用示例
-// block指示符 使用示例
-#[macro_export]
-macro_rules! execute_and_log {
-    //接受一个代码块作为参数，执行该代码块，并打印出开始和结束的日志信息。
-    ($block:block) => {{
-        println!("Starting execution...");
-        let result = $block;
-        println!("Execution finished.");
-        result
-    }};
-}
-#[test]
-fn test_execute_and_log() {
-    let value = execute_and_log!({
-        // 这个代码块将被执行
-        println!("Inside the block.");
-        42 // 返回值
-    });
+/// 宏功能模块，每个宏独立实现并通过单元测试验证
+mod macro_demos {
+    // ==============================================
+    // 1. 结构体定义宏
+    // 知识点：
+    // - 元数据 (#[$meta:meta]) 匹配属性
+    // - 可见性 ($vis:vis) 处理
+    // - 标识符 ($struct_name:ident) 匹配
+    // - 重复模式 $(...),* 用于结构体字段
+    // - 可选尾随逗号 $(,)? 使宏调用更灵活
+    // ==============================================
+    #[macro_export]
+    macro_rules! define_struct {
+        (
+            $(#[$meta:meta])*
+            $vis:vis struct $struct_name:ident {
+                $(
+                    $(#[$field_meta:meta])*
+                    $field_vis:vis $field_name:ident: $field_ty:ty
+                ),* $(,)?
+            }
+        ) => {
+            $(#[$meta])*
+            $vis struct $struct_name {
+                $(
+                    $(#[$field_meta])*
+                    $field_vis $field_name: $field_ty,
+                )*
+            }
 
-    println!("The result was: {}", value);
+            impl $struct_name {
+                $vis fn new($($field_name: $field_ty),*) -> Self {
+                    Self { $($field_name),* }
+                }
+
+                #[allow(dead_code)]
+                $vis fn print_info(&self) {
+                    println!("Struct {} info:", stringify!($struct_name));
+                    $(
+                        println!("- {}: {:?}", stringify!($field_name), self.$field_name);
+                    )*
+                }
+            }
+        };
+    }
+
+    // ==============================================
+    // 2. 函数定义宏
+    // 知识点：
+    // - 语句 ($stmt:stmt) 匹配
+    // - 可选返回类型 $(-> $ret_ty:ty)?
+    // - 参数标识符 ($param:ident) 和类型 ($param_ty:ty)
+    // ==============================================
+    #[macro_export]
+    macro_rules! define_function {
+        (
+            $(#[$fn_meta:meta])*
+            $vis:vis fn $fn_name:ident(
+                $($param:ident: $param_ty:ty),*
+            ) $(-> $ret_ty:ty)? {
+                $($stmt:stmt)*
+            }
+        ) => {
+            $(#[$fn_meta])*
+            $vis fn $fn_name(
+                $($param: $param_ty),*
+            ) $(-> $ret_ty)? {
+                println!("[LOG] Calling function: {}", stringify!($fn_name));
+                $($stmt)*
+            }
+        };
+    }
+
+    // ==============================================
+    // 3. 表达式调试宏
+    // 知识点：
+    // - 表达式 ($expr:expr) 匹配
+    // - 使用块 {} 创建新作用域
+    // ==============================================
+    #[macro_export]
+    macro_rules! debug_expr {
+        ($expr:expr) => {{
+            let result = $expr;
+            println!("[DEBUG] {} = {:?}", stringify!($expr), result);
+            result
+        }};
+    }
+
+    // ==============================================
+    // 4. 模式匹配宏 
+    // 知识点：
+    // - 使用完整match语法
+    // - 添加分号分隔表达式和匹配块
+    // ==============================================
+    #[macro_export]
+    macro_rules! match_macro {
+        ($($t:tt)*) => {
+            match $($t)*
+        };
+    }
+
+    // ==============================================
+    // 5. Trait实现宏
+    // 知识点：
+    // - 生命周期 ($lt:lifetime) 处理
+    // - trait和类型标识符匹配
+    // - 项 ($items:item) 捕获实现内容
+    // ==============================================
+    #[macro_export]
+    macro_rules! impl_trait {
+        (
+            impl<$lt:lifetime> $trait:ident for $ty:ty {
+                $($items:item)*
+            }
+        ) => {
+            impl<$lt> $trait for $ty {
+                $($items)*
+            }
+        };
+    }
+
+    // ==============================================
+    // 6. 块处理宏
+    // 知识点：
+    // - 块 ($block:block) 匹配
+    // - 在宏中插入前后代码
+    // ==============================================
+    #[macro_export]
+    macro_rules! with_block {
+        ($block:block) => {{
+            println!("Before block");
+            $block;
+            println!("After block");
+        }};
+    }
+
+    // ==============================================
+    // 7. 常量定义宏
+    // 知识点：
+    // - 字面量 ($literal:literal) 匹配
+    // - 生成常量项
+    // ==============================================
+    #[macro_export]
+    macro_rules! define_const {
+        (pub const $name:ident: $ty:ty = $literal:literal;) => {
+            pub const $name: $ty = $literal;
+        };
+    }
 }
 
-//expr指示符 使用示例
-#[macro_export]
-macro_rules! add_one {
-    // 接受一个表达式作为参数，返回该表达式加1的结果。
-    ($expr:expr) => {
-        $expr + 1
-    };
-}
-#[test]
-fn test_add_one() {
-    let x = 5;
-    let y = add_one!(x);
+// ==============================================
+// 单元测试模块
+// ==============================================
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-    assert_eq!(y, 6);
-}
-//ident 指示符使用示例(用于变量名或函数名)
-#[macro_export]
-macro_rules! define_and_initialize {
-    //接受一个变量名和一个初始值，然后定义并初始化该变量
-    ($var:ident, $value:expr) => {
-        let $var = $value;
-    };
-}
-#[test]
-fn test_define_and_initialize() {
-    define_and_initialize!(my_var, 42);
-
-    println!("The value of my_var is: {}", my_var);
-}
-
-macro_rules! define_function {
-    //接受一个函数名和一个函数体，然后定义并实现该函数
-    //星号 * 表明这部分可以出现零次或多次，意味着函数体可以为空或者包含任意数量的语句
-    ($func_name:ident, $($body:tt)*) => {
-        fn $func_name() {
-            $($body)*
+    // 1. 测试结构体定义宏
+    #[test]
+    fn test_define_struct() {
+        define_struct! {
+            #[derive(Debug)]
+            pub struct Point {
+                pub x: i32,
+                pub y: i32,
+            }
         }
-    };
-}
-#[test]
-fn test_define_function() {
-    define_function!(greet, {
-        println!("Hello, world!");
-    });
 
-    greet(); // 调用定义的函数
-}
+        let p = Point::new(10, 20);
+        p.print_info();
+        assert_eq!(p.x, 10);
+        assert_eq!(p.y, 20);
+    }
 
-// `min!` 将求出任意数量的参数的最小值。
-#[macro_export]
-macro_rules! find_min {
-    // 基本情形：
-    ($x:expr) => ($x);
-    // `$x` 后面跟着至少一个 `$y,`
-    ($x:expr, $($y:expr),+) => (
-        // 对 `$x` 后面的 `$y` 们调用 `find_min!`
-        std::cmp::min($x, find_min!($($y),+))
-    )
-}
-#[test]
-fn test_find_min() {
-    println!("{}", find_min!(1u32));
-    println!("{}", find_min!(1u32 + 2, 2u32));
-    println!("{}", find_min!(5u32, 2u32 * 3, 4u32));
-}
+    // 2. 测试函数定义宏
+    #[test]
+    fn test_define_function() {
+        define_function! {
+            pub fn multiply(a: i32, b: i32) -> i32 {
+                a * b
+            }
+        }
 
-mod derives {
-    // 自定义 derive
-    #[derive(Debug)]
-    struct Foo;
-    #[derive(Debug)]
-    struct Bar(i32);
-}
+        assert_eq!(multiply(3, 4), 12);
+    }
 
+    // 3. 测试表达式调试宏
+    #[test]
+    fn test_debug_expr() {
+        let result = debug_expr!(2 + 3 * 4);
+        assert_eq!(result, 14);
+    }
+
+    // 4. 测试模式匹配宏
+    #[test]
+    fn test_match_macro() {
+        let value = Some(42);
+        let result = match_macro! {
+            value {
+                Some(n) => n * 2,
+                None => 0,
+            }
+        };
+        assert_eq!(result, 84);
+    }
+
+    // 5. 测试Trait实现宏
+    #[test]
+    fn test_impl_trait() {
+        trait Greet {
+            fn greet(&self) -> String;
+        }
+
+        impl_trait! {
+            impl<'a> Greet for &'a str {
+                fn greet(&self) -> String {
+                    format!("Hello, {}!", self)
+                }
+            }
+        }
+
+        assert_eq!("world".greet(), "Hello, world!");
+    }
+
+    // 6. 测试块处理宏
+    #[test]
+    fn test_with_block() {
+        with_block!({
+            let x = 10;
+            assert_eq!(x, 10);
+        });
+    }
+
+    // 7. 测试常量定义宏
+    #[test]
+    fn test_define_const() {
+        define_const! {
+            pub const MAX_SIZE: usize = 1024;
+        }
+        assert_eq!(MAX_SIZE, 1024);
+    }
+}
 //region 标准库可派生trait使用示例以及作用说明
 
 //Debug
