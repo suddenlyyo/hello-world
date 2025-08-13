@@ -71,17 +71,11 @@ pub fn display_person() {
     println!("second point: ({}, {})", bottom_right.x, bottom_right.y);
 
     // 使用 `let` 绑定来解构 point
-    let Point {
-        x: left_edge,
-        y: top_edge,
-    } = point;
+    let Point { x: left_edge, y: top_edge } = point;
 
     let _rectangle = Rectangle {
         // 结构体的实例化也是一个表达式
-        top_left: Point {
-            x: left_edge,
-            y: top_edge,
-        },
+        top_left: Point { x: left_edge, y: top_edge },
         bottom_right,
     };
 

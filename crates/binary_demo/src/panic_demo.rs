@@ -12,7 +12,7 @@ pub fn panic_demo_result() {
         Ok(file) => file,
         Err(error) => {
             panic!("Problem opening the file: {:?}", error)
-        }
+        },
     };
 }
 

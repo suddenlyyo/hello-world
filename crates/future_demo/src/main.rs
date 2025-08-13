@@ -36,9 +36,7 @@ impl Future for Delay {
 }
 #[tokio::main] //使用tokio执行驱动future执行
 async fn main() {
-    let delay = Delay {
-        when: Instant::now() + Duration::from_secs(2),
-    };
+    let delay = Delay { when: Instant::now() + Duration::from_secs(2) };
     println!("Waiting for delay...");
     let result = delay.await; // 等待延迟完成
     println!("Result: {}", result);

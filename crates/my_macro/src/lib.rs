@@ -1,7 +1,7 @@
 use crate::proc_macro::TokenStream;
 use proc_macro;
 use quote::quote;
-use syn::{DeriveInput, ItemFn, parse_macro_input};
+use syn::{parse_macro_input, DeriveInput, ItemFn};
 
 ///派生宏（Derive Macros）
 /// 使用场景：自动为类型实现 trait

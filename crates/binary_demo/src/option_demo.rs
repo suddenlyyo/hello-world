@@ -115,10 +115,7 @@ impl Person {
 fn option_test1() {
     let p = Person {
         job: Some(Job {
-            phone_number: Some(PhoneNumber {
-                area_code: Some(61),
-                number: 439222222,
-            }),
+            phone_number: Some(PhoneNumber { area_code: Some(61), number: 439222222 }),
         }),
     };
 

@@ -74,10 +74,7 @@ struct SomeStruct {
 
 #[test]
 pub fn cell_demo() {
-    let my_struct = SomeStruct {
-        regular_field: 0,
-        special_field: Cell::new(1),
-    };
+    let my_struct = SomeStruct { regular_field: 0, special_field: Cell::new(1) };
 
     let new_value = 100;
 

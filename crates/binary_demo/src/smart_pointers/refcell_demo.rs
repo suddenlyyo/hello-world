@@ -31,11 +31,7 @@ where
     T: Messenger,
 {
     pub fn new(messenger: &T, max: usize) -> LimitTracker<T> {
-        LimitTracker {
-            messenger,
-            value: 0,
-            max,
-        }
+        LimitTracker { messenger, value: 0, max }
     }
 
     pub fn set_value(&mut self, value: usize) {
@@ -68,9 +64,7 @@ mod tests {
 
     impl MockMessenger {
         fn new() -> MockMessenger {
-            MockMessenger {
-                sent_messages: RefCell::new(vec![]),
-            }
+            MockMessenger { sent_messages: RefCell::new(vec![]) }
         }
     }
 
@@ -105,9 +99,7 @@ mod counter {
 
     impl Counter {
         fn new() -> Self {
-            Counter {
-                count: RefCell::new(0),
-            }
+            Counter { count: RefCell::new(0) }
         }
 
         fn increment(&self) {
@@ -192,10 +184,7 @@ mod person {
     }
     #[test]
     fn test_refcell() {
-        let person = Rc::new(Person {
-            name: "Alice".to_string(),
-            age: RefCell::new(30),
-        });
+        let person = Rc::new(Person { name: "Alice".to_string(), age: RefCell::new(30) });
 
         let person_clone = Rc::clone(&person);
 

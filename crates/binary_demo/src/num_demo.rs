@@ -174,10 +174,7 @@ fn overflowing_test() {
 
     println!("\n溢出检测:");
     println!("加法: 255 + 10 = {} (溢出: {})", add_result, add_overflow); // 9, true
-    println!(
-        "减法: 0 - 1 = {} (溢出: {})",
-        sub_overflow_result, sub_overflow_flag
-    ); // 255, true
+    println!("减法: 0 - 1 = {} (溢出: {})", sub_overflow_result, sub_overflow_flag); // 255, true
     println!("乘法: 255 * 2 = {} (溢出: {})", mul_result, mul_overflow); // 254, true
 }
 

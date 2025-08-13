@@ -81,10 +81,7 @@ impl Tweet {
 //Tweet结构体实现了Summary trait
 impl Summary for Tweet {
     fn summarize(&self) -> String {
-        format!(
-            "{}-{}-{}-{}",
-            self.username, self.content, self.reply, self.retweet
-        )
+        format!("{}-{}-{}-{}", self.username, self.content, self.reply, self.retweet)
     }
 }
 
