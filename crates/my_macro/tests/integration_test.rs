@@ -1,6 +1,6 @@
+use my_macro::HelloMacroDerive;
 use my_macro::my_test;
 use my_macro::say_hello;
-use my_macro::HelloMacroDerive;
 use my_trait::HelloMacro;
 
 #[derive(HelloMacroDerive)]

@@ -1,4 +1,4 @@
-use std::{sync::mpsc, sync::Arc, sync::Mutex, thread, time::Duration};
+use std::{sync::Arc, sync::Mutex, sync::mpsc, thread, time::Duration};
 
 #[test]
 fn multi_threading_demo() {
