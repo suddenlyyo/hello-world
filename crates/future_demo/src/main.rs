@@ -12,14 +12,15 @@ struct Delay {
 impl Future for Delay {
     type Output = &'static str;
 
-    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        if Instant::now() >= self.when {
+    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
+        let this = self.get_mut();
+        if Instant::now() >= this.when {
             println!("Delay completed");
             Poll::Ready("done")
         } else {
             // 注册唤醒器
             let waker = cx.waker().clone();
-            let when = self.when;
+            let when = this.when;
 
             // 在后台线程设置定时器
             std::thread::spawn(move || {

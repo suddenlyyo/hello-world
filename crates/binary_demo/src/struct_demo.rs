@@ -4,7 +4,7 @@ use std::fmt;
 /// ```text
 /// 结构体（structure，缩写成 struct）有 3 种类型，使用 struct 关键字来创建：
 /// 元组结构体（tuple struct），事实上就是具名元组而已。
-///经典的 C 语言风格结构体（C struct）。
+/// 经典的 C 语言风格结构体（C struct）。
 /// 单元结构体（unit struct），不带字段，在泛型中很有用。
 /// ```
 // 单元结构体
@@ -27,7 +27,7 @@ struct Rectangle {
     bottom_right: Point,
 }
 
-///`derive` 属性会自动创建所需的实现，使这个 `struct` 能使用 `fmt::Debug` 打印。
+/// `derive` 属性会自动创建所需的实现，使这个 `struct` 能使用 `fmt::Debug` 打印。
 #[derive(Debug)]
 struct Person {
     name: String,

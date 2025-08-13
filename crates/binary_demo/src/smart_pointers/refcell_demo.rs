@@ -1,3 +1,5 @@
+use std::cell::{Ref, RefCell, RefMut};
+use std::rc::Rc;
 ///# 内部可变性（Interior mutability）是 Rust 中的一个设计模式，它允许你即使在有不可变引用时也可以改变数据，这通常是借用规则所不允许的。为了改变数据，该模式在数据结构中使用 unsafe 代码来模糊 Rust 通常的可变性和借用规则
 ///```
 /// RefCell<T> 只能用于单线程场景。如果尝试在多线程上下文中使用RefCell<T>，会得到一个编译错误.
@@ -5,7 +7,77 @@
 ///     Rc<T> 允许相同数据有多个所有者；Box<T> 和 RefCell<T> 有单一所有者。
 ///     Box<T> 允许在编译时执行不可变或可变借用检查；Rc<T>仅允许在编译时执行不可变借用检查；RefCell<T> 允许在运行时执行不可变或可变借用检查。
 ///     因为 RefCell<T> 允许在运行时执行可变借用检查，所以我们可以在即便 RefCell<T> 自身是不可变的情况下修改其内部的值。
-///```
+/// ```
+///
+/// ## RefCell<T> 在运行时记录借用
+/// ```text
+/// 当创建不可变和可变引用时，我们分别使用 & 和 &mut 语法。对于 RefCell<T> 来说，则是 borrow 和 borrow_mut 方法，这属于 RefCell<T> 安全 API 的一部分。borrow 方法返回 Ref<T> 类型的智能指针，borrow_mut 方法返回 RefMut 类型的智能指针。Ref<T> 和 RefMut 都实现了 Deref，所以可以当作常规引用对待
+/// RefCell<T> 记录当前有多少个活动的 Ref<T> 和 RefMut<T> 智能指针。每次调用 borrow，RefCell<T> 将活动的不可变借用计数加一。当 Ref<T> 值离开作用域时，不可变借用计数减一。
+/// 就像编译时借用规则一样，RefCell<T> 在任何时候只允许有多个不可变借用或一个可变借用
+/// ```
+///
+/// ## 结合 `Rc<T>` 和 `RefCell<T>` 来拥有多个可变数据所有者
+///
+/// 当你需要同时拥有多个所有者并且能够修改某个值的时候，可以将 `RefCell<T>` 包装在 `Rc<T>` 中。这样，即使数据是通过不可变引用共享的，你仍然可以在运行时安全地修改它
+///
+///
+/// ```rust
+///
+/// #[derive(Debug)]
+/// struct Person {
+///     name: String,
+///     friends: Vec<Rc<RefCell<Person>>>,
+/// }
+///
+/// impl Person {
+///     fn new(name: &str) -> Rc<RefCell<Person>> {
+///         Rc::new(RefCell::new(Person {
+///             name: name.to_string(),
+///             friends: vec![],
+///         }))
+///     }
+///
+///     fn add_friend(self: Rc<RefCell<Person>>, friend: Rc<RefCell<Person>>) {
+///         self.borrow_mut().friends.push(friend.clone());
+///         friend.borrow_mut().friends.push(self.clone());
+///     }
+/// }
+///
+/// let alice = Person::new("Alice");
+/// let bob = Person::new("Bob");
+///
+/// alice.clone().add_friend(bob.clone());
+///
+/// println!("Alice's friends: {:?}", alice.borrow().friends);
+/// println!("Bob's friends: {:?}", bob.borrow().friends);
+/// ```
+
+#[test]
+fn refcell_demo() {
+    // 创建一个 RefCell<T> 实例，包装一个 i32 值
+    let data = RefCell::new(5);
+
+    // 不可变借用
+    {
+        let _borrow1: Ref<i32> = data.borrow();
+        println!("Borrowed data: {}", *_borrow1);
+    } // _borrow1在这里离开作用域，释放借用
+
+    {
+        // 可变借用
+        let mut _borrow_mut: RefMut<i32> = data.borrow_mut();
+        *_borrow_mut = 10;
+        println!("Mutably borrowed data: {}", *_borrow_mut);
+        // _borrow_mut在这里离开作用域，释放可变借用
+    }
+
+    // 再次不可变借用
+    {
+        let _borrow2: Ref<i32> = data.borrow();
+        println!("Borrowed data again: {}", *_borrow2);
+    } // _borrow2在这里离开作用域，释放借用
+}
+
 //内部可变性的用例：mock 对象
 // 测试替身（test double）是一个通用编程概念，它代表一个在测试中替代某个类型的类型。
 // mock 对象 是特定类型的测试替身，它们记录测试过程中发生了什么以便可以断言操作是正确的。
@@ -143,22 +215,13 @@ fn more_ref_demo() {
     let b3 = x.borrow(); // 再次获取不可变引用
     println!("The value of x is: {}", *b3);
 }
-///```
-///RefCell<T> 在运行时记录借用
-///当创建不可变和可变引用时，我们分别使用 & 和 &mut 语法。对于 RefCell<T> 来说，则是 borrow 和 borrow_mut 方法，这属于 RefCell<T> 安全 API 的一部分。borrow 方法返回 Ref<T> 类型的智能指针，borrow_mut 方法返回 RefMut 类型的智能指针。这两个类型都实现了 Deref，所以可以当作常规引用对待。
-/// RefCell<T> 记录当前有多少个活动的 Ref<T> 和 RefMut<T> 智能指针。每次调用 borrow，RefCell<T> 将活动的不可变借用计数加一。当 Ref<T> 值离开作用域时，不可变借用计数减一。
-/// 就像编译时借用规则一样，RefCell<T> 在任何时候只允许有多个不可变借用或一个可变借用
-///```
-///# 结合 Rc<T> 和 RefCell<T> 来拥有多个可变数据所有者
-/// 当你需要同时拥有多个所有者并且能够修改某个值的时候，可以将 RefCell<T> 包装在 Rc<T> 中。这样，即使数据是通过不可变引用共享的，你仍然可以在运行时安全地修改它
+
 #[derive(Debug)]
 enum List {
     Cons(Rc<RefCell<i32>>, Rc<List>),
     Nil,
 }
 
-use std::cell::RefCell;
-use std::rc::Rc;
 #[test]
 fn rc_and_refcell() {
     use crate::smart_pointers::refcell_demo::List::{Cons, Nil};

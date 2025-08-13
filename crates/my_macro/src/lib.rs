@@ -35,9 +35,9 @@ pub fn hello_macro_derive(input: TokenStream) -> TokenStream {
 /// 通过 #[your_attr(...)] 附加到函数、结构体等上，修改其行为或生成新代码。
 /// 典型用例：
 ///     Web 框架路由：如 Rocket 的 #[get("/")] 将函数转换为请求处理器。
-///     测试框架：如 #[test] 或 #[tokio::test] 标记测试函数。
+///     测试框架：如 #\[test\] 或 #\[tokio::test\] 标记测试函数。
 ///     代码转换：生成 AOP 风格代码（如日志、性能监控）。
-///     FFI 绑定：如 #[wasm_bindgen] 生成 WebAssembly 接口。
+///     FFI 绑定：如 #\[wasm_bindgen\] 生成 WebAssembly 接口。
 ///     领域特定语言（DSL）：自定义语法（如状态机、配置解析）。
 #[proc_macro_attribute]
 pub fn my_test(_attr: TokenStream, item: TokenStream) -> TokenStream {

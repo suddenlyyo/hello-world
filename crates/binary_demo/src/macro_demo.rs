@@ -20,10 +20,10 @@
 /// | `$crate`      | 特殊路径       | 匹配当前 crate 的路径                                        |
 /// | `$block`      | 块             | 匹配代码块 `{ ... }`                                         |
 /// | `$meta`       | 元数据         | 匹配元数据（例如属性）                                       |
-/// | `$literal`    | 字面量         | 匹配字面量（例如 `42` 或 `"hello"`）                         |              |               |
+/// | `$literal`    | 字面量         | 匹配字面量（例如 `42` 或 `"hello"`）                         |
 ///
-/// 宏在参数列表中可以使用 + 来表示一个参数可能出现一次或多次，使用 * 来表示该参数可能出现零次或多次.
-/// #[macro_export] 标注说明，只要将定义了宏的 crate 引入作用域，宏就应当是可用的。如果没有该标注，这个宏就不能被引入作用域
+/// 宏在参数列表中可以使用 `+` 来表示一个参数可能出现一次或多次，使用 `*` 来表示该参数可能出现零次或多次.
+/// `#[macro_export]` 标注说明，只要将定义了宏的 crate 引入作用域，宏就应当是可用的。如果没有该标注，这个宏就不能被引入作用域
 
 //宏 指示符使用示例
 /// 宏功能模块，每个宏独立实现并通过单元测试验证
@@ -182,6 +182,13 @@ mod macro_demos {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::debug_expr;
+    use crate::define_const;
+    use crate::define_function;
+    use crate::define_struct;
+    use crate::impl_trait;
+    use crate::match_macro;
+    use crate::with_block;
 
     // 1. 测试结构体定义宏
     #[test]

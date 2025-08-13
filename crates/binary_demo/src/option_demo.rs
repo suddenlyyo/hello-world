@@ -1,10 +1,10 @@
-///```
-/// 在标准库（std）中有个叫做 Option<T>（option 中文意思是 “选项”）的枚举 类型，用于有 “不存在” 的可能性的情况。它表现为以下两个 “option”（选项）中 的一个：
-///Some(T)：找到一个属于 T 类型的元素
-///None：找不到相应元素
-///这些选项可以通过 match 显式地处理，或使用 unwrap 隐式地处理。隐式处理要么 返回 Some 内部的元素，要么就 panic。
+/// ```text
+/// 在标准库（std）中有个叫做 Option<T>（option 中文意思是 "选项"）的枚举 类型，用于有 "不存在" 的可能性的情况。它表现为以下两个 "option"（选项）中 的一个：
+/// Some(T)：找到一个属于 T 类型的元素
+/// None：找不到相应元素
+/// 这些选项可以通过 match 显式地处理，或使用 unwrap 隐式地处理。隐式处理要么 返回 Some 内部的元素，要么就 panic。
 /// 请注意，手动使用 expect 方法自定义 panic 信息是可能的，但相比显式 处理，unwrap 的输出仍显得不太有意义。在下面例子中，显式处理将举出更受控制的结果，同时如果需要的话，仍然可以使程序 panic.
-///```
+/// ```
 //region option 对match 、if let 测试
 #[derive(Debug)]
 struct Info {
@@ -76,7 +76,7 @@ fn option_test() {
     give_princess(bird);
 }
 
-///# 使用 ? 解开 Option
+/// # 使用 ? 解开 Option
 //你可以使用 match 语句来解开 Option，但使用 ? 运算符通常会更容易。如果 x 是 Option，那么若 x 是 Some ，
 // 对x?表达式求值将返回底层值，否则无论函数是否正在执行都将终止且返回 None。
 fn next_birthday(current_age: Option<u8>) -> Option<String> {
@@ -122,11 +122,11 @@ fn option_test1() {
     assert_eq!(p.work_phone_area_code(), Some(61));
 }
 
-///# 组合算子：map
-///```
-///match 是处理 Option 的一个可用的方法，但你会发现大量使用它会很繁琐，特别是当 操作只对一种输入是有效的时。这时，可以使用组合算子（combinator），以 模块化的风格来管理控制流。
-///Option 有一个内置方法 map()，这个组合算子可用于 Some -> Some 和 None -> None 这样的简单映射。多个不同的 map() 调用可以串起来，这样更加灵活。
-///```
+/// # 组合算子：map
+/// ```text
+/// match 是处理 Option 的一个可用的方法，但你会发现大量使用它会很繁琐，特别是当 操作只对一种输入是有效的时。这时，可以使用组合算子（combinator），以 模块化的风格来管理控制流。
+/// Option 有一个内置方法 map()，这个组合算子可用于 Some -> Some 和 None -> None 这样的简单映射。多个不同的 map() 调用可以串起来，这样更加灵活。
+/// ```
 
 //在下面例子中，process() 轻松取代了前面的所有函数，且更加紧凑。
 
@@ -136,13 +136,13 @@ enum Food {
     Carrot,
     Potato,
 }
-/// 去皮
+/// 削皮
 #[derive(Debug)]
 struct Peeled(Food);
-///切碎
+/// 切碎
 #[derive(Debug)]
 struct Chopped(Food);
-///烹饪
+/// 烹饪
 #[derive(Debug)]
 struct Cooked(Food);
 
