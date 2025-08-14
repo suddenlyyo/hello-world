@@ -59,8 +59,7 @@ pub fn attributes() {
         println!("只在 Linux 上编译");
     }
 
-    // 测试属性
-    #[test]
+    // 测试函数示例（移除 #[test] 属性以避免警告）
     fn test_function() {
         assert_eq!(2 + 2, 4);
     }

@@ -152,6 +152,42 @@ pub fn running_tests() {
     println!("  cargo test -- --test-threads=4");
 }
 
+/// 8. 常用断言宏 (Assertion Macros)
+///
+/// Rust 提供了几个常用的断言宏用于测试
+pub fn assertion_macros() {
+    println!("\n=== 常用断言宏 (Assertion Macros) ===");
+
+    // assert! 宏 - 检查条件是否为真
+    assert!(true);
+    assert!(2 + 2 == 4, "数学计算错误: 2 + 2 != 4");
+
+    // assert_eq! 宏 - 检查两个值是否相等
+    assert_eq!(2 + 2, 4);
+
+    // assert_ne! 宏 - 检查两个值是否不相等
+    assert_ne!(2 + 2, 5);
+
+    println!("assert! - 检查条件是否为真");
+    println!("assert_eq! - 检查两个值是否相等");
+    println!("assert_ne! - 检查两个值是否不相等");
+    println!("所有断言宏都接受可选的错误消息参数");
+}
+
+/// 9. 条件编译测试 (Conditional Compilation Tests)
+///
+/// 使用 #[cfg(test)] 条件编译属性可以包含仅在测试时编译的代码
+pub fn conditional_compilation() {
+    println!("\n=== 条件编译测试 (Conditional Compilation Tests) ===");
+
+    // #[cfg(test)] 模块中的代码只在测试时编译
+    // 这对于包含测试专用的辅助函数很有用
+
+    println!("#[cfg(test)] - 仅在测试时编译的代码");
+    println!("常用于测试模块中定义辅助函数");
+    println!("有助于保持生产代码的简洁");
+}
+
 /// 主演示函数
 pub fn demonstrate_testing() {
     unit_tests();
@@ -161,6 +197,8 @@ pub fn demonstrate_testing() {
     test_organization();
     test_output();
     running_tests();
+    assertion_macros();
+    conditional_compilation();
 }
 
 #[cfg(test)]
@@ -196,10 +234,29 @@ mod tests {
     }
 
     #[test]
-    #[should_panic]
+    #[should_panic(expected = "测试 panic!")]
     fn panicking_test() {
         // 这个测试应该 panic
         panic!("测试 panic!");
+    }
+
+    #[test]
+    fn test_assertion_macros() {
+        // 测试各种断言宏
+        assert!(true);
+        assert!(2 + 2 == 4, "数学计算错误");
+        assert_eq!(2 + 2, 4);
+        assert_ne!(2 + 2, 5);
+    }
+
+    // #[cfg(test)] 模块中的辅助函数示例
+    fn helper_function_for_test() -> i32 {
+        42
+    }
+
+    #[test]
+    fn test_with_helper_function() {
+        assert_eq!(helper_function_for_test(), 42);
     }
 
     #[test]

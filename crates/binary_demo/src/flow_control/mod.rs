@@ -4,6 +4,14 @@
 //! - 条件表达式
 //! - 循环结构
 //! - 模式匹配
+//!
+//! ## 知识点总结
+//!
+//! | 模块 | 主要内容 | 关键概念 |
+//! |------|---------|---------|
+//! | condition | 条件控制 | if/else表达式 |
+//! | loop | 循环控制 | loop、while、for循环 |
+//! | pattern_match | 模式匹配 | match、if let、while let |
 
 pub mod condition;
 pub mod r#loop;

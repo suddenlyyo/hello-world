@@ -27,11 +27,13 @@ pub mod variable_bindings;
 pub mod modules;
 pub mod testing;
 pub mod unsafe_operations;
-pub mod compatibility;
-pub mod meta;
+pub mod generics;
 pub mod traits;
 pub mod conversion;
 pub mod phantom_types;
+pub mod attributes;
+pub mod raw_identifiers;
+pub mod scoping_rules;
 
 #[cfg(test)]
 mod tests {
@@ -105,13 +107,8 @@ mod tests {
     }
 
     #[test]
-    fn test_compatibility() {
-        compatibility::demonstrate_compatibility();
-    }
-
-    #[test]
-    fn test_meta() {
-        meta::demonstrate_meta();
+    fn test_generics() {
+        generics::demonstrate_generics();
     }
 
     #[test]
@@ -131,5 +128,20 @@ mod tests {
     #[test]
     fn test_phantom_types() {
         phantom_types::demonstrate_phantom_types();
+    }
+
+    #[test]
+    fn test_attributes() {
+        attributes::demonstrate_attributes();
+    }
+
+    #[test]
+    fn test_raw_identifiers() {
+        raw_identifiers::demonstrate_raw_identifiers();
+    }
+
+    #[test]
+    fn test_scoping_rules() {
+        scoping_rules::demonstrate_scoping_rules();
     }
 }

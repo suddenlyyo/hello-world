@@ -4,12 +4,10 @@
 mod basic {
     pub mod array;
     pub mod attributes;
-    pub mod compatibility;
     pub mod conversion;
     pub mod r#enum;
     pub mod generics;
     pub mod iterators;
-    pub mod meta;
     pub mod modules;
     pub mod phantom_types;
     pub mod raw_identifiers;
@@ -19,7 +17,7 @@ mod basic {
     pub mod traits;
     pub mod tuple;
     pub mod unsafe_operations;
-    pub mod variable_bindings; // 新增的虚类型模块
+    pub mod variable_bindings;
 }
 
 // 数据结构模块
@@ -44,6 +42,12 @@ mod error_handling {
     pub mod option;
     pub mod panic;
     pub mod result;
+}
+
+// 兼容性模块
+mod compatibility {
+    pub mod compatibility;
+    pub mod meta;
 }
 
 // 高级概念模块

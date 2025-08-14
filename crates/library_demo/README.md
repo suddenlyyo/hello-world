@@ -19,15 +19,23 @@ tests/
 
 库的主入口文件，包含可导出的公共 API：
 
-- `add` 函数 - 简单的加法函数示例
-- (可以添加更多功能模块)
+- `math` 模块 - 数学运算函数
+  - [add()](src/lib.rs#L18-L20) - 加法函数
+  - [subtract()](src/lib.rs#L31-L33) - 减法函数
+  - [multiply()](src/lib.rs#L44-L46) - 乘法函数
+  - [divide()](src/lib.rs#L57-L69) - 除法函数
+- `utils` 模块 - 工具函数
+  - [is_even()](src/lib.rs#L86-L88) - 判断偶数
+  - [is_odd()](src/lib.rs#L100-L102) - 判断奇数
+  - [average()](src/lib.rs#L113-L127) - 计算平均值
 
 ### [integration_test.rs](tests/integration_test.rs)
 
 集成测试文件，用于测试库的公共 API：
 
-- 测试 `add` 函数的正确性
-- (可以添加更多集成测试)
+- 测试数学运算函数的正确性
+- 测试工具函数的正确性
+- 测试边界条件和错误处理
 
 ## 使用方法
 
@@ -43,11 +51,15 @@ library_demo = { path = "../library_demo" }
 2. 在代码中导入并使用：
 
 ```rust
-use library_demo::add;
+use library_demo::math::add;
+use library_demo::utils::is_even;
 
 fn main() {
     let result = add(2, 3);
     println!("2 + 3 = {}", result);
+    
+    let even = is_even(4);
+    println!("4 is even: {}", even);
 }
 ```
 
@@ -57,8 +69,11 @@ fn main() {
 # 运行单元测试
 cargo test
 
-# 运行特定测试
-cargo test it_works
+# 运行文档测试
+cargo test --doc
+
+# 运行所有测试
+cargo test --all
 ```
 
 ## 库 crate 最佳实践
