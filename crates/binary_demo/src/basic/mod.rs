@@ -17,6 +17,41 @@
 //! | traits | 特性 | 抽象行为，关联类型 |
 //! | conversion | 类型转换 | as, From/Into, Newtype模式 |
 //! | phantom_types | 虚类型 | PhantomData, 零大小类型 |
+//!
+//! ## 使用示例
+//!
+//! ```rust
+//! // 变量绑定
+//! let x = 5;
+//! let mut y = 10;
+//! y += x;
+//! println!("x = {}, y = {}", x, y);
+//!
+//! // 标量类型
+//! let integer: i32 = 42;
+//! let float: f64 = 3.14;
+//! let boolean: bool = true;
+//! let character: char = 'R';
+//!
+//! // 数组
+//! let array = [1, 2, 3, 4, 5];
+//! println!("数组的第一个元素: {}", array[0]);
+//!
+//! // 元组
+//! let tuple = (500, 6.4, "Hello");
+//! let (x, y, z) = tuple;
+//! println!("元组元素: {}, {}, {}", x, y, z);
+//!
+//! // 枚举
+//! enum Message {
+//!     Quit,
+//!     Move { x: i32, y: i32 },
+//!     Write(String),
+//!     ChangeColor(i32, i32, i32),
+//! }
+//!
+//! let msg = Message::Write(String::from("hello"));
+//! ```
 
 pub mod scalar;
 pub mod array;

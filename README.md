@@ -68,6 +68,12 @@ hello-world/
 2. [lifetimes.rs](crates/binary_demo/src/advanced/lifetimes.rs) - 生命周期示例
 3. [declarative_macros.rs](crates/binary_demo/src/advanced/declarative_macros.rs) - 声明宏示例
 
+#### 并发编程模块 (concurrency)
+1. [threads.rs](crates/binary_demo/src/concurrency/threads.rs) - 线程使用示例
+2. [message_passing.rs](crates/binary_demo/src/concurrency/message_passing.rs) - 消息传递示例
+3. [shared_state.rs](crates/binary_demo/src/concurrency/shared_state.rs) - 共享状态示例
+4. [send_sync.rs](crates/binary_demo/src/concurrency/send_sync.rs) - Send和Sync trait示例
+
 ### 2. my_trait
 
 trait 定义示例。
@@ -104,4 +110,5 @@ cargo run -p future_demo
 3. 理解流程控制和错误处理机制
 4. 学习兼容性相关概念
 5. 进阶学习高级概念如闭包、宏和生命周期
-6. 了解异步编程和 trait 系统
+6. 掌握并发编程概念
+7. 了解异步编程和 trait 系统

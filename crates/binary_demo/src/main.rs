@@ -50,6 +50,14 @@ mod compatibility {
     pub mod meta;
 }
 
+// 并发模块
+mod concurrency {
+    pub mod message_passing;
+    pub mod send_sync;
+    pub mod shared_state;
+    pub mod threads;
+}
+
 // 高级概念模块
 mod advanced {
     pub mod closures;
