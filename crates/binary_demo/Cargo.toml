@@ -47,3 +47,13 @@ edition = "2024"
 # 使用场景：在开发和调试阶段启用额外的调试输出或功能
 # 使用方法：`cargo build --features enable_debug` 或 `cargo run --features enable_debug`
 enable_debug = []
+
+# experimental: 实验性功能
+# 使用场景：提供实验性功能，可能在稳定版本中不可用
+# 使用方法：`cargo build --features experimental`
+experimental = []
+
+# nonexistent: 用于演示自定义编译错误的特性
+# 使用场景：展示如何使用 compile_error! 宏
+# 使用方法：`cargo build --features nonexistent`
+nonexistent = []

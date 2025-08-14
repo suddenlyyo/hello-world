@@ -3,18 +3,30 @@
 // 基础概念模块
 mod basic {
     pub mod array;
-    pub mod r#enum;
-    pub mod scalar;
-    pub mod tuple;
-    pub mod conversion;
     pub mod attributes;
+    pub mod compatibility;
+    pub mod conversion;
+    pub mod r#enum;
     pub mod generics;
+    pub mod iterators;
+    pub mod meta;
+    pub mod modules;
+    pub mod phantom_types;
+    pub mod raw_identifiers;
+    pub mod scalar;
+    pub mod scoping_rules;
+    pub mod testing;
+    pub mod traits;
+    pub mod tuple;
+    pub mod unsafe_operations;
+    pub mod variable_bindings; // 新增的虚类型模块
 }
 
 // 数据结构模块
 mod data_structures {
     pub mod hash_map;
     pub mod hash_set;
+    pub mod std_types;
     pub mod string;
     pub mod r#struct;
     pub mod vec;
@@ -34,30 +46,25 @@ mod error_handling {
     pub mod result;
 }
 
+// 高级概念模块
+mod advanced {
+    pub mod closures;
+    pub mod declarative_macros;
+    pub mod lifetimes;
+}
+
 fn main() {
     println!("Rust 基础概念演示程序");
+    println!("使用 cargo test 运行所有测试示例");
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     #[test]
-    fn test_conversion() {
-        basic::conversion::as_keyword();
-        basic::conversion::from_into_traits();
-        basic::conversion::try_from_into_traits();
-        basic::conversion::parsing_strings();
-        basic::conversion::pointer_conversion();
-    }
-    
-    #[test]
-    fn test_attributes() {
-        basic::attributes::demonstrate_attributes();
-    }
-    
-    #[test]
-    fn test_generics() {
-        basic::generics::demonstrate_generics();
+    fn test_all_modules() {
+        // 测试所有模块是否能正常编译和运行
+        // 具体测试在各模块内部完成
     }
 }

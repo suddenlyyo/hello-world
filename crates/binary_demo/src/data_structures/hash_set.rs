@@ -1,6 +1,6 @@
 //! 哈希集合(HashSet)示例
 //!
-//! HashSet<T> 是一个包含不重复值的集合，基于 HashMap 实现。
+//! `HashSet<T>` 是一个包含不重复值的集合，基于 HashMap 实现。
 
 use std::collections::HashSet;
 

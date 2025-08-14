@@ -38,21 +38,21 @@ mod test_attributes {
     fn basic_test() {
         assert_eq!(2 + 2, 4);
     }
-    
+
     /// 期望 panic 的测试
     #[test]
     #[should_panic]
     fn panic_test() {
         panic!("这个测试应该 panic");
     }
-    
+
     /// 带有预期 panic 信息的测试
     #[test]
     #[should_panic(expected = "除数不能为零")]
     fn panic_with_message_test() {
         panic!("除数不能为零");
     }
-    
+
     /// 忽略的测试（默认不会运行）
     #[test]
     #[ignore]
@@ -141,33 +141,30 @@ pub extern "C" fn exported_function() -> i32 {
 /// 主演示函数
 pub fn demonstrate_attributes() {
     println!("\n=== 属性（Attributes）示例 ===");
-    
+
     // 调用条件编译函数
     #[cfg(target_os = "windows")]
     windows_only_function();
-    
+
     #[cfg(target_os = "linux")]
     linux_only_function();
-    
+
     // 调用调试函数
     debug_function();
-    
+
     // 演示 derive 属性
-    let person = Person {
-        name: "张三".to_string(),
-        age: 30,
-    };
+    let person = Person { name: "张三".to_string(), age: 30 };
     println!("使用 derive(Debug) 的结构体: {:?}", person);
-    
+
     let cloned_person = person.clone();
     println!("使用 derive(Clone) 克隆的结构体: {:?}", cloned_person);
-    
+
     println!("使用 derive(PartialEq) 比较结构体: {}", person == cloned_person);
-    
+
     // 演示 inline 函数
     println!("inline_function(5) = {}", inline_function(5));
     println!("always_inline_function(5) = {}", always_inline_function(5));
-    
+
     // 演示外部函数
     println!("exported_function() = {}", exported_function());
 }
@@ -184,13 +181,10 @@ mod tests {
 
     #[test]
     fn test_person_derive() {
-        let person1 = Person {
-            name: "李四".to_string(),
-            age: 25,
-        };
-        
+        let person1 = Person { name: "李四".to_string(), age: 25 };
+
         let person2 = person1.clone();
-        
+
         // 测试 Clone 和 PartialEq
         assert_eq!(person1, person2);
     }

@@ -1,4 +1,4 @@
-use futures::stream::{Stream, StreamExt}; // 引入 StreamExt trait 以使用 next() 方法
+use futures::stream::Stream; // 引入 Stream trait 实现
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
@@ -29,11 +29,17 @@ impl Stream for MyStream {
 }
 
 //测试stream
-#[tokio::test]
-async fn stream_test() {
-    let mut my_stream = MyStream::new();
-    while let Some(value) = my_stream.next().await {
-        println!("Received: {}", value);
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use futures::stream::StreamExt; // 仅在测试中引入 StreamExt trait 以使用 next() 方法
+
+    #[tokio::test]
+    async fn stream_test() {
+        let mut my_stream = MyStream::new();
+        while let Some(value) = my_stream.next().await {
+            println!("Received: {}", value);
+        }
+        println!("Stream completed");
     }
-    println!("Stream completed");
 }

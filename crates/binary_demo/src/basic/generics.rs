@@ -3,7 +3,7 @@
 //! 泛型是 Rust 中一个强大的特性，允许我们编写适用于多种类型的代码。
 //! 使用泛型可以避免代码重复，提高代码的复用性和类型安全性。
 
-use std::fmt::{Display, Debug};
+use std::fmt::{Debug, Display};
 
 /// 1. 泛型函数
 ///
@@ -19,13 +19,13 @@ fn swap<T>(pair: (T, T)) -> (T, T) {
 /// 需要指定 T 实现了 PartialOrd trait，这样才可以比较大小
 fn largest<T: PartialOrd>(list: &[T]) -> &T {
     let mut largest = &list[0];
-    
+
     for item in list.iter() {
         if item > largest {
             largest = item;
         }
     }
-    
+
     largest
 }
 
@@ -66,13 +66,10 @@ impl<T, U> MixedPoint<T, U> {
     fn new(x: T, y: U) -> MixedPoint<T, U> {
         MixedPoint { x, y }
     }
-    
+
     /// 方法使用不同的泛型参数 V, W
     fn mixup<V, W>(self, other: MixedPoint<V, W>) -> MixedPoint<T, W> {
-        MixedPoint {
-            x: self.x,
-            y: other.y,
-        }
+        MixedPoint { x: self.x, y: other.y }
     }
 }
 
@@ -153,7 +150,7 @@ fn print_both<T: Display, U: Display>(a: T, b: U) {
 /// 定义一个带有关联类型的 trait
 trait Container {
     type Item;
-    
+
     fn insert(&mut self, item: Self::Item);
     fn remove(&mut self) -> Self::Item;
     fn is_empty(&self) -> bool;
@@ -172,15 +169,15 @@ impl<T> MyContainer<T> {
 
 impl<T> Container for MyContainer<T> {
     type Item = T;
-    
+
     fn insert(&mut self, item: Self::Item) {
         self.items.push(item);
     }
-    
+
     fn remove(&mut self) -> Self::Item {
         self.items.pop().expect("Container is empty")
     }
-    
+
     fn is_empty(&self) -> bool {
         self.items.is_empty()
     }
@@ -189,49 +186,49 @@ impl<T> Container for MyContainer<T> {
 /// 主演示函数
 pub fn demonstrate_generics() {
     println!("=== 泛型（Generics）示例 ===");
-    
+
     // 泛型函数示例
     let pair = (1, 2);
     let swapped = swap(pair);
     println!("交换元组 {:?} -> {:?}", pair, swapped);
-    
+
     let numbers = vec![34, 50, 25, 100, 65];
     let largest_number = largest(&numbers);
     println!("列表 {:?} 中的最大值是: {}", numbers, largest_number);
-    
+
     // 泛型结构体示例
     let integer_point = Point::new(1, 2);
     println!("整数点: {:?}", integer_point);
-    
+
     let float_point = Point::new(1.0, 2.0);
     println!("浮点数点: {:?}", float_point);
-    
+
     let distance: f64 = float_point.distance_from_origin();
     println!("点到原点的距离: {:.2}", distance);
-    
+
     // 混合类型点
     let mixed_point = MixedPoint::new(5, 4.0);
     let another_point = MixedPoint::new("Hello", 'w');
     let mixed_result = mixed_point.mixup(another_point);
     println!("混合点: {:?}", mixed_result);
-    
+
     // 泛型枚举示例
     let some_number = MyOption::Some(5);
     let no_number: MyOption<i32> = MyOption::None;
     println!("Some 值: {:?}", some_number);
     println!("None 值: {:?}", no_number);
-    
+
     let success = MyResult::Ok::<i32, String>(42);
     let error = MyResult::Err::<i32, String>("出错了".to_string());
     println!("成功结果: {:?}", success);
     println!("错误结果: {:?}", error);
-    
+
     // trait 示例
     let number = 42;
     let text = String::from("你好，Rust");
     println!("{}", number.summarize());
     println!("{}", text.summarize());
-    
+
     // 关联类型示例
     let mut container = MyContainer::new();
     container.insert(1);
