@@ -1,22 +1,44 @@
+# Package 包信息
+# 定义 crate 的基本信息和元数据
 [package]
+# name: 包名称，用于引用此 crate
+# 应该使用小写字母、数字和连字符(-)的组合
 name = "library_demo"
+
+# version: 语义化版本号，遵循 SemVer 规范 (MAJOR.MINOR.PATCH)
+# MAJOR: 不兼容的API更改时递增
+# MINOR: 向后兼容的功能新增时递增
+# PATCH: 向后兼容的问题修正时递增
 version = "0.1.0"
+
+# edition: Rust 语言版本
+# 可能的值："2015", "2018", "2021", "2024"
+# 2021版提供了更好的性能和功能，是当前推荐的版本
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-#在使用 Cargo 应用第三方库时，features 可以用来选择或者启用库中的不同功能或者特性。具体来说，features 可以用来：
-#  1.启用或者禁用库中的某些功能，以便适应不同的需求；
-#  2.选择库中的某些特性，以便解决一些特定的问题；
-#  3.优化库的性能或者减小库的体积，以便更加适合特定的应用场景。
-#通过在 Cargo.toml 文件中设置 features，开发者可以根据自己的需要定制化使用第三方库，以便更好地满足自己的需求。
+
+# 在使用 Cargo 应用第三方库时，features 可以用来选择或者启用库中的不同功能或者特性。
+# 具体来说，features 可以用来：
+# 1. 启用或者禁用库中的某些功能，以便适应不同的需求；
+# 2. 选择库中的某些特性，以便解决一些特定的问题；
+# 3. 优化库的性能或者减小库的体积，以便更加适合特定的应用场景。
+# 通过在 Cargo.toml 文件中设置 features，开发者可以根据自己的需要定制化使用第三方库，
+# 以便更好地满足自己的需求。
 [dependencies]
 
+# lib: 库配置部分
+# 用于配置库 crate 的构建选项
 [lib]
-#生成dll的文件名
+# 库名称，生成dll的文件名
 name = "library_demo"
-#rlib:Rust库，这是cargo new默认的种类，只能被Rust调用；
-#dylib:Rust规范的动态链接库，windows上编译成.dll，linux上编译成.so，也只能被Rust调用；
-#cdylib:满足C语言规范的动态链接库，windows上编译成.dll，linux上编译成.so，可以被其他语言调用
-#staticlib:静态库，windows上编译成.lib，linux上编译成.a，可以被其他语言调用
+
+# 库类型（crate-type）决定了库如何被编译和使用
+# 可能的值：
+# rlib: Rust库，这是cargo new默认的种类，只能被Rust调用；
+# dylib: Rust规范的动态链接库，windows上编译成.dll，linux上编译成.so，也只能被Rust调用；
+# cdylib: 满足C语言规范的动态链接库，windows上编译成.dll，linux上编译成.so，可以被其他语言调用
+# staticlib: 静态库，windows上编译成.lib，linux上编译成.a，可以被其他语言调用
+# proc-macro: 程序宏库，用于定义过程宏
 # 指定生成的库类型
 crate-type = ["rlib"]

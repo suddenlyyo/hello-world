@@ -1,6 +1,49 @@
+# Package 包信息
+# 定义 crate 的基本信息和元数据
 [package]
+# name: 包名称，用于引用此 crate
+# 应该使用小写字母、数字和连字符(-)的组合
 name = "binary_demo"
+
+# version: 语义化版本号，遵循 SemVer 规范 (MAJOR.MINOR.PATCH)
+# MAJOR: 不兼容的API更改时递增
+# MINOR: 向后兼容的功能新增时递增
+# PATCH: 向后兼容的问题修正时递增
 version = "0.1.0"
+
+# edition: Rust 语言版本
+# 可能的值："2015", "2018", "2021", "2024"
+# 2021版提供了更好的性能和功能，是当前推荐的版本
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+# Features 功能特性
+# 允许有条件地编译代码，通过 `#[cfg(feature = "feature_name")]` 属性来控制代码的编译
+
+# 其他可能的特性示例（已注释）：
+# 1. default: 默认启用的特性
+#    使用场景：项目有一些默认功能，用户可以选择性禁用
+#    使用方法：在[features]中添加 `default = ["feature1", "feature2"]`
+#
+# 2. extra-traits: 启用额外的trait实现
+#    使用场景：为类型实现额外的trait（如Debug, Clone等），可能增加编译时间
+#    使用方法：`cargo build --features extra-traits`
+#
+# 3. unstable: 启用不稳定功能
+#    使用场景：提供实验性功能，可能在稳定版本中不可用
+#    使用方法：`cargo build --features unstable`
+#
+# 4. serde: 启用serde序列化支持
+#    使用场景：为类型添加序列化和反序列化能力
+#    使用方法：`cargo build --features serde`
+#
+# 5. multi-feature: 组合多个特性
+#    使用场景：一次启用多个相关特性
+#    定义方法：`multi-feature = ["feature1", "feature2"]`
+
+[features]
+# enable_debug: 启用调试功能
+# 使用场景：在开发和调试阶段启用额外的调试输出或功能
+# 使用方法：`cargo build --features enable_debug` 或 `cargo run --features enable_debug`
+enable_debug = []

@@ -6,6 +6,9 @@ mod basic {
     pub mod r#enum;
     pub mod scalar;
     pub mod tuple;
+    pub mod conversion;
+    pub mod attributes;
+    pub mod generics;
 }
 
 // 数据结构模块
@@ -38,4 +41,23 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    
+    #[test]
+    fn test_conversion() {
+        basic::conversion::as_keyword();
+        basic::conversion::from_into_traits();
+        basic::conversion::try_from_into_traits();
+        basic::conversion::parsing_strings();
+        basic::conversion::pointer_conversion();
+    }
+    
+    #[test]
+    fn test_attributes() {
+        basic::attributes::demonstrate_attributes();
+    }
+    
+    #[test]
+    fn test_generics() {
+        basic::generics::demonstrate_generics();
+    }
 }

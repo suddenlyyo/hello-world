@@ -1,12 +1,39 @@
+# Package 包信息
+# 定义 crate 的基本信息和元数据
 [package]
+# name: 包名称，用于引用此 crate
+# 应该使用小写字母、数字和连字符(-)的组合
 name = "future_demo"
+
+# version: 语义化版本号，遵循 SemVer 规范 (MAJOR.MINOR.PATCH)
+# MAJOR: 不兼容的API更改时递增
+# MINOR: 向后兼容的功能新增时递增
+# PATCH: 向后兼容的问题修正时递增
 version = "0.1.0"
+
+# edition: Rust 语言版本
+# 可能的值："2015", "2018", "2021", "2024"
+# 2021版提供了更好的性能和功能，是当前推荐的版本
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
+# dependencies: 依赖项
+# 列出此 crate 所依赖的其他库
 [dependencies]
-#streams and futures
+# futures: Rust异步编程核心库
+# 提供Future、Stream、Sink等核心异步类型和工具
+# 使用场景：异步编程的基础库，处理异步操作和数据流
 futures = { version = "0.3" }
-#异步运行时
+
+# tokio: Rust主流异步运行时
+# 提供异步任务调度、I/O操作、定时器等功能
+# features选项说明：
+# "full": 启用所有tokio功能
+# "rt": 启用基本的运行时支持
+# "rt-multi-thread": 启用多线程运行时
+# "macros": 启用异步宏（如#[tokio::main]）
+# "time": 启用时间相关功能
+# "io-util": 启用I/O工具函数
+# 使用场景：执行异步代码，管理异步任务
 tokio = { version = "*", features = ["full"] }

@@ -1,15 +1,42 @@
+# Package 包信息
+# 定义 crate 的基本信息和元数据
 [package]
+# name: 包名称，用于引用此 crate
+# 应该使用小写字母、数字和连字符(-)的组合
 name = "my_macro"
+
+# version: 语义化版本号，遵循 SemVer 规范 (MAJOR.MINOR.PATCH)
+# MAJOR: 不兼容的API更改时递增
+# MINOR: 向后兼容的功能新增时递增
+# PATCH: 向后兼容的问题修正时递增
 version = "0.1.0"
+
+# edition: Rust 语言版本
+# 可能的值："2015", "2018", "2021", "2024"
+# 2021版提供了更好的性能和功能，是当前推荐的版本
 edition = "2024"
 
+# lib: 库配置部分
+# 用于配置库 crate 的构建选项
 [lib]
+# proc-macro: 指定此crate是一个过程宏库
+# 当设置为true时，这个库只能包含过程宏，不能包含其他公共API
+# 可能的值：
+# true: 此crate是过程宏库
+# false: 此crate不是过程宏库（默认值）
+# 使用场景：定义自定义派生宏、属性宏或函数宏
 proc-macro = true
 
-
+# dependencies: 依赖项
+# 列出此 crate 所依赖的其他库
 [dependencies]
-# syn 是一个用于解析 Rust 代码的库。它将 Rust 代码解析成抽象语法树（AST），使得你可以方便地操作和分析代码结构
+# syn: 用于解析 Rust 代码的库
+# 将 Rust 代码解析成抽象语法树（AST），使得你可以方便地操作和分析代码结构
 syn = {version = "1.0", features = ["full"]}
-# quote 是一个用于生成 Rust 代码的库。它提供了一种简洁的方式来构建和输出 Rust 代码片段
+
+# quote: 用于生成 Rust 代码的库
+# 提供了一种简洁的方式来构建和输出 Rust 代码片段
 quote = "1.0"
+
+# 本地依赖
 my_trait = { path = "../my_trait" }

@@ -1,26 +1,77 @@
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-#管理多个相关的协同开发的包,类似Java的maven多模块管理
+# Workspace 工作区配置
+# 用于管理多个相关的 Rust 包（crate），实现多 crate 项目管理
+# 类似于其他语言中的多模块项目管理（如 Java 的 Maven 多模块）
+
+# workspace: 工作区定义部分
 [workspace]
-# Rust 的解析器是一个用于确定项目依赖关系的工具。在 Rust 中，每个项目都有一个Cargo.toml文件，其中列出了项目的依赖项和其版本。当Cargo构建项目时，它使用解析器来确定这些依赖项的版本，以及它们之间的兼容性。
-# 在2021版的Rust中，有两个解析器可用："1"和"2"。
-# 解析器 "1" 是较旧版本的Rust使用的默认解析器。它的工作方式是在每次构建项目时，检查项目的Cargo.toml文件，然后根据列出的依赖项和其版本，依次下载和编译每个依赖项。这种方式的优点是它很简单并且容易理解，但是它的缺点是构建速度较慢，因为它必须按顺序处理每个依赖项。
-# 解析器 "2" 是较新版本的Rust引入的默认解析器。它采用了更先进的技术，可以并行处理多个依赖项的下载和编译。这意味着它可以同时处理多个依赖项，而不是按顺序一个接一个地处理，从而大大提高了构建速度。此外，它还使用缓存来避免重复下载和编译，这进一步加快了构建速度。
-# 总之，解析器 "1" 和 "2" 的主要区别在于它们处理依赖项的方式。解析器 "1" 按顺序处理每个依赖项，而解析器 "2" 可以并行处理多个依赖项，并使用缓存来避免重复下载和编译，从而提高了构建速度。然而，需要注意的是，如果你的工作区中有一些包使用了2021版，而其他包没有使用2021版，可能会产生一些兼容性问题，这时需要在Cargo.toml中明确指定解析器版本以解决冲突。
+# resolver: 依赖解析器版本
+# 可能的值："1", "2"
+# 
+# 解析器 "1" 是较旧版本的 Rust 使用的默认解析器。它按顺序处理每个依赖项，
+# 工作方式是在每次构建项目时，检查项目的 Cargo.toml 文件，然后根据列出的
+# 依赖项和其版本，依次下载和编译每个依赖项。这种方式的优点是简单易懂，
+# 但缺点是构建速度较慢。
+# 
+# 解析器 "2" 是新版 Rust 的默认解析器，可以并行处理多个依赖项的下载和编译，
+# 大大提高了构建速度，并使用缓存避免重复下载和编译。
+# 
+# 选择依据：推荐使用 "2"，可以获得更好的构建性能
 resolver = "2"
 
+# members: 工作区成员列表
+# 列出属于此工作区的所有 crate 的路径
+# 这些路径是相对于当前 Cargo.toml 文件的相对路径
 members = [
     "crates/binary_demo",
     "crates/future_demo",
     "crates/library_demo",
     "crates/my_macro",
-    "crates/my_trait",]
-#Cargo有两个主要的配置：运行cargo build时采用的dev配置和运行cargo build --release的release配置.
-#dev配置被定义为开发时的好的默认配置,release 配置则有着良好的发布构建的默认配置
-#当项目的 Cargo.toml文件中没有任何[profile.*]部分的时候,Cargo会对每一个配置都采用默认设置.
-#通过在[profile.*]对应的部分中增加任何定制的配置，我们可以覆盖任意默认设置的子集.
-#设置控制Rust会对代码进行何种程度的优化.这个配置的值从0到3.越高的优化级别需要更多的时间编译.
-#dev的opt-level默认为0.release配置的opt-level默认为3.
+    "crates/my_trait",
+]
+
+# Cargo 构建配置文件
+# Cargo 有两个主要的配置：
+# dev 配置：运行 cargo build 时采用的配置，为开发时的默认配置
+# release 配置：运行 cargo build --release 时采用的配置，为发布构建的默认配置
+# 
+# 当项目的 Cargo.toml 文件中没有任何 [profile.*] 部分的时候，
+# Cargo 会对每一个配置都采用默认设置。
+# 通过在 [profile.*] 对应的部分中增加任何定制的配置，
+# 我们可以覆盖任意默认设置的子集。
+
+# profile.dev: 开发配置
+# opt-level: 控制优化级别，可能的值：
+# 0: 不优化（默认的dev配置）
+# 1: 基本优化
+# 2: 一定程度优化
+# 3: 全面优化（默认的release配置）
+# "s": 优化代码大小
+# "z": 极致优化代码大小
 [profile.dev]
 opt-level = 0
+
+# profile.release: 发布配置
 [profile.release]
 opt-level = 3
+
+# 其他可能的profile配置选项：
+# 1. [profile.test] - 用于 cargo test 命令
+#    使用场景：为测试定制编译选项，如优化级别或调试信息
+#
+# 2. [profile.bench] - 用于 cargo bench 命令
+#    使用场景：为基准测试定制编译选项，通常需要最高级别的优化
+#
+# 3. debug: 控制调试信息生成
+#    可能的值：true, false, 1, 2
+#    使用场景：在release版本中添加调试信息以便调试生产环境问题
+#
+# 4. lto: 链接时优化（Link Time Optimization）
+#    可能的值："thin", "fat", "off", true, false
+#    使用场景：进一步优化发布版本的性能，但会增加编译时间
+#
+# 5. codegen-units: 控制代码生成单元数量
+#    使用场景：平衡编译时间和优化效果
+#
+# 6. panic: 控制panic行为
+#    可能的值："unwind", "abort"
+#    使用场景："unwind"允许栈展开，"abort"直接终止程序，减小二进制大小
