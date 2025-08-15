@@ -59,6 +59,12 @@ hello-world/
 2. [result.rs](crates/binary_demo/src/error_handling/result.rs) - Result 类型使用
 3. [panic.rs](crates/binary_demo/src/error_handling/panic.rs) - Panic 处理
 
+#### 并发编程模块 (concurrency)
+1. [threads.rs](crates/binary_demo/src/concurrency/threads.rs) - 线程使用示例
+2. [message_passing.rs](crates/binary_demo/src/concurrency/message_passing.rs) - 消息传递示例
+3. [shared_state.rs](crates/binary_demo/src/concurrency/shared_state.rs) - 共享状态示例
+4. [send_sync.rs](crates/binary_demo/src/concurrency/send_sync.rs) - Send和Sync trait示例
+
 #### 兼容性模块 (compatibility)
 1. [compatibility.rs](crates/binary_demo/src/compatibility/compatibility.rs) - 版本兼容性处理示例
 2. [meta.rs](crates/binary_demo/src/compatibility/meta.rs) - 元数据处理示例
@@ -67,12 +73,6 @@ hello-world/
 1. [closures.rs](crates/binary_demo/src/advanced/closures.rs) - 闭包使用示例
 2. [lifetimes.rs](crates/binary_demo/src/advanced/lifetimes.rs) - 生命周期示例
 3. [declarative_macros.rs](crates/binary_demo/src/advanced/declarative_macros.rs) - 声明宏示例
-
-#### 并发编程模块 (concurrency)
-1. [threads.rs](crates/binary_demo/src/concurrency/threads.rs) - 线程使用示例
-2. [message_passing.rs](crates/binary_demo/src/concurrency/message_passing.rs) - 消息传递示例
-3. [shared_state.rs](crates/binary_demo/src/concurrency/shared_state.rs) - 共享状态示例
-4. [send_sync.rs](crates/binary_demo/src/concurrency/send_sync.rs) - Send和Sync trait示例
 
 ### 2. my_trait
 
@@ -90,6 +90,19 @@ trait 定义示例。
 
 异步编程示例，展示 Future 和 Stream 的使用。
 
+## 学习路径建议
+
+建议按照以下顺序学习 Rust 概念：
+
+1. **基础语法** - 从变量绑定、标量类型、复合类型开始
+2. **控制结构** - 学习条件语句、循环和模式匹配
+3. **数据结构** - 掌握结构体、枚举、集合类型
+4. **错误处理** - 理解 Option 和 Result 类型
+5. **所有权系统** - 学习借用、生命周期等核心概念
+6. **抽象机制** - 掌握 trait 和泛型
+7. **并发编程** - 理解 Rust 的并发模型
+8. **高级特性** - 学习闭包、宏等高级功能
+
 ## 运行示例
 
 ```bash
@@ -102,13 +115,3 @@ cargo test -p binary_demo basic
 # 运行 future_demo
 cargo run -p future_demo
 ```
-
-## 学习建议
-
-1. 从 basic 模块开始，了解 Rust 的基础概念
-2. 学习数据结构模块，掌握常用数据结构的使用
-3. 理解流程控制和错误处理机制
-4. 学习兼容性相关概念
-5. 进阶学习高级概念如闭包、宏和生命周期
-6. 掌握并发编程概念
-7. 了解异步编程和 trait 系统

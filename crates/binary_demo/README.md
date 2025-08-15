@@ -1,9 +1,4 @@
-# Binary Demo### 兼容性模块 (compatibility/) - 2个文件
-
-演示 Rust 的兼容性相关功能：
-
-- [compatibility.rs](src/compatibility/compatibility.rs) - 版本兼容性处理示例
-- [meta.rs](src/compatibility/meta.rs) - 元数据处理示例
+# Binary Demo
 
 这是一个可执行的 Rust 程序示例，用于演示 Rust 语言的各种核心概念和特性。该项目按照功能分类组织代码，便于学习和理解 Rust 的各个方面。
 
@@ -12,7 +7,7 @@
 ```
 src/
 ├── main.rs           # 程序入口点
-├── basic/            # 基础概念模块 (14 files)
+├── basic/            # 基础概念模块 (17 files)
 ├── data_structures/  # 数据结构模块 (7 files)
 ├── flow_control/     # 流程控制模块 (4 files)
 ├── error_handling/   # 错误处理模块 (4 files)
@@ -24,7 +19,7 @@ src/
 
 按照推荐的学习顺序：
 
-1. **基础概念模块 (basic/) - 14个文件**
+1. **基础概念模块 (basic/) - 17个文件**
 
    包含 Rust 语言的基础概念和类型：
 
@@ -74,20 +69,42 @@ src/
    3. [panic.rs](src/error_handling/panic.rs) - Panic 处理示例
    4. [mod.rs](src/error_handling/mod.rs) - 错误处理模块声明
 
-5. **兼容性模块 (compatibility/) - 2个文件**
+5. **并发编程模块 (concurrency/) - 4个文件**
+
+   演示 Rust 的并发编程概念：
+
+   1. [threads.rs](src/concurrency/threads.rs) - 线程使用示例
+   2. [message_passing.rs](src/concurrency/message_passing.rs) - 消息传递示例
+   3. [shared_state.rs](src/concurrency/shared_state.rs) - 共享状态示例
+   4. [send_sync.rs](src/concurrency/send_sync.rs) - Send和Sync trait示例
+
+6. **兼容性模块 (compatibility/) - 2个文件**
 
    演示 Rust 的兼容性相关功能：
 
    1. [compatibility.rs](src/compatibility/compatibility.rs) - 版本兼容性处理示例
    2. [meta.rs](src/compatibility/meta.rs) - 元数据处理示例
 
-6. **高级概念模块 (advanced/) - 3个文件**
+7. **高级概念模块 (advanced/) - 3个文件**
 
    演示 Rust 的高级概念：
 
    1. [closures.rs](src/advanced/closures.rs) - 闭包使用示例
    2. [lifetimes.rs](src/advanced/lifetimes.rs) - 生命周期示例
    3. [declarative_macros.rs](src/advanced/declarative_macros.rs) - 声明宏示例
+
+## 学习建议
+
+建议按照以下顺序学习 Rust 概念：
+
+1. **基础语法** - 从变量绑定、标量类型、复合类型开始
+2. **控制结构** - 学习条件语句、循环和模式匹配
+3. **数据结构** - 掌握结构体、枚举、集合类型
+4. **错误处理** - 理解 Option 和 Result 类型
+5. **所有权系统** - 学习借用、生命周期等核心概念
+6. **抽象机制** - 掌握 trait 和泛型
+7. **并发编程** - 理解 Rust 的并发模型
+8. **高级特性** - 学习闭包、宏等高级功能
 
 ## 运行测试
 
@@ -100,6 +117,7 @@ cargo test basic
 cargo test data_structures
 cargo test flow_control
 cargo test error_handling
+cargo test concurrency
 cargo test compatibility
 cargo test advanced
 ```
