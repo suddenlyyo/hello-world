@@ -57,7 +57,7 @@ pub fn closure_capture() {
         let mut add_num = |x: i32| num += x;
         add_num(5);
     }
-    println!("num 现在是: {}", num);
+    println!("num 现在是: {num}");
 }
 
 /// 3. 闭包与函数的区别
@@ -93,7 +93,7 @@ pub fn closure_traits() {
     let x = 5;
 
     // Fn: 不可变借用
-    let printer = || println!("x 的值是: {}", x);
+    let printer = || println!("x 的值是: {x}");
     printer();
     printer(); // 可以多次调用
 
@@ -101,7 +101,7 @@ pub fn closure_traits() {
     let mut y = 5;
     let mut mutator = || {
         y += 1;
-        println!("y 的值是: {}", y);
+        println!("y 的值是: {y}");
     };
     mutator();
     mutator();
@@ -109,7 +109,7 @@ pub fn closure_traits() {
     // FnOnce: 获取所有权
     let z = String::from("Hello");
     let taker = || {
-        println!("获取所有权: {}", z); // z 的所有权被移动到闭包中
+        println!("获取所有权: {z}"); // z 的所有权被移动到闭包中
     };
     taker();
     // taker(); // 这会出错，因为 z 的所有权已经被移动了
@@ -125,16 +125,16 @@ pub fn closure_with_iterators() {
 
     // 使用 map 和闭包
     let v2: Vec<i32> = v1.iter().map(|x| x + 1).collect();
-    println!("原向量: {:?}", v1);
-    println!("加1后: {:?}", v2);
+    println!("原向量: {v1:?}");
+    println!("加1后: {v2:?}");
 
     // 使用 filter 和闭包
     let v3: Vec<&i32> = v1.iter().filter(|x| **x > 3).collect();
-    println!("大于3的元素: {:?}", v3);
+    println!("大于3的元素: {v3:?}");
 
     // 使用 fold 和闭包
     let sum = v1.iter().fold(0, |acc, x| acc + x);
-    println!("向量元素之和: {}", sum);
+    println!("向量元素之和: {sum}");
 }
 
 /// 6. 闭包作为参数和返回值
@@ -152,7 +152,7 @@ pub fn closure_as_parameter_return() {
     }
 
     let result = apply(|| 42);
-    println!("应用闭包的结果: {}", result);
+    println!("应用闭包的结果: {result}");
 
     // 返回闭包
     fn make_adder(x: i32) -> impl Fn(i32) -> i32 {
@@ -181,7 +181,7 @@ pub fn closure_type_inference() {
     let example_closure = |x| x;
     let s = example_closure(String::from("hello"));
     // let n = example_closure(5); // 这会出错，因为编译器已经推断 x 为 String 类型
-    println!("闭包返回值: {}", s);
+    println!("闭包返回值: {s}");
 }
 
 /// 8. 闭包与函数指针的对比

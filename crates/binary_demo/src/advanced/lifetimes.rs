@@ -31,7 +31,7 @@ pub fn lifetime_syntax() {
     let string2 = "xyz";
 
     let result = longest(string1.as_str(), string2);
-    println!("较长的字符串是: {}", result);
+    println!("较长的字符串是: {result}");
 }
 
 /// 2. 结构体中的生命周期
@@ -70,7 +70,7 @@ pub fn method_lifetimes() {
 
         // 方法签名中使用生命周期，关联到输入和输出
         fn announce_and_return_part(&self, announcement: &str) -> &str {
-            println!("注意: {}", announcement);
+            println!("注意: {announcement}");
             self.part
         }
     }
@@ -91,7 +91,7 @@ pub fn static_lifetime() {
 
     // 字符串字面值拥有 'static 生命周期
     let s: &'static str = "我拥有静态生命周期";
-    println!("静态字符串: {}", s);
+    println!("静态字符串: {s}");
 
     // 有时编译器会要求显式标注 'static 生命周期
     // 这通常出现在错误信息中，提示引用需要活得和程序一样久
@@ -134,7 +134,7 @@ pub fn lifetime_with_generics_traits() {
     where
         T: Display,
     {
-        println!("公告: {}", ann);
+        println!("公告: {ann}");
         if x.len() > y.len() { x } else { y }
     }
 
@@ -142,7 +142,7 @@ pub fn lifetime_with_generics_traits() {
     let string2 = "xyz";
 
     let result = longest_with_an_announcement(string1, string2, "计算最长字符串");
-    println!("结果: {}", result);
+    println!("结果: {result}");
 }
 
 /// 7. 生命周期常见场景对比表
@@ -173,7 +173,7 @@ pub fn lifetime_ownership_borrowing() {
     assert_eq!(5, *y);
 
     // 当 y 离开作用域时，借用结束，但 x 仍然有效
-    println!("x 的值: {}", x);
+    println!("x 的值: {x}");
 }
 
 /// 主演示函数

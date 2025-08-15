@@ -51,12 +51,12 @@ use std::thread;
 /// 大多数类型都实现了`Send` trait，但有一些例外，如`Rc<T>`。
 pub fn send_trait_example() {
     let value = String::from("hello");
-    
+
     // String类型实现了Send trait，所以可以在线程间移动
     let handle = thread::spawn(move || {
         println!("Value in thread: {}", value);
     });
-    
+
     handle.join().unwrap();
 }
 
@@ -67,7 +67,7 @@ pub fn send_trait_example() {
 pub fn sync_trait_example() {
     let counter = Arc::new(Mutex::new(0));
     let mut handles = vec![];
-    
+
     // Arc<T>类型实现了Sync trait，所以可以在多个线程间共享
     for _ in 0..10 {
         let counter = Arc::clone(&counter);
@@ -77,11 +77,11 @@ pub fn sync_trait_example() {
         });
         handles.push(handle);
     }
-    
+
     for handle in handles {
         handle.join().unwrap();
     }
-    
+
     println!("Counter value: {}", *counter.lock().unwrap());
 }
 
@@ -95,16 +95,16 @@ pub fn manual_send_sync() {
     // - 基本类型 (i32, bool, char等)
     // - 包含Send/Sync类型的复合类型 (Vec<T>, Box<T>, Option<T>等)
     // - 引用类型 (&T) 当T: Sync时
-    
+
     let x = 5;
     let y = String::from("hello");
     let z = vec![1, 2, 3];
-    
+
     // 这些类型都是Send和Sync的
     let handle = thread::spawn(move || {
         println!("x: {}, y: {}, z: {:?}", x, y, z);
     });
-    
+
     handle.join().unwrap();
 }
 
@@ -121,13 +121,13 @@ pub fn non_send_sync_example() {
         println!("{:?}", rc);
     });
     */
-    
+
     // 为了解决这个问题，应该使用Arc<T>（原子引用计数）
     let arc = Arc::new(5);
     let handle = thread::spawn(move || {
         println!("{:?}", arc);
     });
-    
+
     handle.join().unwrap();
 }
 

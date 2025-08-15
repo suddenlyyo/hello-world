@@ -113,12 +113,12 @@ pub fn iterating_vectors() {
     println!("遍历vector:");
     let v = vec![1, 2, 3, 4, 5];
     for i in &v {
-        println!("{}", i);
+        println!("{i}");
     }
 
     // 使用foreach方式遍历
     println!("使用foreach方式遍历:");
-    v.iter().for_each(|x| println!("{}", x));
+    v.iter().for_each(|x| println!("{x}"));
 }
 
 /// 存储不同类型的值
@@ -137,9 +137,9 @@ pub fn mixed_types() {
     println!("混合类型向量:");
     for cell in &row {
         match cell {
-            SpreadsheetCell::Int(value) => println!("整数: {}", value),
-            SpreadsheetCell::Float(value) => println!("浮点数: {}", value),
-            SpreadsheetCell::Text(value) => println!("文本: {}", value),
+            SpreadsheetCell::Int(value) => println!("整数: {value}"),
+            SpreadsheetCell::Float(value) => println!("浮点数: {value}"),
+            SpreadsheetCell::Text(value) => println!("文本: {value}"),
         }
     }
 }

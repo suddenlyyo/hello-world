@@ -40,7 +40,7 @@ async fn main() {
     let delay = Delay { when: Instant::now() + Duration::from_secs(2) };
     println!("Waiting for delay...");
     let result = delay.await; // 等待延迟完成
-    println!("Result: {}", result);
+    println!("Result: {result}");
     println!("Delay finished");
 }
 mod stream_demo;

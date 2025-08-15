@@ -16,7 +16,7 @@ pub fn loop_basics() {
         }
     };
 
-    println!("loop 循环结果: {}", result);
+    println!("loop 循环结果: {result}");
 }
 
 /// 嵌套循环和循环标签
@@ -27,11 +27,11 @@ pub fn nested_loops() {
 
     // 添加循环标签
     'counting_up: loop {
-        println!("count = {}", count);
+        println!("count = {count}");
         let mut remaining = 10;
 
         loop {
-            println!("remaining = {}", remaining);
+            println!("remaining = {remaining}");
             if remaining == 9 {
                 break; // 跳出内层循环
             }
@@ -46,7 +46,7 @@ pub fn nested_loops() {
         count += 1;
     }
 
-    println!("循环结束，count = {}", count);
+    println!("循环结束,count = {count}");
 }
 
 /// while 循环示例
@@ -71,19 +71,19 @@ pub fn for_loop() {
 
     // 遍历数组
     for element in a {
-        println!("数组元素: {}", element);
+        println!("数组元素: {element}");
     }
 
     // 使用 range 遍历
     println!("正向计数:");
     for number in 1..=3 {
-        println!("{}!", number);
+        println!("{number}!");
     }
 
     // 反向遍历
     println!("倒计时:");
     for number in (1..4).rev() {
-        println!("{}!", number);
+        println!("{number}!");
     }
 
     println!("发射！");

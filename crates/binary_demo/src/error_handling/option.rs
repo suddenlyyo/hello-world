@@ -12,9 +12,9 @@ pub fn option_basics() {
     let absent_number: Option<i32> = None;
 
     println!("Option 基础示例:");
-    println!("some_number: {:?}", some_number);
-    println!("some_string: {:?}", some_string);
-    println!("absent_number: {:?}", absent_number);
+    println!("some_number: {some_number:?}");
+    println!("some_string: {some_string:?}");
+    println!("absent_number: {absent_number:?}");
 }
 
 /// 使用 match 处理 Option
@@ -31,8 +31,8 @@ pub fn matching_option() {
     let none = plus_one(None);
 
     println!("匹配 Option 示例:");
-    println!("5 + 1 = {:?}", six);
-    println!("None + 1 = {:?}", none);
+    println!("5 + 1 = {six:?}");
+    println!("None + 1 = {none:?}");
 }
 
 /// 使用 if let 简化 Option 处理

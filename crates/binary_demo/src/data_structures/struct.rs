@@ -31,7 +31,7 @@ pub fn struct_basics() {
     };
 
     println!("结构体示例:");
-    println!("用户信息: {:?}", user1);
+    println!("用户信息: {user1:?}");
     println!("用户名: {}", user1.username);
     println!("邮箱: {}", user1.email);
 
@@ -44,7 +44,7 @@ pub fn struct_basics() {
     };
 
     user2.email = String::from("anotheremail@example.com");
-    println!("修改后的用户邮箱: {}", user2.email);
+    println!("修改后的用户邮箱: {}", user1.email);
 
     // 使用结构体更新语法创建新的结构体，
     // 这样可以用到之前的结构体的字段
@@ -52,7 +52,7 @@ pub fn struct_basics() {
         email: String::from("user3@example.com"),
         ..user2 // 使用 user2 的其余字段
     };
-    println!("使用结构体更新语法创建的用户: {:?}", user3);
+    println!("使用结构体更新语法创建的用户: {user3:?}");
 
     // 使用 `let` 绑定来解构结构体
     let User {
@@ -62,7 +62,7 @@ pub fn struct_basics() {
         active: _,        // 忽略这个字段
     } = user1;
 
-    println!("解构得到的用户名: {}, 邮箱: {}", user_name, user_email);
+    println!("解构得到的用户名: {user_name}, 邮箱: {user_email}");
 }
 
 /// 元组结构体示例
@@ -99,7 +99,7 @@ pub fn tuple_structs() {
 
     // 解构一个元组结构体
     let Point(x, y) = pair;
-    println!("解构后 pair contains {:?} and {:?}", x, y);
+    println!("解构后 pair contains {x:?} and {y:?}");
 
     let point: RectanglePoint = RectanglePoint { x: 10.3, y: 0.4 };
 
@@ -130,7 +130,7 @@ pub fn unit_structs() {
     let subject = AlwaysEqual;
 
     println!("单元结构体示例:");
-    println!("创建了一个单元结构体实例: {:?}", subject);
+    println!("创建了一个单元结构体实例: {subject:?}");
 
     // 实例化一个单元结构体
     let _unit = AlwaysEqual;

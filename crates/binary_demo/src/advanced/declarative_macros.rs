@@ -306,7 +306,7 @@ pub fn demonstrate_declarative_macros() {
 
     // 4. 重复模式的声明宏
     let v = vec_with_repeat![1, 2, 3, 4, 5];
-    println!("自定义 vec 宏: {:?}", v);
+    println!("自定义 vec 宏: {v:?}");
 
     // 5. 复杂的声明宏示例
     my_println!();

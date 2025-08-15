@@ -46,12 +46,7 @@ pub fn channel_example() {
 
     // 在新线程中发送数据
     thread::spawn(move || {
-        let vals = vec![
-            String::from("hi"),
-            String::from("from"),
-            String::from("the"),
-            String::from("thread"),
-        ];
+        let vals = vec![String::from("hi"), String::from("from"), String::from("the"), String::from("thread")];
 
         for val in vals {
             tx.send(val).unwrap();
@@ -75,13 +70,7 @@ pub fn multiple_producers() {
     let tx1 = tx.clone();
 
     thread::spawn(move || {
-        let vals = vec![
-            String::from("hi"),
-            String::from("from"),
-            String::from("the"),
-            String::from("first"),
-            String::from("thread"),
-        ];
+        let vals = vec![String::from("hi"), String::from("from"), String::from("the"), String::from("first"), String::from("thread")];
 
         for val in vals {
             tx1.send(val).unwrap();
@@ -90,12 +79,7 @@ pub fn multiple_producers() {
     });
 
     thread::spawn(move || {
-        let vals = vec![
-            String::from("more"),
-            String::from("messages"),
-            String::from("for"),
-            String::from("you"),
-        ];
+        let vals = vec![String::from("more"), String::from("messages"), String::from("for"), String::from("you")];
 
         for val in vals {
             tx.send(val).unwrap();
@@ -106,10 +90,10 @@ pub fn multiple_producers() {
     for received in rx.try_iter() {
         println!("Received: {}", received);
     }
-    
+
     // 等待一段时间以确保所有消息都被处理
     thread::sleep(Duration::from_secs(5));
-    
+
     for received in rx.try_iter() {
         println!("Received: {}", received);
     }

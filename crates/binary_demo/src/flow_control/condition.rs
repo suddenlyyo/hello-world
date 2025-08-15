@@ -32,7 +32,7 @@ pub fn if_as_expression() {
     // 使用 if 表达式初始化变量
     let number = if condition { 5 } else { 6 };
 
-    println!("if 表达式的结果: {}", number);
+    println!("if 表达式的结果: {number}");
 
     // 注意：if 分支的返回值类型必须相同
     let condition = false;
@@ -42,7 +42,7 @@ pub fn if_as_expression() {
         20 // 必须是与 if 分支相同类型的值
     };
 
-    println!("另一个 if 表达式的结果: {}", number);
+    println!("另一个 if 表达式的结果: {number}");
 }
 
 #[cfg(test)]

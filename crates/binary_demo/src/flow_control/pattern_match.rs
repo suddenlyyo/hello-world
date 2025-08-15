@@ -34,7 +34,7 @@ pub fn match_basics() {
     }
 
     let coin_value = value_in_cents(Coin::Dime);
-    println!("Dime 的价值: {} 分", coin_value);
+    println!("Dime 的价值: {coin_value} 分");
 }
 
 /// 匹配 `Option<T>` 类型
@@ -53,8 +53,8 @@ pub fn matching_option() {
     let none = plus_one(None);
 
     println!("匹配 Option 示例:");
-    println!("5 + 1 = {:?}", six);
-    println!("None + 1 = {:?}", none);
+    println!("5 + 1 = {six:?}");
+    println!("None + 1 = {none:?}");
 }
 
 /// 使用 _ 通配符
@@ -116,7 +116,7 @@ pub fn pattern_matching_forms() {
     // 2. 命名变量模式
     let x = Some(5);
     match x {
-        Some(i) => println!("匹配到 {:?}", i),
+        Some(i) => println!("匹配到 {i:?}"),
         None => println!("没有匹配到值"),
     }
 
@@ -143,7 +143,7 @@ pub fn pattern_matching_forms() {
 
     let p = Point { x: 0, y: 7 };
     let Point { x: a, y: b } = p;
-    println!("解构结构体: ({}, {})", a, b);
+    println!("解构结构体: ({a}, {b})");
 
     // 6. 解构枚举
     #[derive(Debug)]
@@ -157,9 +157,9 @@ pub fn pattern_matching_forms() {
     let msg = Message::ChangeColor(0, 160, 255);
     match msg {
         Message::Quit => println!("退出"),
-        Message::Move { x, y } => println!("移动到 ({}, {})", x, y),
-        Message::Write(text) => println!("写入文本: {}", text),
-        Message::ChangeColor(r, g, b) => println!("颜色变化为 ({}, {}, {})", r, g, b),
+        Message::Move { x, y } => println!("移动到 ({x}, {y})"),
+        Message::Write(text) => println!("写入文本: {text}"),
+        Message::ChangeColor(r, g, b) => println!("颜色变化为 ({r}, {g}, {b})"),
     }
 
     // 7. 解构嵌套结构
@@ -178,7 +178,7 @@ pub fn pattern_matching_forms() {
     let msg = Message2::ChangeColor(Color::Hsv(0, 160, 255));
     match msg {
         Message2::ChangeColor(Color::Hsv(h, s, v)) => {
-            println!("颜色模式: HSV({}, {}, {})", h, s, v)
+            println!("颜色模式: HSV({h}, {s}, {v})")
         },
         _ => (),
     }
@@ -187,7 +187,7 @@ pub fn pattern_matching_forms() {
     let numbers = (2, 4, 8, 16, 32);
     match numbers {
         (first, _, third, _, fifth) => {
-            println!("获取第1、3、5个值: {}, {}, {}", first, third, fifth);
+            println!("获取第1、3、5个值: {first}, {third}, {fifth}");
         },
     }
 
@@ -200,14 +200,14 @@ pub fn pattern_matching_forms() {
 
     let origin = Point3D { x: 0, y: 0, z: 0 };
     match origin {
-        Point3D { x, .. } => println!("只获取 x 坐标: {}", x),
+        Point3D { x, .. } => println!("只获取 x 坐标: {x}"),
     }
 
     // 10. 匹配守卫
     let num = Some(4);
     match num {
-        Some(x) if x < 5 => println!("小于 5 的数字: {}", x),
-        Some(x) => println!("大于等于 5 的数字: {}", x),
+        Some(x) if x < 5 => println!("小于 5 的数字: {x}"),
+        Some(x) => println!("大于等于 5 的数字: {x}"),
         None => (),
     }
 
@@ -220,13 +220,13 @@ pub fn pattern_matching_forms() {
     let msg = Message3::Hello { id: 5 };
     match msg {
         Message3::Hello { id: id_variable @ 3..=7 } => {
-            println!("找到一个 ID 在范围内的消息: {:?}", id_variable)
+            println!("找到一个 ID 在范围内的消息: {id_variable:?}")
         },
         Message3::Hello { id: 10..=12 } => {
             println!("找到一个 ID 在另一个范围内的消息")
         },
         Message3::Hello { id } => {
-            println!("找到其他消息，ID 为: {}", id)
+            println!("找到其他消息，ID 为: {id}")
         },
     }
 }
@@ -240,7 +240,7 @@ pub fn patterns_in_control_flow() {
     // 1. 在 if let 中使用模式
     let favorite_color: Option<&str> = None;
     if let Some(color) = favorite_color {
-        println!("最喜欢的颜色是 {}", color);
+        println!("最喜欢的颜色是 {color}");
     } else {
         println!("没有最喜欢的颜色");
     }
@@ -252,22 +252,22 @@ pub fn patterns_in_control_flow() {
     stack.push(3);
 
     while let Some(top) = stack.pop() {
-        println!("取出元素: {}", top);
+        println!("取出元素: {top}");
     }
 
     // 3. 在 for 循环中使用模式
     let v = vec!['a', 'b', 'c'];
     for (index, value) in v.iter().enumerate() {
-        println!("{} 位置是 {}", index, value);
+        println!("{index} 位置是 {value}");
     }
 
     // 4. 在 let 语句中使用模式
     let (x, y, z) = (1, 2, 3);
-    println!("解构元组: {}, {}, {}", x, y, z);
+    println!("解构元组: {x}, {y}, {z}");
 
     // 5. 在函数参数中使用模式
     fn print_coordinates(&(x, y): &(i32, i32)) {
-        println!("当前坐标: ({}, {})", x, y);
+        println!("当前坐标: ({x}, {y})");
     }
 
     let point = (3, 5);
@@ -284,8 +284,8 @@ pub fn advanced_pattern_matching() {
     // 匹配守卫是一个指定于 match 分支模式之后的额外 if 条件
     let num = Some(4);
     match num {
-        Some(x) if x < 5 => println!("小于 5 的数字: {}", x),
-        Some(x) => println!("大于等于 5 的数字: {}", x),
+        Some(x) if x < 5 => println!("小于 5 的数字: {x}"),
+        Some(x) => println!("大于等于 5 的数字: {x}"),
         None => (),
     }
 
@@ -313,10 +313,10 @@ pub fn advanced_pattern_matching() {
     let msg = Message::ChangeColor(Color::Rgb(0, 160, 255));
     match msg {
         Message::ChangeColor(Color::Rgb(r, g, b)) if r == 0 => {
-            println!("颜色模式: RGB({}, {}, {}) - 红色分量为0", r, g, b)
+            println!("颜色模式: RGB({r}, {g}, {b}) - 红色分量为0")
         },
         Message::ChangeColor(color) => {
-            println!("颜色值: {:?}", color)
+            println!("颜色值: {color:?}")
         },
     }
 }
@@ -359,7 +359,7 @@ pub fn if_let_expressions() {
 
     let msg = Message::Write(String::from("hello"));
     if let Message::Write(text) = msg {
-        println!("文本消息: {}", text);
+        println!("文本消息: {text}");
     }
 }
 
@@ -376,7 +376,7 @@ pub fn while_let_loops() {
     stack.push(3);
 
     while let Some(top) = stack.pop() {
-        println!("取出元素: {}", top);
+        println!("取出元素: {top}");
     }
 
     // 使用 while let 处理迭代器
@@ -384,7 +384,7 @@ pub fn while_let_loops() {
     let mut iter = vec.iter().enumerate();
 
     while let Some((index, value)) = iter.next() {
-        println!("{} 位置是 {}", index, value);
+        println!("{index} 位置是 {value}");
     }
 }
 
@@ -396,14 +396,14 @@ pub fn patterns_in_other_places() {
 
     // 1. 在 let 语句中使用模式
     let (x, y, z) = (1, 2, 3);
-    println!("解构元组: {}, {}, {}", x, y, z);
+    println!("解构元组: {x}, {y}, {z}");
 
     let (_, second, _) = (1, 2, 3);
-    println!("只获取第二个值: {}", second);
+    println!("只获取第二个值: {second}");
 
     // 2. 在函数参数中使用模式
     fn print_coordinates(&(x, y): &(i32, i32)) {
-        println!("当前坐标: ({}, {})", x, y);
+        println!("当前坐标: ({x}, {y})");
     }
 
     let point = (3, 5);
@@ -412,13 +412,13 @@ pub fn patterns_in_other_places() {
     // 3. 在 for 循环中使用模式
     let values = vec![(1, 2), (3, 4), (5, 6)];
     for (x, y) in values {
-        println!("坐标点: ({}, {})", x, y);
+        println!("坐标点: ({x}, {y})");
     }
 
     // 4. 在闭包参数中使用模式
     let numbers = vec![(1, 2), (3, 4), (5, 6)];
     let sums: Vec<i32> = numbers.iter().map(|(x, y)| x + y).collect();
-    println!("元组元素之和: {:?}", sums);
+    println!("元组元素之和: {sums:?}");
 }
 
 /// 主演示函数

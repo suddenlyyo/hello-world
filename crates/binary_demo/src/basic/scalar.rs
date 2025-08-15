@@ -47,12 +47,12 @@ pub fn integer_types() {
 /// - f32: 32位浮点数（单精度）
 /// - f64: 64位浮点数（双精度，默认类型）
 pub fn float_types() {
-    let x = 2.0; // f64（默认）
+    let x: f64 = 2.0; // f64（默认）
     let y: f32 = 3.14; // f32
 
     println!("浮点类型示例:");
-    println!("f64: {}", x);
-    println!("f32: {}", y);
+    println!("f64: {x}");
+    println!("f32: {y}");
 }
 
 /// 数值运算演示
@@ -65,11 +65,11 @@ pub fn numeric_operations() {
     let remainder = 43 % 5; // 取余
 
     println!("数值运算示例:");
-    println!("5 + 10 = {}", sum);
-    println!("95.5 - 4.3 = {}", difference);
-    println!("4 * 30 = {}", product);
-    println!("56.7 / 32.2 = {}", quotient);
-    println!("43 % 5 = {}", remainder);
+    println!("5 + 10 = {sum}");
+    println!("95.5 - 4.3 = {difference}");
+    println!("4 * 30 = {product}");
+    println!("56.7 / 32.2 = {quotient}");
+    println!("43 % 5 = {remainder}");
 }
 
 /// 布尔类型演示
@@ -80,8 +80,8 @@ pub fn boolean_type() {
     let f: bool = false; // 显式指定类型
 
     println!("布尔类型示例:");
-    println!("true: {}", t);
-    println!("false: {}", f);
+    println!("true: {t}");
+    println!("false: {f}");
 }
 
 /// 字符类型演示
@@ -93,9 +93,9 @@ pub fn char_type() {
     let heart_eyed_cat = '😻';
 
     println!("字符类型示例:");
-    println!("英文字母: {}", c);
-    println!("数学符号: {}", z);
-    println!("emoji: {}", heart_eyed_cat);
+    println!("英文字母: {c}");
+    println!("数学符号: {z}");
+    println!("emoji: {heart_eyed_cat}");
 }
 
 /// 类型转换演示
@@ -109,7 +109,7 @@ pub fn type_conversion() {
     let character = integer as char;
 
     println!("类型转换示例:");
-    println!("Casting: {} -> {} -> {}", decimal, integer, character);
+    println!("Casting: {decimal} -> {integer} -> {character}");
 }
 
 /// 整型溢出处理演示
@@ -130,7 +130,7 @@ pub fn integer_overflow() {
 
     // 发布模式：二进制补码包裹
     value = value.wrapping_add(1); // 0
-    println!("包裹后的值: {}", value); // 输出 0
+    println!("包裹后的值: {value}"); // 输出 0
 
     // wrapping_* - 包裹操作
     let a: u8 = 255;
@@ -146,9 +146,9 @@ pub fn integer_overflow() {
     let wrap_mul = a.wrapping_mul(2); // 255 * 2 = 510 => 254 (510 - 256 = 254)
 
     println!("包裹操作:");
-    println!("加法: 255 + 10 = {}", wrap_add); // 9
-    println!("减法: 0 - 1 = {}", wrap_sub_overflow); // 255
-    println!("乘法: 255 * 2 = {}", wrap_mul); // 254
+    println!("加法: 255 + 10 = {wrap_add}"); // 9
+    println!("减法: 0 - 1 = {wrap_sub_overflow}"); // 255
+    println!("乘法: 255 * 2 = {wrap_mul}"); // 254
 
     // checked_* - 安全检查
     // 加法
@@ -161,9 +161,9 @@ pub fn integer_overflow() {
     let checked_mul = a.checked_mul(2); // None
 
     println!("\n安全检查:");
-    println!("加法: 255 + 10 = {:?}", checked_add); // None
-    println!("减法: 0 - 1 = {:?}", checked_sub_overflow); // None
-    println!("乘法: 255 * 2 = {:?}", checked_mul); // None
+    println!("加法: 255 + 10 = {checked_add:?}"); // None
+    println!("减法: 0 - 1 = {checked_sub_overflow:?}"); // None
+    println!("乘法: 255 * 2 = {checked_mul:?}"); // None
 
     // overflowing_* - 溢出检测
     // 加法
@@ -176,9 +176,9 @@ pub fn integer_overflow() {
     let (mul_result, mul_overflow) = a.overflowing_mul(2); // (254, true)
 
     println!("\n溢出检测:");
-    println!("加法: 255 + 10 = {} (溢出: {})", add_result, add_overflow); // 9, true
-    println!("减法: 0 - 1 = {} (溢出: {})", sub_overflow_result, sub_overflow_flag); // 255, true
-    println!("乘法: 255 * 2 = {} (溢出: {})", mul_result, mul_overflow); // 254, true
+    println!("加法: 255 + 10 = {add_result} (溢出: {add_overflow})"); // 9, true
+    println!("减法: 0 - 1 = {sub_overflow_result} (溢出: {sub_overflow_flag})"); // 255, true
+    println!("乘法: 255 * 2 = {mul_result} (溢出: {mul_overflow})"); // 254, true
 
     // saturating_* - 饱和运算
     // 加法
@@ -191,9 +191,9 @@ pub fn integer_overflow() {
     let saturating_mul = a.saturating_mul(2); // 255 (达到最大值)
 
     println!("\n饱和运算:");
-    println!("加法: 255 + 10 = {}", saturating_add); // 255
-    println!("减法: 0 - 1 = {}", saturating_sub_overflow); // 0
-    println!("乘法: 255 * 2 = {}", saturating_mul); // 255
+    println!("加法: 255 + 10 = {saturating_add}"); // 255
+    println!("减法: 0 - 1 = {saturating_sub_overflow}"); // 0
+    println!("乘法: 255 * 2 = {saturating_mul}"); // 255
 }
 
 /// 位运算演示
