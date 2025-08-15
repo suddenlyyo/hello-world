@@ -118,9 +118,9 @@ pub fn enum_with_data() {
     fn process_message(msg: Message) {
         match msg {
             Message::Quit => println!("退出消息"),
-            Message::Move { x, y } => println!("移动到坐标 ({}, {})", x, y),
-            Message::Write(text) => println!("写入文本: {}", text),
-            Message::ChangeColor(r, g, b) => println!("改变颜色为 RGB({}, {}, {})", r, g, b),
+            Message::Move { x, y } => println!("移动到坐标 ({x}, {y})"),
+            Message::Write(text) => println!("写入文本: {text}"),
+            Message::ChangeColor(r, g, b) => println!("改变颜色为 RGB({r}, {g}, {b})"),
         }
     }
 
@@ -167,13 +167,13 @@ pub fn option_enum() {
     let absent_number: Option<i32> = None;
 
     println!("Option示例:");
-    println!("some_number: {:?}", some_number);
-    println!("some_string: {:?}", some_string);
-    println!("absent_number: {:?}", absent_number);
+    println!("some_number: {some_number:?}");
+    println!("some_string: {some_string:?}");
+    println!("absent_number: {absent_number:?}");
 
     // 使用 match 处理 Option 值
     match some_number {
-        Some(n) => println!("数字是: {}", n),
+        Some(n) => println!("数字是: {n}"),
         None => println!("没有数字"),
     }
 }

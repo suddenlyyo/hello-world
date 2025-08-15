@@ -190,38 +190,38 @@ pub fn demonstrate_generics() {
     // 泛型函数示例
     let pair = (1, 2);
     let swapped = swap(pair);
-    println!("交换元组 {:?} -> {:?}", pair, swapped);
+    println!("交换元组 {pair:?} -> {swapped:?}");
 
     let numbers = vec![34, 50, 25, 100, 65];
     let largest_number = largest(&numbers);
-    println!("列表 {:?} 中的最大值是: {}", numbers, largest_number);
+    println!("列表 {numbers:?} 中的最大值是: {largest_number}");
 
     // 泛型结构体示例
     let integer_point = Point::new(1, 2);
-    println!("整数点: {:?}", integer_point);
+    println!("整数点: {integer_point:?}");
 
     let float_point = Point::new(1.0, 2.0);
-    println!("浮点数点: {:?}", float_point);
+    println!("浮点数点: {float_point:?}");
 
     let distance: f64 = float_point.distance_from_origin();
-    println!("点到原点的距离: {:.2}", distance);
+    println!("点到原点的距离: {distance:.2}");
 
     // 混合类型点
     let mixed_point = MixedPoint::new(5, 4.0);
     let another_point = MixedPoint::new("Hello", 'w');
     let mixed_result = mixed_point.mixup(another_point);
-    println!("混合点: {:?}", mixed_result);
+    println!("混合点: {mixed_result:?}");
 
     // 泛型枚举示例
     let some_number = MyOption::Some(5);
     let no_number: MyOption<i32> = MyOption::None;
-    println!("Some 值: {:?}", some_number);
-    println!("None 值: {:?}", no_number);
+    println!("Some 值: {some_number:?}");
+    println!("None 值: {no_number:?}");
 
     let success = MyResult::Ok::<i32, String>(42);
     let error = MyResult::Err::<i32, String>("出错了".to_string());
-    println!("成功结果: {:?}", success);
-    println!("错误结果: {:?}", error);
+    println!("成功结果: {success:?}");
+    println!("错误结果: {error:?}");
 
     // trait 示例
     let number = 42;
@@ -236,7 +236,7 @@ pub fn demonstrate_generics() {
     container.insert(3);
     println!("容器是否为空: {}", container.is_empty());
     let item = container.remove();
-    println!("移除的元素: {}", item);
+    println!("移除的元素: {item}");
 }
 
 #[cfg(test)]

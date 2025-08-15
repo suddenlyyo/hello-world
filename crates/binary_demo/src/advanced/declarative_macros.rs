@@ -27,7 +27,7 @@ macro_rules! say_hello {
 /// 声明宏可以接受参数，就像函数一样
 macro_rules! greet {
     ($name:expr) => {
-        println!("Hello, {}!", $name);
+        println!("Hello, {name}!", name = $name);
     };
 }
 
@@ -97,7 +97,7 @@ macro_rules! calculate {
     (eval $e:expr) => {
         {
             let val: usize = $e;
-            println!("{} = {}", stringify!{$e}, val);
+            println!("{} = {val}", stringify!{$e});
         }
     };
 }
@@ -129,7 +129,7 @@ macro_rules! calculate {
 macro_rules! create_variable {
     ($name:ident, $value:expr) => {
         let $name = $value;
-        println!("创建变量 {}: {:?}", stringify!($name), $name);
+        println!("创建变量 {name}: {name:?}", name = stringify!($name));
     };
 }
 
@@ -137,7 +137,7 @@ macro_rules! create_variable {
 macro_rules! default_value {
     ($t:ty) => {{
         let val: $t = Default::default();
-        println!("{} 的默认值: {:?}", stringify!($t), val);
+        println!("{} 的默认值: {val:?}", stringify!($t));
         val
     }};
 }
@@ -156,7 +156,7 @@ macro_rules! match_pattern {
 macro_rules! call_function {
     ($path:path) => {{
         let result = $path();
-        println!("调用函数 {:?} 的结果: {:?}", stringify!($path), result);
+        println!("调用函数 {path:?} 的结果: {result:?}", path = stringify!($path));
     }};
 }
 
@@ -199,7 +199,7 @@ macro_rules! time_block {
             let start = std::time::Instant::now();
             $block
             let duration = start.elapsed();
-            println!("代码块执行时间: {:?}", duration);
+            println!("代码块执行时间: {duration:?}");
         }
     };
 }
@@ -215,7 +215,7 @@ macro_rules! with_attribute {
 /// 使用 `$literal` 匹配字面量
 macro_rules! print_literal {
     ($l:literal) => {
-        println!("字面量: {}", $l);
+        println!("字面量: {l}", l = $l);
     };
 }
 

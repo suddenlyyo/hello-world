@@ -19,12 +19,12 @@
 //! // 闭包示例
 //! let add = |x, y| x + y;
 //! let result = add(2, 3);
-//! println!("2 + 3 = {}", result);
+//! println!("2 + 3 = {result}");
 //!
 //! // 使用闭包与迭代器
 //! let numbers = vec![1, 2, 3, 4, 5];
 //! let doubled: Vec<i32> = numbers.iter().map(|x| x * 2).collect();
-//! println!("翻倍后的数字: {:?}", doubled);
+//! println!("翻倍后的数字: {doubled:?}");
 //!
 //! // 声明宏示例
 //! macro_rules! say_hello {
@@ -47,7 +47,7 @@
 //! let string1 = String::from("abcd");
 //! let string2 = "xyz";
 //! let result = longest(string1.as_str(), string2);
-//! println!("较长的字符串是: {}", result);
+//! println!("较长的字符串是: {result}");
 //! ```
 
 pub mod closures;

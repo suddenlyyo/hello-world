@@ -154,10 +154,10 @@ pub fn demonstrate_attributes() {
 
     // 演示 derive 属性
     let person = Person { name: "张三".to_string(), age: 30 };
-    println!("使用 derive(Debug) 的结构体: {:?}", person);
+    println!("使用 derive(Debug) 的结构体: {person:?}");
 
     let cloned_person = person.clone();
-    println!("使用 derive(Clone) 克隆的结构体: {:?}", cloned_person);
+    println!("使用 derive(Clone) 克隆的结构体: {cloned_person:?}");
 
     println!("使用 derive(PartialEq) 比较结构体: {}", person == cloned_person);
 

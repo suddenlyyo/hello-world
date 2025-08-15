@@ -44,24 +44,24 @@ pub fn as_keyword() {
 
     // 显式转换为整数类型
     let integer: u8 = decimal as u8;
-    println!("{} 转换为整数: {}", decimal, integer);
+    println!("{decimal} 转换为整数: {integer}");
 
     // 显式转换为有符号整数
     let signed_integer = decimal as i32;
-    println!("{} 转换为有符号整数: {}", decimal, signed_integer);
+    println!("{decimal} 转换为有符号整数: {signed_integer}");
 
     // 当转换可能导致数据丢失时，Rust 会进行截断或环绕
     let large_number = 1000_i16;
     let small_number = large_number as i8; // i8 范围是 -128 到 127
-    println!("{} 转换为 i8: {}", large_number, small_number);
+    println!("{large_number} 转换为 i8: {small_number}");
 
     // 字符和数字之间的转换
     let character = 'A' as u8;
-    println!("字符 'A' 的 ASCII 值: {}", character);
+    println!("字符 'A' 的 ASCII 值: {character}");
 
     let number = 66_u8;
     let char_from_number = number as char;
-    println!("数字 {} 对应的字符: {}", number, char_from_number);
+    println!("数字 {number} 对应的字符: {char_from_number}");
 }
 
 /// 2. 使用类型转换特性（From 和 Into）
@@ -76,12 +76,12 @@ pub fn from_into_traits() {
     let string1 = String::from(my_str);
     let string2: String = my_str.into();
 
-    println!("从 &str 转换为 String: '{}' 和 '{}'", string1, string2);
+    println!("从 &str 转换为 String: '{string1}' 和 '{string2}'");
 
     // 数值类型之间的安全转换
     let num_i32: i32 = 5;
     let num_i64: i64 = num_i32.into(); // i32 可以安全地转换为 i64
-    println!("i32 {} 转换为 i64: {}", num_i32, num_i64);
+    println!("i32 {num_i32} 转换为 i64: {num_i64}");
 
     // 自定义类型转换示例
     #[derive(Debug, Clone)]
@@ -99,7 +99,7 @@ pub fn from_into_traits() {
 
     let my_int = MyInt(42);
     let your_int: YourInt = my_int.clone().into();
-    println!("自定义类型转换: {:?} -> {:?}", my_int, your_int);
+    println!("自定义类型转换: {my_int:?} -> {your_int:?}");
 }
 
 /// 3. 使用 TryFrom 和 TryInto 进行可能失败的转换
@@ -117,8 +117,8 @@ pub fn try_from_into_traits() {
     let small_number = i8::try_from(big_number);
 
     match small_number {
-        Ok(value) => println!("成功转换: {}", value),
-        Err(e) => println!("转换失败: {}", e),
+        Ok(value) => println!("成功转换: {value}"),
+        Err(e) => println!("转换失败: {e}"),
     }
 
     // 在范围内转换
@@ -126,8 +126,8 @@ pub fn try_from_into_traits() {
     let converted: Result<i8, _> = small_number.try_into();
 
     match converted {
-        Ok(value) => println!("成功转换: {}", value),
-        Err(e) => println!("转换失败: {}", e),
+        Ok(value) => println!("成功转换: {value}"),
+        Err(e) => println!("转换失败: {e}"),
     }
 }
 
@@ -138,21 +138,21 @@ pub fn parsing_strings() {
     println!("\n=== 解析字符串为数值类型 ===");
 
     let parsed: i32 = "5".parse().unwrap();
-    println!("字符串 '5' 解析为 i32: {}", parsed);
+    println!("字符串 '5' 解析为 i32: {parsed}");
 
     let parsed_float: f64 = "3.14159".parse().unwrap();
-    println!("字符串 '3.14159' 解析为 f64: {}", parsed_float);
+    println!("字符串 '3.14159' 解析为 f64: {parsed_float}");
 
     // 错误处理示例
     let invalid_parse = "abc".parse::<i32>();
     match invalid_parse {
-        Ok(value) => println!("解析成功: {}", value),
-        Err(e) => println!("解析失败: {:?}", e),
+        Ok(value) => println!("解析成功: {value}"),
+        Err(e) => println!("解析失败: {e:?}"),
     }
 
     // 使用 turbofish 语法 (::<>)
     let another_parse = "123".parse::<i32>().unwrap();
-    println!("使用 turbofish 语法解析: {}", another_parse);
+    println!("使用 turbofish 语法解析: {another_parse}");
 }
 
 /// 5. 使用指针转换
@@ -193,8 +193,8 @@ pub fn newtype_pattern() {
 
     // 不能直接比较或运算（需要显式转换）
     // println!("{}", km == miles); // 编译错误！
-    println!("距离: {} 公里", km);
-    println!("距离: {} 英里", miles);
+    println!("距离: {km} 公里");
+    println!("距离: {miles} 英里");
 
     // 使用元组结构体的 Newtype 模式（更严格的类型安全）
     #[derive(Debug, Clone, Copy, PartialEq)]
@@ -236,8 +236,8 @@ pub fn newtype_pattern() {
     let celsius_temp = Celsius::new(25.0);
     let fahrenheit_temp = celsius_temp.to_fahrenheit();
 
-    println!("摄氏温度: {:?}", celsius_temp);
-    println!("华氏温度: {:?}", fahrenheit_temp);
+    println!("摄氏温度: {celsius_temp:?}");
+    println!("华氏温度: {fahrenheit_temp:?}");
 
     // 不能混淆使用
     // let invalid_temp: Fahrenheit = Celsius::new(25.0); // 编译错误！
