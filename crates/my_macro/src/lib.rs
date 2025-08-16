@@ -3,7 +3,7 @@ use proc_macro;
 use quote::quote;
 use syn::{DeriveInput, ItemFn, parse_macro_input};
 
-///派生宏（Derive Macros）
+/// 派生宏（Derive Macros）
 /// 使用场景：自动为类型实现 trait
 /// 通过 #[derive(YourMacro)] 自动生成代码，减少重复样板代码。
 /// 典型用例：

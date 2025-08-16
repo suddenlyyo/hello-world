@@ -12,9 +12,45 @@
 //! | 设计符 | `$expr`、`$ident`等用于匹配不同类型代码片段 |
 //! | 重复匹配 | 使用`$(...)*`或`$(...)+`匹配重复代码 |
 //! | 卫生性 | 宏展开时会保持变量作用域的正确性 |
+//!
+//! ## 声明宏设计符详细说明和用法示例
+//!
+//! | 指示符 | 类型 | 用途 | 用法示例 |
+//! |--------|------|------|----------|
+//! | `$ident` | 标识符 | 匹配一个标识符（例如变量名或函数名） | `macro_rules! m { ($i:ident) => { let $i = 1; } }` |
+//! | `$expr` | 表达式 | 匹配任意表达式 | `macro_rules! m { ($e:expr) => { println!("{:?}", $e); } }` |
+//! | `$stmt` | 语句 | 匹配任意语句 | `macro_rules! m { ($s:stmt) => { $s; } }` |
+//! | `$ty` | 类型 | 匹配任意类型 | `macro_rules! m { ($t:ty) => { let x: $t = Default::default(); } }` |
+//! | `$pat` | 模式 | 匹配任意模式（例如函数参数） | `macro_rules! m { ($p:pat) => { let $p = 1; } }` |
+//! | `$path` | 路径 | 匹配模块路径或类型路径 | `macro_rules! m { ($p:path) => { let x = $p::new(); } }` |
+//! | `$item` | 项 | 匹配任意项（例如函数、结构体、枚举等） | `macro_rules! m { ($i:item) => { $i } }` |
+//! | `$vis` | 可见性 | 匹配可见性修饰符（例如 `pub` 或 `crate`） | `macro_rules! m { ($v:vis struct $n:ident;) => { $v struct $n; } }` |
+//! | `$lifetime` | 生命周期 | 匹配生命周期标识符 | `macro_rules! m { ($l:lifetime) => { let x: &$l str = "hello"; } }` |
+//! | `$tt` | 令牌树 | 匹配任意令牌树，可以包含多个令牌 | `macro_rules! m { ($t:tt) => { println!("{:?}", $t); } }` |
+//! | `$crate` | 特殊路径 | 匹配当前 crate 的路径 | `macro_rules! m { () => { $crate::some_function() } }` |
+//! | `$block` | 块 | 匹配代码块 `{ ... }` | `macro_rules! m { ($b:block) => { $b } }` |
+//! | `$meta` | 元数据 | 匹配元数据（例如属性） | `macro_rules! m { ($m:meta) => { #[$m] fn f() {} } }` |
+//! | `$literal` | 字面量 | 匹配字面量（例如 `42` 或 `"hello"`） | `macro_rules! m { ($l:literal) => { println!("{}", $l); } }` |
+//!
+//! ## 声明宏与过程宏对比表
+//!
+//! | 特性 | 声明宏 | 过程宏 |
+//! |------|--------|--------|
+//! | 定义方式 | `macro_rules!` | 函数式、派生式、属性式 |
+//! | 执行时机 | 编译时 | 编译时 |
+//! | 输入输出 | 令牌树 -> 令牌树 | TokenStream -> TokenStream |
+//! | 复杂度 | 相对简单 | 相对复杂 |
+//! | 学习曲线 | 较平缓 | 较陡峭 |
+//! | 使用场景 | 简单代码生成 | 复杂代码生成 |
+//! | 性能 | 较快 | 较慢 |
+//! | 错误处理 | 有限 | 灵活 |
+//! | 调试 | 困难 | 相对容易 |
+//! | 可应用目标 | 表达式、语句、项等 | 取决于宏类型 |
+//! | 派生宏限制 | 不适用 | 只能用于结构体和枚举 |
+//! | 属性宏限制 | 不适用 | 可用于函数、结构体、模块等 |
+//! | 函数式宏限制 | 不适用 | 可用于标识符 |
 
 /// 1. 基础声明宏
-///
 /// 使用 macro_rules! 定义一个简单的声明宏
 macro_rules! say_hello {
     () => {
@@ -23,7 +59,6 @@ macro_rules! say_hello {
 }
 
 /// 2. 带参数的声明宏
-///
 /// 声明宏可以接受参数，就像函数一样
 macro_rules! greet {
     ($name:expr) => {
@@ -32,7 +67,6 @@ macro_rules! greet {
 }
 
 /// 3. 多个匹配臂的声明宏
-///
 /// 声明宏可以有多个匹配臂，类似于 match 表达式
 macro_rules! create_function {
     ($func_name:ident) => {
@@ -43,7 +77,6 @@ macro_rules! create_function {
 }
 
 /// 4. 重复模式的声明宏
-///
 /// 声明宏可以处理可变数量的参数
 macro_rules! vec_with_repeat {
     ($($x:expr),*) => {
@@ -58,7 +91,6 @@ macro_rules! vec_with_repeat {
 }
 
 /// 5. 复杂的声明宏示例
-///
 /// 创建一个类似于 println! 的宏
 macro_rules! my_println {
     () => {
@@ -70,7 +102,6 @@ macro_rules! my_println {
 }
 
 /// 6. 不同类型参数的声明宏
-///
 /// 声明宏可以处理不同类型的参数
 macro_rules! my_assert_equal {
     ($left:expr, $right:expr) => {{
@@ -91,7 +122,6 @@ macro_rules! my_assert_equal {
 }
 
 /// 7. DSL (领域特定语言) 示例
-///
 /// 声明宏可以用来创建小型的领域特定语言
 macro_rules! calculate {
     (eval $e:expr) => {
@@ -102,29 +132,8 @@ macro_rules! calculate {
     };
 }
 
-/// 8. 声明宏设计符详细说明和用法示例
-///
-/// | 指示符 | 类型 | 用途 | 用法示例 |
-/// |--------|------|------|----------|
-/// | `$ident` | 标识符 | 匹配一个标识符（例如变量名或函数名） | `macro_rules! m { ($i:ident) => { let $i = 1; } }` |
-/// | `$expr` | 表达式 | 匹配任意表达式 | `macro_rules! m { ($e:expr) => { println!("{:?}", $e); } }` |
-/// | `$stmt` | 语句 | 匹配任意语句 | `macro_rules! m { ($s:stmt) => { $s; } }` |
-/// | `$ty` | 类型 | 匹配任意类型 | `macro_rules! m { ($t:ty) => { let x: $t = Default::default(); } }` |
-/// | `$pat` | 模式 | 匹配任意模式（例如函数参数） | `macro_rules! m { ($p:pat) => { let $p = 1; } }` |
-/// | `$path` | 路径 | 匹配模块路径或类型路径 | `macro_rules! m { ($p:path) => { let x = $p::new(); } }` |
-/// | `$item` | 项 | 匹配任意项（例如函数、结构体、枚举等） | `macro_rules! m { ($i:item) => { $i } }` |
-/// | `$vis` | 可见性 | 匹配可见性修饰符（例如 `pub` 或 `crate`） | `macro_rules! m { ($v:vis struct $n:ident;) => { $v struct $n; } }` |
-/// | `$lifetime` | 生命周期 | 匹配生命周期标识符 | `macro_rules! m { ($l:lifetime) => { let x: &$l str = "hello"; } }` |
-/// | `$tt` | 令牌树 | 匹配任意令牌树，可以包含多个令牌 | `macro_rules! m { ($t:tt) => { println!("{:?}", $t); } }` |
-/// | `$crate` | 特殊路径 | 匹配当前 crate 的路径 | `macro_rules! m { () => { $crate::some_function() } }` |
-/// | `$block` | 块 | 匹配代码块 `{ ... }` | `macro_rules! m { ($b:block) => { $b } }` |
-/// | `$meta` | 元数据 | 匹配元数据（例如属性） | `macro_rules! m { ($m:meta) => { #[$m] fn f() {} } }` |
-/// | `$literal` | 字面量 | 匹配字面量（例如 `42` 或 `"hello"`） | `macro_rules! m { ($l:literal) => { println!("{}", $l); } }` |
-
-/// 9. 各种宏指示符的详细用法示例
-///
+/// 8. 各种宏指示符的详细用法示例
 /// 下面是一些使用不同宏指示符的具体示例：
-
 /// 使用 `$ident` 匹配标识符
 macro_rules! create_variable {
     ($name:ident, $value:expr) => {
@@ -219,77 +228,6 @@ macro_rules! print_literal {
     };
 }
 
-/// 10. 声明宏与过程宏对比表
-///
-/// | 特性 | 声明宏 | 过程宏 |
-/// |------|--------|--------|
-/// | 定义方式 | `macro_rules!` | 函数式、派生式、属性式 |
-/// | 执行时机 | 编译时 | 编译时 |
-/// | 输入输出 | 令牌树 -> 令牌树 | TokenStream -> TokenStream |
-/// | 复杂度 | 相对简单 | 相对复杂 |
-/// | 学习曲线 | 较平缓 | 较陡峭 |
-/// | 使用场景 | 简单代码生成 | 复杂代码生成 |
-/// | 性能 | 较快 | 较慢 |
-/// | 错误处理 | 有限 | 灵活 |
-/// | 调试 | 困难 | 相对容易 |
-/// | 可应用目标 | 表达式、语句、项等 | 取决于宏类型 |
-/// | 派生宏限制 | 不适用 | 只能用于结构体和枚举 |
-/// | 属性宏限制 | 不适用 | 可用于函数、结构体、模块等 |
-/// | 函数式宏限制 | 不适用 | 可用于标识符 |
-///
-/// ### 宏类型详细对比
-///
-/// #### 声明宏 (Declarative Macros)
-/// - **定义方式**: 使用 `macro_rules!`
-/// - **可应用目标**: 表达式、语句、项、模式等
-/// - **主要用途**: 简单代码生成
-/// - **限制**: 模式匹配能力有限，调试困难
-/// - **选择依据**: 需要简单代码抽象，学习曲线平缓
-///
-/// #### 过程宏 - 派生宏 (Derive Macros)
-/// - **定义方式**: `#[proc_macro_derive(YourMacroName)]`
-/// - **可应用目标**: 结构体、枚举
-/// - **主要用途**: 自动实现 trait
-/// - **限制**: 不能添加新字段或方法
-/// - **选择依据**: 为结构体或枚举自动实现 trait
-///
-/// #### 过程宏 - 属性宏 (Attribute Macros)
-/// - **定义方式**: `#[proc_macro_attribute]`
-/// - **可应用目标**: 模块、结构体、函数等
-/// - **主要用途**: 自定义属性处理
-/// - **限制**: 不能修改 AST 结构
-/// - **选择依据**: 添加自定义属性，代码转换
-///
-/// #### 过程宏 - 函数式宏 (Function-like Macros)
-/// - **定义方式**: `#[proc_macro]`
-/// - **可应用目标**: 标识符
-/// - **主要用途**: 复杂代码生成
-/// - **限制**: 必须定义在独立 crate 中
-/// - **选择依据**: 需要复杂代码生成，可调试性好
-///
-/// ### 何时选择哪种宏
-///
-/// 1. **选择声明宏的情况**:
-///    - 需要简单的代码生成
-///    - 模式匹配足够满足需求
-///    - 希望代码在同一 crate 中
-///    - 例如: `vec!` 宏、简单的 DSL 等
-///
-/// 2. **选择派生宏的情况**:
-///    - 需要为结构体或枚举自动实现 trait
-///    - 希望通过 `#[derive(YourTrait)]` 使用
-///    - 例如: `Serialize`、`Deserialize` 等 trait 的自动实现
-///
-/// 3. **选择属性宏的情况**:
-///    - 需要修改函数、结构体或其他项的行为
-///    - 希望通过属性注解方式使用宏
-///    - 例如: Web 框架路由 `#[get("/")]`、测试框架 `#[test]` 等
-///
-/// 4. **选择函数式宏的情况**:
-///    - 需要复杂的代码生成逻辑
-///    - 希望像函数一样调用宏
-///    - 例如: SQL 查询宏 `sql!(SELECT * FROM users)` 等
-
 /// 主演示函数
 pub fn demonstrate_declarative_macros() {
     println!("=== 声明宏示例 ===");
@@ -374,7 +312,6 @@ mod tests {
 
     #[test]
     fn test_declarative_macros() {
-        // 测试宏是否能正常编译和运行
         demonstrate_declarative_macros();
     }
 

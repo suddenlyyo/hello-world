@@ -381,9 +381,9 @@ pub fn while_let_loops() {
 
     // 使用 while let 处理迭代器
     let vec = vec!['a', 'b', 'c'];
-    let mut iter = vec.iter().enumerate();
+    let iter = vec.iter().enumerate();
 
-    while let Some((index, value)) = iter.next() {
+    for (index, value) in iter {
         println!("{index} 位置是 {value}");
     }
 }

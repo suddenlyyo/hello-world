@@ -8,7 +8,6 @@ use std::fmt::{Debug, Display};
 /// 1. 泛型函数
 ///
 /// 泛型函数可以处理多种类型的数据，而不需要为每种类型都编写单独的函数。
-
 /// 一个简单的泛型函数，用于交换元组中的两个元素
 fn swap<T>(pair: (T, T)) -> (T, T) {
     let (a, b) = pair;
@@ -32,7 +31,6 @@ fn largest<T: PartialOrd>(list: &[T]) -> &T {
 /// 2. 泛型结构体
 ///
 /// 结构体也可以使用泛型参数，使其能够存储不同类型的值。
-
 /// 一个存储单个值的泛型结构体（具名字段结构体）
 #[derive(Debug)]
 struct Point<T> {
@@ -76,7 +74,6 @@ impl<T, U> MixedPoint<T, U> {
 /// 3. 泛型枚举
 ///
 /// 标准库中的 Option 和 Result 都是泛型枚举的典型例子
-
 /// 简化版的 Option 枚举
 #[derive(Debug)]
 enum MyOption<T> {
@@ -94,7 +91,6 @@ enum MyResult<T, E> {
 /// 4. 泛型 trait 和实现
 ///
 /// trait 也可以是泛型的
-
 /// 定义一个泛型 trait
 trait Summary {
     fn summarize(&self) -> String;
@@ -128,7 +124,6 @@ impl<T: Clone> MyClone<T> for T {
 /// 5. trait bounds（trait 边界）
 ///
 /// 通过 trait bounds 可以指定泛型类型必须实现的 trait
-
 /// 使用 where 子句的泛型函数
 fn some_function<T, U>(t: T, u: U) -> i32
 where
@@ -146,7 +141,6 @@ fn print_both<T: Display, U: Display>(a: T, b: U) {
 /// 6. 关联类型
 ///
 /// trait 中的关联类型提供了一种在 trait 中定义占位符类型的方式
-
 /// 定义一个带有关联类型的 trait
 trait Container {
     type Item;

@@ -69,7 +69,7 @@ pub fn type_annotations() {
 
     // 显式类型注解
     let a: i32 = 5;
-    let b: f64 = 3.14;
+    let b: f64 = 1.21;
     let c: char = 'R';
     let d: &str = "Hello";
 

@@ -5,10 +5,13 @@ use std::pin::Pin;
 use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 
+/// 延迟结构体，用于演示 Future 的实现
 struct Delay {
+    /// 延迟结束的时间点
     when: Instant,
 }
 
+/// 实现 Future trait 用于异步等待
 impl Future for Delay {
     type Output = &'static str;
 

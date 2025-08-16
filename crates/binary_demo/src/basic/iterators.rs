@@ -53,8 +53,17 @@ pub fn iterator_adapters() {
     println!("偶数: {:?}", evens);
 
     // fold - 累积计算
-    let sum = numbers.iter().fold(0, |acc, x| acc + x);
-    println!("总和: {}", sum);
+
+    // 拼接字符串
+    let words = vec!["Hello", " ", "world", "!"];
+    let sentence = words.iter().fold(String::new(), |acc, s| acc + s);
+    println!("拼接结果: {}", sentence);
+
+    // 找出最长字符串
+    let longest = words
+        .iter()
+        .fold("", |acc, &s| if s.len() > acc.len() { s } else { acc });
+    println!("最长字符串: {}", longest);
 
     // chain - 连接两个迭代器
     let vec1 = vec![1, 2, 3];

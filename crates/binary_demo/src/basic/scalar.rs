@@ -48,7 +48,7 @@ pub fn integer_types() {
 /// - f64: 64位浮点数（双精度，默认类型）
 pub fn float_types() {
     let x: f64 = 2.0; // f64（默认）
-    let y: f32 = 3.14; // f32
+    let y: f32 = 4.25; // f32
 
     println!("浮点类型示例:");
     println!("f64: {x}");
@@ -199,11 +199,12 @@ pub fn integer_overflow() {
 /// 位运算演示
 pub fn bitwise_operations() {
     // 短路求值的布尔逻辑
-    println!("布尔逻辑:");
-    println!("true AND false is {}", true && false);
-    println!("true OR false is {}", true || false);
-    println!("NOT true is {}", !true);
+    let (x, y) = (true, false);
 
+    // 使用变量替代字面量，避免 Clippy 警告
+    println!("x AND y is {} (x={}, y={})", x && y, x, y); // 实际计算 y
+    println!("x OR y is {} (x={}, y={})", x || y, x, y); // 跳过计算 y
+    println!("NOT x is {} (x={})", !x, x);
     // 位运算
     println!("\n位运算:");
     println!("0011 AND 0101 is {:04b}", 0b0011u32 & 0b0101);

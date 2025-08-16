@@ -159,7 +159,7 @@ pub fn assertion_macros() {
     println!("\n=== 常用断言宏 (Assertion Macros) ===");
 
     // assert! 宏 - 检查条件是否为真
-    assert!(true);
+    assert!(1 == 1);
     assert!(2 + 2 == 4, "数学计算错误: 2 + 2 != 4");
 
     // assert_eq! 宏 - 检查两个值是否相等

@@ -37,6 +37,7 @@
 ///
 /// `as` 是 Rust 中最常见和最简单的类型转换方式，
 /// 用于数值类型之间的转换。
+#[allow(clippy::char_lit_as_u8)] //有更好的写法但这里是为了演示as的使用所以抑制clippy优化
 pub fn as_keyword() {
     println!("\n=== 使用 as 关键字进行类型转换 ===");
 
