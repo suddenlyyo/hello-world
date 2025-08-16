@@ -175,7 +175,7 @@ use std::fmt;
 
 impl fmt::Display for Rectangle {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}x{} rectangle", self.width, self.height)
+        write!(f, "Rectangle(width={},height={})", self.width, self.height)
     }
 }
 
