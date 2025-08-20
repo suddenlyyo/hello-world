@@ -10,8 +10,7 @@ src/
 ├── basic/            # 基础概念模块 (17 files)
 ├── data_structures/  # 数据结构模块 (7 files)
 ├── flow_control/     # 流程控制模块 (4 files)
-├── error_handling/   # 错误处理模块 (4 files)
-├── compatibility/    # 兼容性模块 (2 files)
+├── error_handling/   # 错误处理模块 (5 files)
 └── advanced/         # 高级概念模块 (3 files)
 ```
 
@@ -60,14 +59,15 @@ src/
    3. [pattern_match.rs](src/flow_control/pattern_match.rs) - 模式匹配示例，包括 match/if let/while let
    4. [mod.rs](src/flow_control/mod.rs) - 流程控制模块声明
 
-4. **错误处理模块 (error_handling/) - 4个文件**
+4. **错误处理模块 (error_handling/) - 5个文件**
 
    演示 Rust 的错误处理机制：
 
    1. [option.rs](src/error_handling/option.rs) - Option 类型使用示例
    2. [result.rs](src/error_handling/result.rs) - Result 类型使用示例
    3. [panic.rs](src/error_handling/panic.rs) - Panic 处理示例
-   4. [mod.rs](src/error_handling/mod.rs) - 错误处理模块声明
+   4. [std_errors.rs](src/error_handling/std_errors.rs) - 标准库错误处理示例
+   5. [mod.rs](src/error_handling/mod.rs) - 错误处理模块声明
 
 5. **并发编程模块 (concurrency/) - 4个文件**
 

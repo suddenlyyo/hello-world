@@ -5,6 +5,7 @@
 //! - Result 枚举
 //! - Option 枚举
 //! - ? 操作符
+//! - 标准库错误类型
 //!
 //! ## 知识点总结
 //!
@@ -13,6 +14,7 @@
 //! | panic | 不可恢复错误 | panic!宏 |
 //! | result | 可恢复错误 | Result枚举、?操作符 |
 //! | option | 可选值 | Option枚举、Some、None |
+//! | std_errors | 标准库错误 | Error trait、错误链 |
 //!
 //! ## 使用示例
 //!
@@ -46,8 +48,18 @@
 //!     let content = fs::read_to_string("test.txt")?;
 //!     Ok(content)
 //! }
+//!
+//! // 使用标准库错误类型
+//! use std::error::Error;
+//! fn handle_error<E: Error>(error: E) {
+//!     println!("错误: {}", error);
+//!     if let Some(source) = error.source() {
+//!         println!("原因: {}", source);
+//!     }
+//! }
 //! ```
 
 pub mod panic;
 pub mod result;
 pub mod option;
+pub mod std_errors;
