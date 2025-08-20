@@ -58,6 +58,7 @@ hello-world/
 1. [option.rs](crates/binary_demo/src/error_handling/option.rs) - Option 类型使用
 2. [result.rs](crates/binary_demo/src/error_handling/result.rs) - Result 类型使用
 3. [panic.rs](crates/binary_demo/src/error_handling/panic.rs) - Panic 处理
+4. [std_errors.rs](crates/binary_demo/src/error_handling/std_errors.rs) - 标准库错误处理
 
 #### 并发编程模块 (concurrency)
 1. [threads.rs](crates/binary_demo/src/concurrency/threads.rs) - 线程使用示例
@@ -114,4 +115,3 @@ cargo test -p binary_demo basic
 
 # 运行 future_demo
 cargo run -p future_demo
-```
