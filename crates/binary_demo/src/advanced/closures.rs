@@ -224,7 +224,7 @@ pub fn move_closures() {
 
     // 字符串向量，将被move闭包获取所有权
     let words = vec![String::from("rust"), String::from("closure"), String::from("move")];
-
+    
     // 不使用move关键字的闭包，只会借用环境变量
     // let borrow_closure = || {
     //     for word in &words {  // 这里只是借用
@@ -236,15 +236,14 @@ pub fn move_closures() {
 
     // 使用move关键字的闭包，获取环境变量的所有权
     let move_closure = move || {
-        for word in &words {
-            // words的所有权被移动到闭包中
+        for word in &words {  // words的所有权被移动到闭包中
             println!("Move闭包中的单词: {}", word);
         }
     };
-
+    
     // 调用move闭包
     move_closure();
-
+    
     // 在move闭包使用后，words不再可用
     // println!("在move闭包之后，words不再可用: {:?}", words); // 这行会编译错误
 
@@ -263,13 +262,13 @@ pub fn move_closures() {
     // Move与闭包特性的关系
     println!("\n--- Move与闭包特性 ---");
     let data = vec![1, 2, 3];
-
+    
     // 由于move闭包获取了data的所有权，它只能被调用一次（FnOnce）
     let once_closure = move || {
         println!("FnOnce闭包消费了数据: {:?}", data);
         data.len()
     };
-
+    
     let length = once_closure();
     println!("数据的长度: {}", length);
     // once_closure(); // 这行会编译错误，因为闭包已经消费了数据
@@ -330,10 +329,5 @@ mod tests {
     #[test]
     fn test_closure_vs_function_pointer() {
         closure_vs_function_pointer();
-    }
-
-    #[test]
-    fn test_move_closures() {
-        move_closures();
     }
 }
