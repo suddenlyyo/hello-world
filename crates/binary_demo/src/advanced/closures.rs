@@ -12,6 +12,7 @@
 //! | 闭包特性 | `Fn`、`FnMut`、`FnOnce`三种特性定义闭包的行为 |
 //! | 闭包与函数 | 闭包可以作为函数参数传递 |
 //! | 闭包与迭代器 | 闭包常与迭代器方法配合使用 |
+//! | Move闭包 | 使用`move`关键字强制闭包获取环境变量的所有权 |
 //!
 //! ## 闭包使用场景对比
 //!
@@ -216,6 +217,64 @@ pub fn closure_vs_function_pointer() {
     println!("闭包: {}", add_one_v3(5));
 }
 
+/// 9. Move闭包
+/// 使用move关键字强制闭包获取其环境变量的所有权
+pub fn move_closures() {
+    println!("\n=== Move闭包 ===");
+
+    // 字符串向量，将被move闭包获取所有权
+    let words = vec![String::from("rust"), String::from("closure"), String::from("move")];
+
+    // 不使用move关键字的闭包，只会借用环境变量
+    // let borrow_closure = || {
+    //     for word in &words {  // 这里只是借用
+    //         println!("{}", word);
+    //     }
+    // };
+    // borrow_closure();
+    // println!("在借用闭包之后，words仍然可用: {:?}", words); // 这行可以正常工作
+
+    // 使用move关键字的闭包，获取环境变量的所有权
+    let move_closure = move || {
+        for word in &words {
+            // words的所有权被移动到闭包中
+            println!("Move闭包中的单词: {}", word);
+        }
+    };
+
+    // 调用move闭包
+    move_closure();
+
+    // 在move闭包使用后，words不再可用
+    // println!("在move闭包之后，words不再可用: {:?}", words); // 这行会编译错误
+
+    // Move闭包与线程的结合使用
+    println!("\n--- Move闭包与线程 ---");
+    let greeting = String::from("Hello");
+    let thread_closure = move || {
+        println!("在线程中使用move闭包: {}", greeting);
+        greeting
+    };
+
+    let handle = std::thread::spawn(thread_closure);
+    let result = handle.join().unwrap();
+    println!("从线程返回的结果: {}", result);
+
+    // Move与闭包特性的关系
+    println!("\n--- Move与闭包特性 ---");
+    let data = vec![1, 2, 3];
+
+    // 由于move闭包获取了data的所有权，它只能被调用一次（FnOnce）
+    let once_closure = move || {
+        println!("FnOnce闭包消费了数据: {:?}", data);
+        data.len()
+    };
+
+    let length = once_closure();
+    println!("数据的长度: {}", length);
+    // once_closure(); // 这行会编译错误，因为闭包已经消费了数据
+}
+
 /// 主演示函数
 pub fn demonstrate_closures() {
     closure_basics();
@@ -226,6 +285,7 @@ pub fn demonstrate_closures() {
     closure_as_parameter_return();
     closure_type_inference();
     closure_vs_function_pointer();
+    move_closures(); // 添加move闭包演示
 }
 
 #[cfg(test)]
@@ -270,5 +330,10 @@ mod tests {
     #[test]
     fn test_closure_vs_function_pointer() {
         closure_vs_function_pointer();
+    }
+
+    #[test]
+    fn test_move_closures() {
+        move_closures();
     }
 }
