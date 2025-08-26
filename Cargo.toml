@@ -29,6 +29,29 @@ members = [
     "crates/my_trait",
 ]
 
+# workspace.dependencies: 工作区级别的依赖管理
+# 在这里统一定义所有成员 crate 共享的依赖项及版本
+# 成员 crate 可以通过继承这些依赖项来避免版本不一致问题
+[workspace.dependencies]
+# futures: Rust异步编程核心库
+# 提供Future、Stream、Sink等核心异步类型和工具
+futures = { version = "0.3" }
+
+# tokio: Rust主流异步运行时
+# 提供异步任务调度、I/O操作、定时器等功能
+tokio = { version = "1.0", features = ["full"] }
+
+# syn: 用于解析 Rust 代码的库
+# 将 Rust 代码解析成抽象语法树（AST），使得你可以方便地操作和分析代码结构
+syn = { version = "1.0", features = ["full"] }
+
+# quote: 用于生成 Rust 代码的库
+# 提供了一种简洁的方式来构建和输出 Rust 代码片段
+quote = "1.0"
+
+# 本地依赖
+my_trait = { path = "crates/my_trait" }
+
 # Cargo 构建配置文件
 # Cargo 有两个主要的配置：
 # dev 配置：运行 cargo build 时采用的配置，为开发时的默认配置

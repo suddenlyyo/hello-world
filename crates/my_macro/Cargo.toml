@@ -30,13 +30,7 @@ proc-macro = true
 # dependencies: 依赖项
 # 列出此 crate 所依赖的其他库
 [dependencies]
-# syn: 用于解析 Rust 代码的库
-# 将 Rust 代码解析成抽象语法树（AST），使得你可以方便地操作和分析代码结构
-syn = {version = "1.0", features = ["full"]}
-
-# quote: 用于生成 Rust 代码的库
-# 提供了一种简洁的方式来构建和输出 Rust 代码片段
-quote = "1.0"
-
-# 本地依赖
-my_trait = { path = "../my_trait" }
+# 从工作区继承依赖项
+syn = { workspace = true }
+quote = { workspace = true }
+my_trait = { workspace = true }

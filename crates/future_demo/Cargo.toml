@@ -21,19 +21,6 @@ edition = "2024"
 # dependencies: 依赖项
 # 列出此 crate 所依赖的其他库
 [dependencies]
-# futures: Rust异步编程核心库
-# 提供Future、Stream、Sink等核心异步类型和工具
-# 使用场景：异步编程的基础库，处理异步操作和数据流
-futures = { version = "0.3" }
-
-# tokio: Rust主流异步运行时
-# 提供异步任务调度、I/O操作、定时器等功能
-# features选项说明：
-# "full": 启用所有tokio功能
-# "rt": 启用基本的运行时支持
-# "rt-multi-thread": 启用多线程运行时
-# "macros": 启用异步宏（如#[tokio::main]）
-# "time": 启用时间相关功能
-# "io-util": 启用I/O工具函数
-# 使用场景：执行异步代码，管理异步任务
-tokio = { version = "*", features = ["full"] }
+# 从工作区继承依赖项
+futures = { workspace = true }
+tokio = { workspace = true }
