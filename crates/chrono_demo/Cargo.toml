@@ -1,0 +1,8 @@
+[package]
+name = "chrono_demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# 时间处理库
+chrono = { workspace = true }

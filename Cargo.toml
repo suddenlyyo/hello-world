@@ -27,6 +27,7 @@ members = [
     "crates/library_demo",
     "crates/my_macro",
     "crates/my_trait",
+    "crates/chrono_demo",
 ]
 
 # workspace.dependencies: 工作区级别的依赖管理
@@ -51,6 +52,10 @@ quote = "1.0"
 
 # 本地依赖
 my_trait = { path = "crates/my_trait" }
+
+# 时间处理库
+chrono = { version = "0.4.37", features = ["serde"] }
+
 
 # Cargo 构建配置文件
 # Cargo 有两个主要的配置：
