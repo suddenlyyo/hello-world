@@ -1,117 +1,87 @@
-# Rust 学习示例项目
+# Rust by Example 中文版
 
-这是一个多 crate 的 Rust 工作区示例项目，旨在演示 Rust 语言的各种特性和概念。项目按照 Rust 核心概念进行分类组织，便于学习和理解。
+这是一个基于 [Rust by Example](https://doc.rust-lang.org/stable/rust-by-example/) 的中文示例项目集合，通过实际代码演示 Rust 语言的各种特性和概念。
 
 ## 项目结构
 
 ```
-hello-world/
+.
 ├── crates/
-│   ├── binary_demo/     # 可执行程序示例
+│   ├── binary_demo/     # Rust 基础概念示例
+│   ├── chrono_demo/     # 时间处理示例
 │   ├── future_demo/     # 异步编程示例
-│   ├── library_demo/    # 库 crate 示例
-│   ├── my_macro/        # 自定义宏示例
-│   └── my_trait/        # trait 定义示例
-├── Cargo.toml           # 工作区配置文件
-└── rustfmt.toml         # 代码格式化配置
+│   ├── library_demo/    # 库开发示例
+│   ├── log_demo/        # 日志系统示例
+│   ├── my_macro/        # 宏示例
+│   ├── my_trait/        # Trait 示例
+│   └── serde_demo/      # 序列化示例
+├── Cargo.toml           # 工作区配置
+└── README.md            # 项目说明
 ```
 
-## Crates 说明
+## 子项目说明
 
-按照推荐的学习顺序：
+1. [binary_demo](./crates/binary_demo/README.md) - Rust 基础概念示例
+   - 变量绑定、标量类型、数组等基础概念
+   - 数据结构、流程控制、错误处理等核心概念
+   - 高级特性如泛型、trait、生命周期等
 
-### 1. binary_demo
+2. [chrono_demo](./crates/chrono_demo/README.md) - 时间处理示例
+   - 时间获取、格式化、解析
+   - 时区转换、时间计算等
 
-包含 Rust 语言核心概念的示例代码，按功能分类组织：
+3. [future_demo](./crates/future_demo/README.md) - 异步编程示例
+   - Future 和异步函数使用
+   - 异步任务执行和同步
 
-#### 基础概念模块 (basic)
-1. [variable_bindings.rs](crates/binary_demo/src/basic/variable_bindings.rs) - 变量绑定示例
-2. [scalar.rs](crates/binary_demo/src/basic/scalar.rs) - 标量类型示例
-3. [tuple.rs](crates/binary_demo/src/basic/tuple.rs) - 元组使用示例
-4. [array.rs](crates/binary_demo/src/basic/array.rs) - 数组相关操作
-5. [enum.rs](crates/binary_demo/src/basic/enum.rs) - 枚举类型使用
-6. [struct.rs](crates/binary_demo/src/data_structures/struct.rs) - 结构体使用
-7. [traits.rs](crates/binary_demo/src/basic/traits.rs) - trait 使用示例
-8. [conversion.rs](crates/binary_demo/src/basic/conversion.rs) - 类型转换示例
-9. [modules.rs](crates/binary_demo/src/basic/modules.rs) - 模块使用示例
-10. [scoping_rules.rs](crates/binary_demo/src/basic/scoping_rules.rs) - 作用域规则
-11. [iterators.rs](crates/binary_demo/src/basic/iterators.rs) - 迭代器使用示例
-12. [generics.rs](crates/binary_demo/src/basic/generics.rs) - 泛型编程示例
-13. [testing.rs](crates/binary_demo/src/basic/testing.rs) - 测试相关概念
-14. [unsafe_operations.rs](crates/binary_demo/src/basic/unsafe_operations.rs) - 不安全操作
-15. [raw_identifiers.rs](crates/binary_demo/src/basic/raw_identifiers.rs) - 原始标识符使用
-16. [attributes.rs](crates/binary_demo/src/basic/attributes.rs) - 属性使用示例
+4. [library_demo](./crates/library_demo/README.md) - 库开发示例
+   - 库项目结构
+   - 模块组织和文档注释
 
-#### 数据结构模块 (data_structures)
-1. [vec.rs](crates/binary_demo/src/data_structures/vec.rs) - 向量使用
-2. [string.rs](crates/binary_demo/src/data_structures/string.rs) - 字符串操作
-3. [hash_map.rs](crates/binary_demo/src/data_structures/hash_map.rs) - 哈希映射使用
-4. [hash_set.rs](crates/binary_demo/src/data_structures/hash_set.rs) - 哈希集合使用
-5. [std_types.rs](crates/binary_demo/src/data_structures/std_types.rs) - 标准类型使用
+5. [log_demo](./crates/log_demo/README.md) - 日志系统示例
+   - log 和 tracing 库的使用
+   - 日志级别控制和文件输出
+   - 配置文件支持
 
-#### 流程控制模块 (flow_control)
-1. [condition.rs](crates/binary_demo/src/flow_control/condition.rs) - 条件控制语句
-2. [loop.rs](crates/binary_demo/src/flow_control/loop.rs) - 循环控制语句
-3. [pattern_match.rs](crates/binary_demo/src/flow_control/pattern_match.rs) - 模式匹配示例
+6. [my_macro](./crates/my_macro/README.md) - 宏示例
+   - 声明宏和过程宏的使用
 
-#### 错误处理模块 (error_handling)
-1. [option.rs](crates/binary_demo/src/error_handling/option.rs) - Option 类型使用
-2. [result.rs](crates/binary_demo/src/error_handling/result.rs) - Result 类型使用
-3. [panic.rs](crates/binary_demo/src/error_handling/panic.rs) - Panic 处理
-4. [std_errors.rs](crates/binary_demo/src/error_handling/std_errors.rs) - 标准库错误处理
+7. [my_trait](./crates/my_trait/README.md) - Trait 示例
+   - Trait 定义和实现
+   - 泛型约束和关联类型
 
-#### 并发编程模块 (concurrency)
-1. [threads.rs](crates/binary_demo/src/concurrency/threads.rs) - 线程使用示例
-2. [message_passing.rs](crates/binary_demo/src/concurrency/message_passing.rs) - 消息传递示例
-3. [shared_state.rs](crates/binary_demo/src/concurrency/shared_state.rs) - 共享状态示例
-4. [send_sync.rs](crates/binary_demo/src/concurrency/send_sync.rs) - Send和Sync trait示例
-
-#### 兼容性模块 (compatibility)
-1. [compatibility.rs](crates/binary_demo/src/compatibility/compatibility.rs) - 版本兼容性处理示例
-2. [meta.rs](crates/binary_demo/src/compatibility/meta.rs) - 元数据处理示例
-
-#### 高级概念模块 (advanced)
-1. [closures.rs](crates/binary_demo/src/advanced/closures.rs) - 闭包使用示例
-2. [lifetimes.rs](crates/binary_demo/src/advanced/lifetimes.rs) - 生命周期示例
-3. [declarative_macros.rs](crates/binary_demo/src/advanced/declarative_macros.rs) - 声明宏示例
-
-### 2. my_trait
-
-trait 定义示例。
-
-### 3. my_macro
-
-自定义宏定义示例。
-
-### 4. library_demo
-
-可复用的库功能示例。
-
-### 5. future_demo
-
-异步编程示例，展示 Future 和 Stream 的使用。
-
-## 学习路径建议
-
-建议按照以下顺序学习 Rust 概念：
-
-1. **基础语法** - 从变量绑定、标量类型、复合类型开始
-2. **控制结构** - 学习条件语句、循环和模式匹配
-3. **数据结构** - 掌握结构体、枚举、集合类型
-4. **错误处理** - 理解 Option 和 Result 类型
-5. **所有权系统** - 学习借用、生命周期等核心概念
-6. **抽象机制** - 掌握 trait 和泛型
-7. **并发编程** - 理解 Rust 的并发模型
-8. **高级特性** - 学习闭包、宏等高级功能
+8. [serde_demo](./crates/serde_demo/README.md) - 序列化示例
+   - 数据结构的序列化和反序列化
+   - JSON 格式处理
 
 ## 运行示例
 
-```bash
-# 运行 binary_demo 中的测试
+```
+# 运行特定子项目的测试
 cargo test -p binary_demo
+cargo test -p chrono_demo
+cargo test -p future_demo
+cargo test -p library_demo
+cargo test -p log_demo
+cargo test -p my_macro
+cargo test -p my_trait
+cargo test -p serde_demo
 
-# 运行特定模块的测试
-cargo test -p binary_demo basic
+# 运行所有测试
+cargo test
 
-# 运行 future_demo
+# 构建所有项目
+cargo build
+
+# 运行特定二进制项目
+cargo run -p binary_demo
+cargo run -p chrono_demo
 cargo run -p future_demo
+```
+
+## 学习建议
+
+1. 按照子项目顺序逐步学习
+2. 先掌握基础概念再学习高级特性
+3. 通过运行测试和示例加深理解
+4. 查看源代码和文档注释获取详细信息

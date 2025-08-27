@@ -1,0 +1,115 @@
+# 日志配置文件示例
+# 可以修改此文件来配置日志行为
+# 通过设置 profiles.active 来选择使用哪种环境配置
+# 例如: active = "dev" 或 active = "test" 或 active = "prod"
+
+# profiles 配置
+[profiles]
+# 激活的环境配置: dev, test, prod
+# dev: 开发环境 - 启用详细日志，输出到控制台和文件，便于调试
+# test: 测试环境 - 输出详细日志到文件，便于测试结果分析
+# prod: 生产环境 - 只输出重要日志，优化性能
+active = "dev"
+
+# 公共配置（所有环境共享）
+[common]
+# 默认日志级别: trace, debug, info, warn, error
+# 生产环境建议使用 warn 或 error 级别以减少日志量
+# 开发和测试环境可以使用 info 或 debug 级别以便调试
+level = "info"
+
+# 是否输出到控制台
+# 开发环境建议启用，便于实时查看日志
+# 生产环境可以禁用以提高性能
+console_output = true
+
+# 公共格式配置
+[common.format]
+# 是否显示时间戳
+# 所有环境建议启用，便于问题追踪
+with_time = true
+
+# 是否显示目标（模块路径）
+# 所有环境建议启用，便于定位日志来源
+with_target = true
+
+# 是否显示线程ID
+# 开发和测试环境建议启用，便于调试多线程问题
+# 生产环境可以禁用以提高性能
+with_thread_ids = false
+
+# 是否显示线程名称
+# 开发和测试环境建议启用，便于调试多线程问题
+# 生产环境可以禁用以提高性能
+with_thread_names = false
+
+# 是否使用 ANSI 颜色
+# 开发环境建议启用，便于区分不同级别的日志
+# 测试和生产环境建议禁用，避免颜色代码干扰日志分析
+ansi = true
+
+# 开发环境配置
+# 适用于开发阶段，提供详细的日志信息便于调试
+[dev]
+# 开发环境使用 debug 级别，输出详细信息
+level = "debug"
+
+# 开发环境日志文件路径
+file_path = "logs/dev.log"
+
+# 开发环境格式配置
+[dev.format]
+# 开发环境启用 ANSI 颜色以便于查看
+ansi = true
+
+# 测试环境配置
+# 适用于自动化测试阶段，输出结构化日志便于分析
+[test]
+# 测试环境禁用控制台输出，避免干扰测试结果
+console_output = false
+
+# 测试环境日志文件路径
+file_path = "logs/test.log"
+
+# 测试环境格式配置
+[test.format]
+# 测试环境启用线程信息，便于分析多线程测试
+with_thread_ids = true
+with_thread_names = true
+
+# 测试环境禁用 ANSI 颜色，避免颜色代码干扰日志分析
+ansi = false
+
+# 生产环境配置
+# 适用于生产部署，优化性能，只记录重要信息
+[prod]
+# 生产环境使用 warn 级别，只记录警告和错误
+level = "warn"
+
+# 生产环境日志文件路径
+file_path = "logs/prod.log"
+
+# 生产环境格式配置
+[prod.format]
+# 生产环境禁用 ANSI 颜色，避免颜色代码干扰日志分析
+ansi = false
+
+# 不同级别日志的特殊配置（这里定义在公共配置中，所有环境都会继承）
+# 错误级别日志单独输出到错误日志文件，便于问题追踪
+[[common.level_based_configs]]
+level = "error"
+file_output = "logs/error.log"
+
+# 错误日志格式配置
+[common.level_based_configs.format]
+# 错误日志包含详细信息便于问题分析
+with_time = true
+with_target = true
+with_thread_ids = true
+with_thread_names = true
+ansi = false
+
+# 警告级别日志单独输出到警告日志文件
+[[common.level_based_configs]]
+level = "warn"
+file_output = "logs/warn.log"

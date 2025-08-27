@@ -26,6 +26,7 @@ members = [
     "crates/chrono_demo",
     "crates/future_demo",
     "crates/library_demo",
+    "crates/log_demo",
     "crates/my_macro",
     "crates/my_trait",
     "crates/serde_demo",
@@ -53,18 +54,42 @@ quote = "1.0"
 
 # serde: 序列化和反序列化库
 # 提供高效的序列化和反序列化功能，支持多种数据格式
+# features:
+# - derive: 启用派生宏，可以自动为结构体生成序列化/反序列化代码
 serde = { version = "1.0", features = ["derive"] }
 
 # serde_json: JSON 格式支持
 # 为 serde 提供 JSON 格式的序列化和反序列化支持
 serde_json = "1.0"
 
+# toml: TOML 格式支持
+# 用于解析和生成 TOML 格式的配置文件
+toml = "0.8"
+
+# chrono: 时间处理库
+# 提供时间日期处理功能
+chrono = { version = "0.4.37", features = ["serde"] }
+
 # 本地依赖
 my_trait = { path = "crates/my_trait" }
 
-# 时间处理库
-chrono = { version = "0.4.37", features = ["serde"] }
+# 日志门面，提供统一的日志记录API
+log = "0.4"
 
+# Tracing 是一个用于仪器化异步应用程序的框架
+# features:
+# - log: 启用与 log crate 的兼容性
+tracing = { version = "0.1", features = ["log"] }
+
+# Tracing 订阅器，用于收集和展示 tracing 事件
+# features:
+# - env-filter: 启用基于环境变量的过滤功能
+# - fmt: 启用格式化输出功能
+# - std: 启用标准库功能
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "std"] }
+
+# Tracing 核心库
+tracing-core = "0.1"
 
 # Cargo 构建配置文件
 # Cargo 有两个主要的配置：

@@ -1,0 +1,25 @@
+[package]
+name = "log_demo"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# 日志门面，提供统一的日志记录API
+log = { workspace = true }
+
+# Tracing 是一个用于仪器化异步应用程序的框架
+tracing = { workspace = true }
+
+# Tracing 订阅器，用于收集和展示 tracing 事件
+tracing-subscriber = { workspace = true }
+
+# Serde 是一个序列化框架，用于序列化和反序列化数据结构
+# features:
+# - derive: 启用派生宏，可以自动为结构体生成序列化/反序列化代码
+serde = { workspace = true }
+
+# Serde JSON 支持，提供 JSON 格式的序列化和反序列化
+serde_json = { workspace = true }
+
+# TOML 支持，用于解析和生成 TOML 格式的配置文件
+toml = { workspace = true }
