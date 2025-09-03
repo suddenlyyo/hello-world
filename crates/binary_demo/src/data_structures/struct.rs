@@ -84,21 +84,21 @@ struct RectanglePoint {
 #[test]
 pub fn tuple_structs() {
     let black = Color(0, 0, 0);
-    let origin = Point(0, 0);
+    let origin = Point(0, 0, 0);
 
     println!("元组结构体示例:");
     println!("黑色: RGB({}, {}, {})", black.0, black.1, black.2);
     println!("原点坐标: ({}, {})", origin.0, origin.1);
 
     // 实例化一个元组结构体
-    let pair = Point(1, 0);
+    let pair = Point(1, 0, 1);
 
     // 访问元组结构体的字段
     println!("pair contains {:?} and {:?}", pair.0, pair.1);
 
     // 解构一个元组结构体
-    let Point(x, y) = pair;
-    println!("解构后 pair contains {x:?} and {y:?}");
+    let Point(x, y, z) = pair;
+    println!("解构后 pair contains {x:?} and {y:?} and {z:?}");
 
     let point: RectanglePoint = RectanglePoint { x: 10.3, y: 0.4 };
 
@@ -120,6 +120,7 @@ pub fn tuple_structs() {
 /// 单元结构体
 ///
 /// 单元结构体不包含任何字段，通常用于实现 trait
+#[derive(Debug)]
 struct AlwaysEqual;
 
 #[test]
