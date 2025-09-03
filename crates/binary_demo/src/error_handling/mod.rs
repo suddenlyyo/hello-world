@@ -1,20 +1,19 @@
 //! 错误处理模块
 //!
 //! 包含Rust中的错误处理机制，如：
-//! - panic! 宏
-//! - Result 枚举
-//! - Option 枚举
-//! - ? 操作符
-//! - 标准库错误类型
+//! - panic!宏
+//! - Result类型
+//! - Option类型
+//! - 标准错误类型
 //!
 //! ## 知识点总结
 //!
 //! | 模块 | 主要内容 | 关键概念 |
 //! |------|---------|---------|
-//! | panic | 不可恢复错误 | panic!宏 |
-//! | result | 可恢复错误 | Result枚举、?操作符 |
-//! | option | 可选值 | Option枚举、Some、None |
-//! | std_errors | 标准库错误 | Error trait、错误链 |
+//! | panic | panic!宏 | 不可恢复错误 |
+//! | result | Result类型 | 可恢复错误 |
+//! | option | Option类型 | 可能不存在的值 |
+//! | std_errors | 标准错误 | Box<dyn Error> |
 //!
 //! ## 使用示例
 //!
@@ -63,3 +62,24 @@ pub mod panic;
 pub mod result;
 pub mod option;
 pub mod std_errors;
+
+// 为各个模块的演示函数添加#[test]属性
+#[test]
+fn test_panic() {
+    panic::demonstrate_panic();
+}
+
+#[test]
+fn test_result() {
+    result::demonstrate_result();
+}
+
+#[test]
+fn test_option() {
+    option::demonstrate_option();
+}
+
+#[test]
+fn test_std_errors() {
+    std_errors::demonstrate_standard_errors();
+}

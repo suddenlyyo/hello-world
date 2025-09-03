@@ -20,6 +20,7 @@ enum Coin {
     Quarter,
 }
 
+#[test]
 pub fn match_basics() {
     fn value_in_cents(coin: Coin) -> u8 {
         match coin {
@@ -40,6 +41,7 @@ pub fn match_basics() {
 /// 匹配 `Option<T>` 类型
 ///
 /// match 对 `Option<T>` 类型特别有用
+#[test]
 pub fn matching_option() {
     fn plus_one(x: Option<i32>) -> Option<i32> {
         match x {
@@ -60,6 +62,7 @@ pub fn matching_option() {
 /// 使用 _ 通配符
 ///
 /// _ 模式会匹配所有可能的值
+#[test]
 pub fn wildcard_pattern() {
     let some_u8_value = 0u8;
 
@@ -75,6 +78,7 @@ pub fn wildcard_pattern() {
 /// if let 简洁控制流
 ///
 /// if let 语法让我们只关心一种匹配模式，而忽略其他所有模式
+#[test]
 pub fn if_let_control() {
     let some_u8_value = Some(0u8);
 
@@ -101,6 +105,7 @@ pub fn if_let_control() {
 /// 模式匹配的所有形式
 ///
 /// Rust 中的模式匹配有多种形式
+#[test]
 pub fn pattern_matching_forms() {
     println!("\n=== 模式匹配的所有形式 ===");
 
@@ -234,6 +239,7 @@ pub fn pattern_matching_forms() {
 /// 模式匹配在其他控制流中的应用
 ///
 /// 模式匹配不仅限于 match 语句
+#[test]
 pub fn patterns_in_control_flow() {
     println!("\n=== 模式匹配在其他控制流中的应用 ===");
 
@@ -277,6 +283,7 @@ pub fn patterns_in_control_flow() {
 /// 高级模式匹配技巧
 ///
 /// 展示一些更高级的模式匹配用法
+#[test]
 pub fn advanced_pattern_matching() {
     println!("\n=== 高级模式匹配技巧 ===");
 
@@ -324,6 +331,7 @@ pub fn advanced_pattern_matching() {
 /// if let 表达式
 ///
 /// if let 语法让我们只关心一种匹配模式，而忽略其他所有模式
+#[test]
 pub fn if_let_expressions() {
     println!("\n=== if let 表达式 ===");
 
@@ -366,6 +374,7 @@ pub fn if_let_expressions() {
 /// while let 条件循环
 ///
 /// while let 允许我们在条件为真时重复执行模式匹配和相应的代码块
+#[test]
 pub fn while_let_loops() {
     println!("\n=== while let 条件循环 ===");
 
@@ -391,6 +400,7 @@ pub fn while_let_loops() {
 /// 模式在其他位置的应用
 ///
 /// 模式匹配不仅限于 match 语句，还可以用于多种场景
+#[test]
 pub fn patterns_in_other_places() {
     println!("\n=== 模式在其他位置的应用 ===");
 
@@ -422,6 +432,7 @@ pub fn patterns_in_other_places() {
 }
 
 /// 主演示函数
+#[test]
 pub fn demonstrate_pattern_matching() {
     match_basics();
     matching_option();

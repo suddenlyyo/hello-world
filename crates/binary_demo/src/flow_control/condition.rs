@@ -5,6 +5,7 @@
 /// 基础 if 表达式
 ///
 /// if 是一个表达式，它可以返回一个值
+#[test]
 pub fn if_basics() {
     let number = 3;
 
@@ -26,6 +27,7 @@ pub fn if_basics() {
 /// 使用 if 表达式返回值
 ///
 /// 因为 if 是一个表达式，所以可以在 let 语句的右侧使用
+#[test]
 pub fn if_as_expression() {
     let condition = true;
 

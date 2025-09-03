@@ -3,6 +3,7 @@
 //! Rust 中有两种字符串类型：字符串字面量(&str)和 String 类型。
 
 /// 创建字符串
+#[test]
 pub fn creating_strings() {
     // 创建新的空字符串
     let s = String::new();
@@ -32,6 +33,7 @@ pub fn creating_strings() {
 }
 
 /// 更新字符串
+#[test]
 pub fn updating_strings() {
     // 使用 push_str 方法追加字符串 slice
     let mut s = String::from("foo");
@@ -71,6 +73,7 @@ pub fn updating_strings() {
 }
 
 /// 字符串索引
+#[test]
 pub fn string_indexing() {
     let s = String::from("hello");
 
@@ -84,6 +87,7 @@ pub fn string_indexing() {
 }
 
 /// 切割字符串
+#[test]
 pub fn slicing_strings() {
     let s = String::from("hello 世界");
 
@@ -107,6 +111,7 @@ pub fn slicing_strings() {
 }
 
 /// 遍历字符串
+#[test]
 pub fn iterating_strings() {
     let s = String::from("hello 世界");
 
@@ -126,6 +131,7 @@ pub fn iterating_strings() {
 }
 
 /// 格式化宏示例
+#[test]
 pub fn format_macro() {
     // format宏测试
     let s1 = String::from("tic");

@@ -5,6 +5,7 @@
 /// loop 循环示例
 ///
 /// loop 关键字告诉 Rust 一遍又一遍地执行一段代码，直到你明确要求停止
+#[test]
 pub fn loop_basics() {
     let mut counter = 0;
 
@@ -22,6 +23,7 @@ pub fn loop_basics() {
 /// 嵌套循环和循环标签
 ///
 /// 可以为循环添加标签，用于在多层循环中控制跳出
+#[test]
 pub fn nested_loops() {
     let mut count = 0;
 
@@ -52,6 +54,7 @@ pub fn nested_loops() {
 /// while 循环示例
 ///
 /// while 循环在条件为真时执行
+#[test]
 pub fn while_loop() {
     let mut number = 3;
 
@@ -66,6 +69,7 @@ pub fn while_loop() {
 /// for 循环示例
 ///
 /// for 循环用于遍历集合
+#[test]
 pub fn for_loop() {
     let a = [10, 20, 30, 40, 50];
 

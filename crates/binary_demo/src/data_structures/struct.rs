@@ -21,6 +21,7 @@ struct User {
 }
 
 /// 创建结构体实例
+#[test]
 pub fn struct_basics() {
     // 创建 User 结构体的实例
     let user1 = User {
@@ -65,16 +66,13 @@ pub fn struct_basics() {
     println!("解构得到的用户名: {user_name}, 邮箱: {user_email}");
 }
 
-/// 元组结构体示例
+/// 元组结构体
 ///
-/// 元组结构体类似于具名元组
-///
-/// 元组结构体（tuple struct），事实上就是具名元组而已
+/// 元组结构体有名字，但字段没有名字
 #[derive(Debug)]
-struct Color(i32, i32, i32); // RGB颜色
-
+struct Color(i32, i32, i32);
 #[derive(Debug)]
-struct Point(i32, i32); // 2D点坐标
+struct Point(i32, i32, i32);
 
 /// 带有两个字段的结构体
 #[derive(Debug)]
@@ -83,6 +81,7 @@ struct RectanglePoint {
     y: f32,
 }
 
+#[test]
 pub fn tuple_structs() {
     let black = Color(0, 0, 0);
     let origin = Point(0, 0);
@@ -118,14 +117,12 @@ pub fn tuple_structs() {
     let _rectangle = RectanglePoint { x: left_edge, y: top_edge };
 }
 
-/// 单元结构体示例
+/// 单元结构体
 ///
 /// 单元结构体不包含任何字段，通常用于实现 trait
-///
-/// 单元结构体（unit struct），不带字段，在泛型中很有用
-#[derive(Debug)]
 struct AlwaysEqual;
 
+#[test]
 pub fn unit_structs() {
     let subject = AlwaysEqual;
 
@@ -179,6 +176,7 @@ impl fmt::Display for Rectangle {
     }
 }
 
+#[test]
 pub fn struct_methods() {
     let rect1 = Rectangle::new(30, 50);
     let rect2 = Rectangle::new(10, 40);
@@ -206,29 +204,4 @@ pub fn struct_methods() {
     // 调用 dbg! 宏会打印到标准错误控制台流（stderr），而不是 println!，后者会打印到标准输出控制台流（stdout）
     print!("dbg 方式打印: ");
     dbg!(&rect1);
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_struct_basics() {
-        struct_basics();
-    }
-
-    #[test]
-    fn test_tuple_structs() {
-        tuple_structs();
-    }
-
-    #[test]
-    fn test_unit_structs() {
-        unit_structs();
-    }
-
-    #[test]
-    fn test_struct_methods() {
-        struct_methods();
-    }
 }

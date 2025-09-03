@@ -44,27 +44,3 @@
 pub mod condition;
 pub mod r#loop;
 pub mod pattern_match;
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_condition() {
-        condition::if_else_basics();
-        condition::if_else_expressions();
-    }
-
-    #[test]
-    fn test_loop() {
-        r#loop::loop_basics();
-        r#loop::while_basics();
-        r#loop::for_basics();
-        r#loop::loop_control();
-    }
-
-    #[test]
-    fn test_pattern_match() {
-        pattern_match::demonstrate_pattern_matching();
-    }
-}
