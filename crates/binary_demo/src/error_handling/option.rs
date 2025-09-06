@@ -4,6 +4,7 @@
 //! - None: 表示没有值
 
 /// Option 基础用法
+#[test]
 pub fn option_basics() {
     // 创建 Some 和 None 值
     let some_number = Some(5);
@@ -17,6 +18,7 @@ pub fn option_basics() {
 }
 
 /// 使用 match 处理 Option
+#[test]
 pub fn matching_option() {
     fn plus_one(x: Option<i32>) -> Option<i32> {
         match x {
@@ -35,6 +37,7 @@ pub fn matching_option() {
 }
 
 /// 使用 if let 简化 Option 处理
+#[test]
 pub fn if_let_option() {
     let some_u8_value = Some(0u8);
 
@@ -59,6 +62,7 @@ pub fn if_let_option() {
 }
 
 /// Option 的常用方法
+#[test]
 pub fn option_methods() {
     let some_value: Option<i32> = Some(10);
     let none_value: Option<i32> = None;
@@ -84,29 +88,4 @@ pub fn option_methods() {
     // 使用 and_then 链式处理
     let chained = some_value.and_then(|x| Some(x + 5));
     println!("使用 and_then: {:?}", chained);
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_option_basics() {
-        option_basics();
-    }
-
-    #[test]
-    fn test_matching_option() {
-        matching_option();
-    }
-
-    #[test]
-    fn test_if_let_option() {
-        if_let_option();
-    }
-
-    #[test]
-    fn test_option_methods() {
-        option_methods();
-    }
 }
