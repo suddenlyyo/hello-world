@@ -1,4 +1,4 @@
-//! 标准库类型 (Standard Library Types)
+//! 标准库类型 (Standard Library Types) ——智能指针
 //!
 //! Rust 标准库提供了许多有用的类型，这些类型在日常编程中非常常见。
 //! 这些类型包括 `Box`、`Rc`、`Arc`、`Cell`、`RefCell` 等。

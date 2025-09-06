@@ -47,7 +47,7 @@ src/
    2. [string.rs](src/data_structures/string.rs) - 字符串操作示例
    3. [hash_map.rs](src/data_structures/hash_map.rs) - 哈希映射 (HashMap) 使用示例
    4. [hash_set.rs](src/data_structures/hash_set.rs) - 哈希集合 (HashSet) 使用示例
-   5. [std_types.rs](src/data_structures/std_types.rs) - 标准类型使用示例
+   5. [std_types.rs](src/data_structures/std_types.rs) - 标准库类型 (Standard Library Types) ——智能指针
    6. [mod.rs](src/data_structures/mod.rs) - 数据结构模块声明
 
 3. **流程控制模块 (flow_control/) - 4个文件**
