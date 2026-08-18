@@ -1,0 +1,11 @@
+[package]
+name = "async_patterns_demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# 异步运行时
+tokio = { workspace = true }
+
+# 异步工具库（join_all 等组合子）
+futures = { workspace = true }

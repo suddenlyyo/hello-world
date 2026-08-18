@@ -47,8 +47,8 @@ pub fn my_test(_attr: TokenStream, item: TokenStream) -> TokenStream {
     // 过滤掉当前宏属性,防止新生成的函数再次被当前宏处理
     // 这一步是为了避免递归调用，防止宏无限循环
     input_fn.attrs.retain(|attr| {
-        // 检查属性路径是否不是当前宏
-        !attr.path.is_ident("my_test")
+        // 检查属性路径是否不是当前宏（syn 2.0 中 path 从字段改为方法）
+        !attr.path().is_ident("my_test")
     });
 
     // 获取函数的名称,例如：my_function

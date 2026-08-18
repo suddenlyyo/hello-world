@@ -1,0 +1,11 @@
+[package]
+name = "error_demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# 错误定义库，用于定义库级别/领域级别的错误类型
+thiserror = { workspace = true }
+
+# 动态错误库，用于应用层错误传播
+anyhow = { workspace = true }

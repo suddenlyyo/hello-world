@@ -22,8 +22,10 @@ resolver = "2"
 # 列出属于此工作区的所有 crate 的路径
 # 这些路径是相对于当前 Cargo.toml 文件的相对路径
 members = [
+    "crates/async_patterns_demo",
     "crates/binary_demo",
     "crates/chrono_demo",
+    "crates/error_demo",
     "crates/future_demo",
     "crates/library_demo",
     "crates/log_demo",
@@ -46,7 +48,7 @@ tokio = { version = "1.0", features = ["full"] }
 
 # syn: 用于解析 Rust 代码的库
 # 将 Rust 代码解析成抽象语法树（AST），使得你可以方便地操作和分析代码结构
-syn = { version = "1.0", features = ["full"] }
+syn = { version = "2.0", features = ["full"] }
 
 # quote: 用于生成 Rust 代码的库
 # 提供了一种简洁的方式来构建和输出 Rust 代码片段
@@ -57,6 +59,14 @@ quote = "1.0"
 # features:
 # - derive: 启用派生宏，可以自动为结构体生成序列化/反序列化代码
 serde = { version = "1.0", features = ["derive"] }
+
+# thiserror: 错误定义库
+# 通过派生宏为库/应用定义自己的错误类型，自动实现 Display 和 std::error::Error
+thiserror = "2.0"
+
+# anyhow: 动态错误类型库
+# 用于应用层错误传播，支持 ?、context 链和错误堆栈，适合二进制程序
+anyhow = "1.0"
 
 # serde_json: JSON 格式支持
 # 为 serde 提供 JSON 格式的序列化和反序列化支持

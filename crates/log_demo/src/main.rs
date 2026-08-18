@@ -5,9 +5,14 @@
 
 use serde::{Deserialize, Serialize};
 use std::fs;
+use tracing_subscriber::Registry;
 use tracing_subscriber::filter::LevelFilter;
 use tracing_subscriber::prelude::*;
-use tracing_subscriber::Registry;
+
+fn main() {
+    println!("log + tracing 日志系统示例演示程序");
+    println!("使用 cargo test -p log_demo 运行所有测试示例");
+}
 
 /// 日志格式配置
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -142,11 +147,7 @@ pub fn init_logger_from_config(config_path: &str) -> Result<(), Box<dyn std::err
         };
 
         // 合并公共配置和环境特定配置
-        if let Some(specific) = env_specific_config {
-            LogConfig::merge(base_config, specific)
-        } else {
-            base_config
-        }
+        if let Some(specific) = env_specific_config { LogConfig::merge(base_config, specific) } else { base_config }
     };
 
     init_logger(config)
@@ -234,11 +235,7 @@ fn create_console_layer(format_config: &FormatConfig) -> Box<dyn tracing_subscri
         .with_thread_ids(format_config.with_thread_ids)
         .with_thread_names(format_config.with_thread_names);
 
-    if format_config.with_time {
-        Box::new(layer.with_timer(tracing_subscriber::fmt::time::SystemTime))
-    } else {
-        Box::new(layer.without_time())
-    }
+    if format_config.with_time { Box::new(layer.with_timer(tracing_subscriber::fmt::time::SystemTime)) } else { Box::new(layer.without_time()) }
 }
 
 /// 创建文件输出层
@@ -250,11 +247,7 @@ fn create_file_layer(format_config: &FormatConfig, writer: std::fs::File) -> Box
         .with_thread_ids(format_config.with_thread_ids)
         .with_thread_names(format_config.with_thread_names);
 
-    if format_config.with_time {
-        Box::new(layer.with_timer(tracing_subscriber::fmt::time::SystemTime))
-    } else {
-        Box::new(layer.without_time())
-    }
+    if format_config.with_time { Box::new(layer.with_timer(tracing_subscriber::fmt::time::SystemTime)) } else { Box::new(layer.without_time()) }
 }
 
 /// 生成默认的 TOML 配置文件示例

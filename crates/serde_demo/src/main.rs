@@ -10,6 +10,11 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+fn main() {
+    println!("Serde 序列化示例演示程序");
+    println!("使用 cargo test -p serde_demo 运行所有测试示例");
+}
+
 /// 基本结构体示例
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 struct Point {
