@@ -6,7 +6,7 @@
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::rc::Rc;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, LazyLock, Mutex};
 
 /// 1. `Box<T>` - 堆分配值的智能指针
 ///
@@ -137,6 +137,60 @@ pub fn option_result_example() {
     println!("Err 结果: {:?}", err_result);
 }
 
+/// 7. 近年稳定的新标准库 API（Rust 1.80~1.94）
+///
+/// | API | 稳定版本 | 说明 |
+/// |-----|---------|------|
+/// | `LazyLock` | 1.80 | 标准库原生延迟初始化，替代 once_cell::sync::Lazy |
+/// | `is_some_and` | 1.70 | Option 条件检查 + 谓词合一 |
+/// | `div_ceil` | 1.73 | 整数向上取整除法 |
+/// | `next_multiple_of` | 1.73 | 向上取整到倍数 |
+/// | `HashMap::extract_if` | 1.88 | 按条件移除元素并返回迭代器 |
+/// | `slice::array_windows` | 1.94 | 定长滑动窗口 |
+/// | `Box::new_zeroed` | 1.92 | 零初始化堆分配（unsafe 设置值） |
+pub fn modern_std_apis_example() {
+    println!("\n=== 新标准库 API 示例 ===");
+
+    // LazyLock（1.80）：全局延迟初始化，线程安全，首次访问时执行闭包
+    // 以前需要第三方库 once_cell::sync::Lazy
+    static CONFIG: LazyLock<String> = LazyLock::new(|| {
+        println!("（首次访问 CONFIG 时才执行初始化）");
+        "默认配置".to_string()
+    });
+    println!("LazyLock: {}", *CONFIG);
+
+    // is_some_and（1.70）：替代 map_or(false, ...) 的更明确写法
+    let opt = Some(42);
+    let is_big = opt.is_some_and(|x| x > 40);
+    println!("is_some_and: {is_big}");
+
+    // div_ceil（1.73）：向上取整除法，分页计算常用
+    let items: u32 = 10;
+    let per_page: u32 = 3;
+    println!("div_ceil: {items} 项每页 {per_page} 个，共 {} 页", items.div_ceil(per_page));
+
+    // next_multiple_of（1.73）：向上取整到最近的倍数
+    println!("next_multiple_of: 13 对齐到 8 的倍数 = {}", 13u32.next_multiple_of(8));
+
+    // HashMap::extract_if（1.88）：按条件移除元素，返回被移除部分的迭代器
+    let mut scores: HashMap<&str, i32> = HashMap::new();
+    scores.insert("alice", 95);
+    scores.insert("bob", 58);
+    scores.insert("carol", 77);
+    let removed: Vec<_> = scores.extract_if(|_, v| *v < 60).collect();
+    println!("extract_if: 移除不及格 {removed:?}，剩余 {}", scores.len());
+
+    // slice::array_windows（1.94）：定长滑动窗口，Item 为 &[T; N] 引用
+    let data = [1, 2, 3, 4, 5];
+    let windows: Vec<[i32; 2]> = data.array_windows::<2>().copied().collect();
+    println!("array_windows: {windows:?}");
+
+    // Box::new_zeroed（1.92）：分配零初始化内存，unsafe 假设 0 是合法值
+    // 仅适用于零值合法的类型（如 u32），演示用途
+    let zeroed = unsafe { Box::<u32>::new_zeroed().assume_init() };
+    println!("new_zeroed: {zeroed}");
+}
+
 /// 主演示函数
 pub fn demonstrate_std_types() {
     box_example();
@@ -145,6 +199,7 @@ pub fn demonstrate_std_types() {
     cell_refcell_example();
     mutex_example();
     option_result_example();
+    modern_std_apis_example();
 }
 
 #[cfg(test)]
@@ -187,5 +242,43 @@ mod tests {
         }
 
         assert_eq!(*ref_cell.borrow(), "Hello, World!");
+    }
+
+    #[test]
+    fn test_modern_std_apis() {
+        // LazyLock：首次访问初始化，之后复用
+        static ANSWER: LazyLock<i32> = LazyLock::new(|| 6 * 7);
+        assert_eq!(*ANSWER, 42);
+        assert_eq!(*ANSWER, 42);
+
+        // is_some_and
+        assert!(Some(42).is_some_and(|x| x > 40));
+        assert!(!None::<i32>.is_some_and(|x| x > 40));
+
+        // div_ceil：向上取整除法
+        assert_eq!(10u32.div_ceil(3), 4);
+        assert_eq!(9u32.div_ceil(3), 3);
+
+        // next_multiple_of
+        assert_eq!(13u32.next_multiple_of(8), 16);
+        assert_eq!(16u32.next_multiple_of(8), 16);
+
+        // extract_if：移除并收集
+        let mut scores: HashMap<&str, i32> = HashMap::new();
+        scores.insert("a", 95);
+        scores.insert("b", 58);
+        let removed: Vec<_> = scores.extract_if(|_, v| *v < 60).collect();
+        assert_eq!(removed.len(), 1);
+        assert_eq!(scores.len(), 1);
+        assert!(scores.contains_key("a"));
+
+        // array_windows：定长滑动窗口，Item 为 &[T; N]，copied 解引用
+        let data = [1, 2, 3, 4];
+        let windows: Vec<[i32; 2]> = data.array_windows::<2>().copied().collect();
+        assert_eq!(windows, vec![[1, 2], [2, 3], [3, 4]]);
+
+        // Box::new_zeroed：u32 的零值合法，可安全 assume_init
+        let zeroed = unsafe { Box::<u32>::new_zeroed().assume_init() };
+        assert_eq!(*zeroed, 0);
     }
 }

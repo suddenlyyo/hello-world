@@ -8,6 +8,7 @@ mod basic {
     pub mod r#enum;
     pub mod generics;
     pub mod iterators;
+    pub mod modern_syntax;
     pub mod modules;
     pub mod phantom_types;
     pub mod raw_identifiers;

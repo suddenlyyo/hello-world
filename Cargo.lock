@@ -79,6 +79,9 @@ dependencies = [
 [[package]]
 name = "binary_demo"
 version = "0.1.0"
+dependencies = [
+ "futures",
+]
 
 [[package]]
 name = "bitflags"
@@ -412,6 +415,9 @@ dependencies = [
 [[package]]
 name = "my_trait"
 version = "0.1.0"
+dependencies = [
+ "futures",
+]
 
 [[package]]
 name = "nu-ansi-term"

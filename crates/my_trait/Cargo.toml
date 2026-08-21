@@ -4,3 +4,5 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# 异步工具库：仅测试模块中用 block_on 执行 async trait 方法
+futures = { workspace = true }

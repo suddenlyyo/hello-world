@@ -9,6 +9,10 @@
 //! | HelloMacro | 宏实现示例 | hello_macro() |
 //! | Summary | 摘要功能 | summarize() |
 //! | Draw | 绘图功能 | draw() |
+//! | AsyncFetcher | async fn in trait（AFIT）示例 | fetch() |
+
+/// async fn in trait（AFIT）示例模块，Rust 1.75+ 特性
+pub mod async_trait_demo;
 
 /// 一个简单的 trait 示例
 pub trait HelloMacro {

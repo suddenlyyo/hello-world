@@ -57,3 +57,8 @@ experimental = []
 # 使用场景：展示如何使用 compile_error! 宏
 # 使用方法：`cargo build --features nonexistent`
 nonexistent = []
+
+# dev-dependencies: 仅测试/示例编译时引入的依赖
+# futures 提供 block_on，用于在同步测试中执行 async 函数（无需完整异步运行时）
+[dev-dependencies]
+futures = { workspace = true }

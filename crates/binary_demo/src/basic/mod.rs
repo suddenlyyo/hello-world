@@ -30,6 +30,7 @@
 //! | attributes | 属性 | #[]、编译器指令 |
 //! | raw_identifiers | 原始标识符 | r#关键字 |
 //! | scoping_rules | 作用域规则 | RAII、生命周期 |
+//! | modern_syntax | 现代语法 | let 链、let-else、async 闭包、trait 向上转型 |
 
 pub mod scalar;
 pub mod array;
@@ -46,3 +47,4 @@ pub mod phantom_types;
 pub mod attributes;
 pub mod raw_identifiers;
 pub mod scoping_rules;
+pub mod modern_syntax;
