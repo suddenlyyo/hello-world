@@ -15,7 +15,7 @@
 //! | shared_state | 共享状态 | Mutex、Arc |
 //! | send_sync | Send和Sync | 自动实现、手动实现 |
 
-pub mod threads;
 pub mod message_passing;
-pub mod shared_state;
 pub mod send_sync;
+pub mod shared_state;
+pub mod threads;

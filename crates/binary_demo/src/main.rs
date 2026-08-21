@@ -1,71 +1,20 @@
 #![allow(dead_code, unused_variables, unused_imports, unused_macros)]
 
-// 基础概念模块
-mod basic {
-    pub mod array;
-    pub mod attributes;
-    pub mod conversion;
-    pub mod r#enum;
-    pub mod generics;
-    pub mod iterators;
-    pub mod modern_syntax;
-    pub mod modules;
-    pub mod phantom_types;
-    pub mod raw_identifiers;
-    pub mod scalar;
-    pub mod scoping_rules;
-    pub mod testing;
-    pub mod traits;
-    pub mod tuple;
-    pub mod unsafe_operations;
-    pub mod variable_bindings;
-}
-
-// 数据结构模块
-mod data_structures {
-    pub mod hash_map;
-    pub mod hash_set;
-    pub mod std_types;
-    pub mod string;
-    pub mod r#struct;
-    pub mod vec;
-}
-
-// 流程控制模块
-mod flow_control {
-    pub mod condition;
-    pub mod r#loop;
-    pub mod pattern_match;
-}
-
-// 错误处理模块
-mod error_handling {
-    pub mod option;
-    pub mod panic;
-    pub mod result;
-    pub mod std_errors;
-}
-
-// 兼容性模块
-mod compatibility {
-    pub mod compatibility;
-    pub mod meta;
-}
-
-// 并发模块
-mod concurrency {
-    pub mod message_passing;
-    pub mod send_sync;
-    pub mod shared_state;
-    pub mod threads;
-}
-
-// 高级概念模块
-mod advanced {
-    pub mod closures;
-    pub mod declarative_macros;
-    pub mod lifetimes;
-}
+// 模块声明：各子模块的详细结构与文档见对应目录下的 mod.rs
+// basic               基础概念（标量、枚举、泛型、trait、现代语法等）
+// data_structures     数据结构（Vec、String、HashMap、智能指针等）
+// flow_control        流程控制（条件、循环、模式匹配）
+// error_handling      错误处理（Option、Result、panic、标准错误）
+// compatibility       兼容性（版本兼容、元编程）
+// concurrency         并发（线程、消息传递、共享状态、Send/Sync）
+// advanced            高级概念（闭包、声明宏、生命周期）
+mod advanced;
+mod basic;
+mod compatibility;
+mod concurrency;
+mod data_structures;
+mod error_handling;
+mod flow_control;
 
 fn main() {
     println!("Rust 基础概念演示程序");

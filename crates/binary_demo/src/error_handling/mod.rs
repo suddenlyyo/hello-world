@@ -58,28 +58,7 @@
 //! }
 //! ```
 
+pub mod option;
 pub mod panic;
 pub mod result;
-pub mod option;
 pub mod std_errors;
-
-// 为各个模块的演示函数添加#[test]属性
-#[test]
-fn test_panic() {
-    panic::demonstrate_panic();
-}
-
-#[test]
-fn test_result() {
-    result::demonstrate_result();
-}
-
-#[test]
-fn test_option() {
-    option::demonstrate_option();
-}
-
-#[test]
-fn test_std_errors() {
-    std_errors::demonstrate_standard_errors();
-}

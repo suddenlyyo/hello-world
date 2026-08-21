@@ -31,20 +31,22 @@
 //! | raw_identifiers | 原始标识符 | r#关键字 |
 //! | scoping_rules | 作用域规则 | RAII、生命周期 |
 //! | modern_syntax | 现代语法 | let 链、let-else、async 闭包、trait 向上转型 |
+//! | testing | 测试 | #[test]、#[should_panic]、测试组织 |
 
-pub mod scalar;
 pub mod array;
-pub mod tuple;
-pub mod r#enum;
-pub mod iterators;
-pub mod variable_bindings;
-pub mod modules;
-pub mod unsafe_operations;
-pub mod generics;
-pub mod traits;
-pub mod conversion;
-pub mod phantom_types;
 pub mod attributes;
-pub mod raw_identifiers;
-pub mod scoping_rules;
+pub mod conversion;
+pub mod r#enum;
+pub mod generics;
+pub mod iterators;
 pub mod modern_syntax;
+pub mod modules;
+pub mod phantom_types;
+pub mod raw_identifiers;
+pub mod scalar;
+pub mod scoping_rules;
+pub mod testing;
+pub mod traits;
+pub mod tuple;
+pub mod unsafe_operations;
+pub mod variable_bindings;
